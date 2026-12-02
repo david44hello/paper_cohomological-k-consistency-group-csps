@@ -363,7 +363,7 @@
     {
       "claim_id": "def_2_2_iteration",
       "paper_ref": "Definition 2.2 (sec2 L47)",
-      "plain_name": "the algorithm computes that greatest family, whatever the order of the two rules",
+      "plain_name": "every terminating run of the two pruning rules ends at the greatest stable family",
       "status": "PROVED",
       "lean_decl": "CosetCSP.def_2_2_iteration",
       "cited_hypotheses": "NONE",
@@ -381,7 +381,7 @@
     {
       "claim_id": "def_2_2_iteration_ruleOne",
       "paper_ref": "Definition 2.2 (sec2 L47)",
-      "plain_name": "rule (1) alone yields the greatest k-consistent family",
+      "plain_name": "every terminating run of rule (1) ends at the greatest k-consistent family",
       "status": "PROVED",
       "lean_decl": "CosetCSP.def_2_2_iteration_ruleOne CosetCSP.def_2_2_consFixpoint_isConsistent CosetCSP.def_2_2_consFixpoint_largest",
       "cited_hypotheses": "NONE",
@@ -606,7 +606,7 @@
     {
       "claim_id": "prop_2_5_2_normalization",
       "paper_ref": "Focused Proposition 2.8 / Expanded Proposition 2.5(2), shift (sec2 L148)",
-      "plain_name": "after a shift the quotient solution set is a subgroup containing 1",
+      "plain_name": "a normalizing shift exists making the quotient solution set a subgroup containing 1",
       "status": "PROVED",
       "lean_decl": "CosetCSP.prop_2_5_2_normalization",
       "cited_hypotheses": "NONE",

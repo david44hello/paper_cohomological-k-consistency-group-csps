@@ -4,7 +4,7 @@ This guide says what is proved in the Lean 4 library `CosetCSP`, which definitio
 
 This formalization covers **both** version 2.00 editions (2 December 2026):
 - **Focused paper** (*Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups*): proved from Lean's three standard axioms alone, with no published theorem assumed — Theorems 1.1, 2.3(1)–(3) (including the general pushforward form for any non-empty `Coh_k`-stable family), 2.4, and 3.6; Proposition 2.8 (with existence of a normalizing shift in part (2)) and Proposition 3.2; Lemmas 3.1, 3.3, 3.4, and 3.5; Remark 2.7(i) for `ℤ`-affine `k`-consistency and `Coh_k`; and the Definition 2.1–2.2 claims on Maltsev preservation, greatest-family existence, coordinatewise-union closure, soundness, and correctness of every terminating pruning run (existence of a terminating run is not stated). Not formalized in the focused paper: the bypassed RREF proof ingredients Claim 2.5 and Lemma 2.6, the `BA^k` refinement sentence in Remark 2.7(i), Remark 2.7(ii), polynomial runtime, and meta/separation remarks.
-- **Expanded edition** (*Expanded Version of "Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups"*): partial formalization — Lean does not prove the expanded edition's Theorem 1.1 as a whole. It covers every numbered result of Sections 2, 3, and 4, Theorem 1.2, part of Section 5 and most of Section 8, and, with a published fact outside Lean for each, four families of Theorem 7.2 and fourteen sporadic groups of Theorem 6.2(1).
+- **Expanded edition** (*Expanded Version of "Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups"*): partial formalization — Lean does not prove the expanded edition's Theorem 1.1 as a whole. It covers every numbered result of Sections 2, 3, and 4 (with existence of a normalizing shift in Proposition 2.5(2)), Theorem 1.2, part of Section 5 and most of Section 8, and, with a published fact outside Lean for each, four families of Theorem 7.2 and fourteen sporadic groups of Theorem 6.2(1).
 
 ### Focused v2.00 to Expanded v2.00 and Lean Name Crosswalk
 
@@ -60,7 +60,7 @@ The library declares no `axiom`.
 | Theorem 1.2(3), factor-commutativity up to dimension 24 in characteristic 2 | `thm_5_3_1` | PROVED |
 | Section 2, conventions on commutators and normal forms | `conv_commutator_mul` and the other `conv_*` | PROVED |
 | Definition 2.1, the operation `a b⁻¹ c` preserves the constraints | `def_2_1_maltsev` | PROVED |
-| Definition 2.2, claims on coordinatewise union, the fixpoint, and soundness | `def_2_2_union_closed`, `def_2_2_fixpoint_largest`, `def_2_2_iteration`, `def_2_2_accepts_iff`, `def_2_2_sound` and other `def_2_2_*` | PROVED |
+| Definition 2.2, greatest-family existence, coordinatewise-union closure, soundness, and correctness of terminating pruning runs (existence of a terminating run not stated) | `def_2_2_union_closed`, `def_2_2_fixpoint_largest`, `def_2_2_iteration`, `def_2_2_accepts_iff`, `def_2_2_sound` and other `def_2_2_*` | PROVED |
 | Section 2 text: solvable radical, derived limit, socle, outer-socle quotient, Phase A closed under subgroups | `text_solvRadical`, `text_derivedLimit`, `text_socle_decomposition`, `text_outer_quotient_iso`, `text_phaseA_subgroup` | PROVED |
 | Section 2 text: `m_max(H) ≤ 4` for every subgroup `H` gives Phase A (stated with a count of isomorphic socle factors) | `text_mmax_phaseA` | PROVED GIVEN Schreier's conjecture, a consequence of the classification of the finite simple groups |
 | Section 2 text: embedding of the outer-socle quotient in wreath products | `text_outer_embedding` | PROVED |
@@ -73,7 +73,7 @@ The library declares no `axiom`.
 | Theorem 2.4(1) | `thm_2_4_1_coordinates`, `thm_2_4_1_nullstellensatz`, `thm_2_4_1_expectation_poly`, `thm_2_4_1_nullstellensatz_one` | PROVED |
 | Theorem 2.4(2), nilpotent groups | `thm_2_4_2` | PROVED |
 | Proposition 2.5(1) | `prop_2_5_1`, `prop_2_5_1_products`, `prop_2_5_1_nonmonolithic` | PROVED |
-| Proposition 2.5(2) | `prop_2_5_2_normalization`, `prop_2_5_2_cokModel_exists`, `prop_2_5_2` | PROVED |
+| Proposition 2.5(2) (existence of a normalizing shift) | `prop_2_5_2_normalization`, `prop_2_5_2_cokModel_exists`, `prop_2_5_2` | PROVED |
 | Proposition 2.5(3) | `prop_2_5_3` | PROVED |
 | Lemma 3.1 | `lem_3_1`, `lem_3_1_instance`, `lem_3_1_factorization` | PROVED |
 | Proposition 3.2 | `prop_3_2` | PROVED |
@@ -208,7 +208,7 @@ This is a short list. [AUDIT_NOTES.md](AUDIT_NOTES.md) gives more detail.
 
 All files named here are in `CosetCSP/Proofs/`.
 
-**Section 2.** `Conventions` proves the commutator formulas. `Fixpoint` proves the claims inside Definitions 2.1 and 2.2. `MaltsevClosure`, `QuotientPush`, `Thm23General` and `Pinning` prove Theorem 2.3: closure of the fixpoint under `a b⁻¹ c`, passage to the quotient instance, and induction on the number of pinned variables. `LocalFunctions`, `PowerProducts`, `PGroupRetraction`, `AffineFunctional` and `Theorem24` give Theorem 2.4(1) for functions and Theorem 2.4(2). `PolynomialRepresentation`, `PolynomialExpectation` and `CentralCoordinates` give the polynomial form. `Subdirect`, `Normalize` and `CocycleExact` prove Proposition 2.5. `SmallClaims` collects short consequences. `Radical` and `SocleStructure` prove the claims of the running text on radicals, socles and Phase-A groups.
+**Section 2.** `Conventions` proves the commutator formulas. `Fixpoint` proves Maltsev preservation (Definition 2.1) and greatest-family existence, coordinatewise-union closure, soundness, and correctness of terminating pruning runs (Definition 2.2; existence of a terminating run is not stated). `MaltsevClosure`, `QuotientPush`, `Thm23General` and `Pinning` prove Theorem 2.3: closure of the fixpoint under `a b⁻¹ c`, passage to the quotient instance, and induction on the number of pinned variables. `LocalFunctions`, `PowerProducts`, `PGroupRetraction`, `AffineFunctional` and `Theorem24` give Theorem 2.4(1) for functions and Theorem 2.4(2). `PolynomialRepresentation`, `PolynomialExpectation` and `CentralCoordinates` give the polynomial form. `Subdirect`, `Normalize` and `CocycleExact` prove Proposition 2.5 (with existence of a normalizing shift in part (2)). `SmallClaims` collects short consequences. `Radical` and `SocleStructure` prove the claims of the running text on radicals, socles and Phase-A groups.
 
 **Section 3.** `HallSolvable` and `HallAlign` prove the alignment of Sylow and Hall subgroups. `Cocycle`, `NilpotentLength` and `GroupRows` prove group-theoretic statements of Lemmas 3.1, 3.4 and 3.5. `Descent` and `Lifting` prove Proposition 3.2 and Lemma 3.3. `MinimalNormal`, `SolvableBase`, `SemisimpleModules`, `CoboundaryMod`, `Tagging`, `ExactLift` and `SolvableNoncentral` treat a non-central minimal normal subgroup. `ClassInduction` proves Theorem 3.6 by induction on the group order.
 
