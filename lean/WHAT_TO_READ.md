@@ -3,7 +3,7 @@
 This guide says what is proved in the Lean 4 library `CosetCSP`, which definitions a reader must check, which published theorems are taken as hypotheses, where a Lean proof takes another route than the printed proof, and how the release was checked.
 
 This formalization covers **both** version 2.00 editions (2 December 2026):
-- **Focused paper** (*Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups*): **every main theorem, proposition, lemma, and definition claim** is proved from Lean's three standard axioms alone, with no published theorem assumed — Theorems 1.1, 2.3(1)–(3) (including the general pushforward form for any non-empty `Coh_k`-stable family), 2.4, and 3.6; Propositions 2.8 and 3.2; Lemmas 3.1, 3.3, 3.4, and 3.5; Remark 2.7(i) for `ℤ`-affine `k`-consistency and `Coh_k`; and Definitions 2.1–2.2 (including coordinatewise-union closure). Not formalized in the focused paper: the bypassed RREF proof ingredients Claim 2.5 and Lemma 2.6, the `BA^k` refinement sentence in Remark 2.7(i), Remark 2.7(ii), polynomial runtime, and meta/separation remarks.
+- **Focused paper** (*Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups*): proved from Lean's three standard axioms alone, with no published theorem assumed — Theorems 1.1, 2.3(1)–(3) (including the general pushforward form for any non-empty `Coh_k`-stable family), 2.4, and 3.6; Proposition 2.8 (with existence of a normalizing shift in part (2)) and Proposition 3.2; Lemmas 3.1, 3.3, 3.4, and 3.5; Remark 2.7(i) for `ℤ`-affine `k`-consistency and `Coh_k`; and the Definition 2.1–2.2 claims on Maltsev preservation, greatest-family existence, coordinatewise-union closure, soundness, and correctness of every terminating pruning run (existence of a terminating run is not stated). Not formalized in the focused paper: the bypassed RREF proof ingredients Claim 2.5 and Lemma 2.6, the `BA^k` refinement sentence in Remark 2.7(i), Remark 2.7(ii), polynomial runtime, and meta/separation remarks.
 - **Expanded edition** (*Expanded Version of "Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups"*): partial formalization — Lean does not prove the expanded edition's Theorem 1.1 as a whole. It covers every numbered result of Sections 2, 3, and 4, Theorem 1.2, part of Section 5 and most of Section 8, and, with a published fact outside Lean for each, four families of Theorem 7.2 and fourteen sporadic groups of Theorem 6.2(1).
 
 ### Focused v2.00 to Expanded v2.00 and Lean Name Crosswalk
@@ -14,7 +14,7 @@ Lean declaration names in `Statements.lean` retain the Expanded numbering in Sec
 |---|---|---|---|
 | Theorem 1.1 | Theorem 1.1(1) | `thm_3_6` | PROVED |
 | Definition 2.1 | Definition 2.1 | `def_2_1_maltsev` | PROVED |
-| Definition 2.2 | Definition 2.2 | `def_2_2_union_closed`, `def_2_2_fixpoint_isCohFamily`, `def_2_2_fixpoint_largest`, `def_2_2_iteration`, `def_2_2_nonempty_iff`, `def_2_2_accepts_iff`, `def_2_2_iteration_ruleOne`, `def_2_2_sound_fixpoint`, `def_2_2_sound`, `def_2_2_solves_accepts_iff` | PROVED |
+| Definition 2.2 (greatest-family existence, union closure, soundness, correctness of terminating runs) | Definition 2.2 | `def_2_2_union_closed`, `def_2_2_fixpoint_isCohFamily`, `def_2_2_fixpoint_largest`, `def_2_2_iteration`, `def_2_2_nonempty_iff`, `def_2_2_accepts_iff`, `def_2_2_iteration_ruleOne`, `def_2_2_sound_fixpoint`, `def_2_2_sound`, `def_2_2_solves_accepts_iff` | PROVED (existence of a terminating run not stated) |
 | Theorem 2.3(1) | Theorem 2.3(1) | `thm_2_3_1` | PROVED |
 | Theorem 2.3(2) | Theorem 2.3(2) | `thm_2_3_2_general`, `thm_2_3_2_fixpoint_maltsev`, `thm_2_3_2`, `thm_2_3_2_small` | PROVED |
 | Theorem 2.3(3) | Theorem 2.3(3) | `thm_2_3_3_family`, `thm_2_3_3`, `thm_2_3_3_constraint`, `thm_2_3_3_scopes` | PROVED |
@@ -23,7 +23,7 @@ Lean declaration names in `Statements.lean` retain the Expanded numbering in Sec
 | Lemma 2.6 | *(inside proof of Thm 2.4(1))* | *(none)* | not formalized (alternate proof route) |
 | Remark 2.7(i), first sentence | Theorem 2.4(2) | `thm_2_4_2` | PROVED |
 | Remark 2.7(i) `BA^k` & 2.7(ii) | Remark after Def 2.2 | *(none)* | not formalized |
-| Proposition 2.8(1)–(3) | Proposition 2.5(1)–(3) | `prop_2_5_1*`, `prop_2_5_2*`, `prop_2_5_3` | PROVED |
+| Proposition 2.8(1)–(3) (existence of normalizing shift in (2)) | Proposition 2.5(1)–(3) | `prop_2_5_1*`, `prop_2_5_2*`, `prop_2_5_3` | PROVED |
 | Lemma 3.1 | Lemma 3.1 | `lem_3_1`, `lem_3_1_instance`, `lem_3_1_factorization` | PROVED |
 | Proposition 3.2 | Proposition 3.2 | `prop_3_2` | PROVED |
 | Lemma 3.3 | Lemma 3.4 | `lem_3_4_normal`, `lem_3_4_1`, `lem_3_4_2`, `lem_3_4_3` | PROVED |
@@ -35,7 +35,7 @@ Lean declaration names in `Statements.lean` retain the Expanded numbering in Sec
 
 All theorem names are in the namespace `CosetCSP`. The statements are in two files in `CosetCSP/Paper/`.
 
-- `Statements.lean` has 59 theorems. They cover every numbered result of Sections 2 and 3, the conventions of Section 2 and the claims made inside Definitions 2.1 and 2.2. One of them, `def_2_2_affine_sound`, is not a printed claim. None takes a published theorem as a hypothesis.
+- `Statements.lean` has 59 theorems. They cover the proved results of Sections 2 and 3 (excluding the focused paper's bypassed RREF proof steps Claim 2.5 and Lemma 2.6, the `BA^k`/non-nilpotent parts of Remark 2.7, termination existence in Definition 2.2, and with existential normalizing shift in Proposition 2.8(2) / Expanded Proposition 2.5(2)), the conventions of Section 2, and the Definition 2.1–2.2 claims on Maltsev preservation, greatest-family existence, union closure, soundness, and correctness of terminating pruning runs. One of them, `def_2_2_affine_sound`, is not a printed claim. None takes a published theorem as a hypothesis.
 - `Engines.lean` has 91 theorems on Sections 4, 5 and 8, on parts of Theorems 1.1 and 1.2 and on the running text of Sections 2 and 4. Six of them are not printed claims (see below).
 
 All theorems of the two files are proved.
