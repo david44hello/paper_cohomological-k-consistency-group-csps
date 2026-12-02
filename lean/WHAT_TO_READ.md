@@ -245,11 +245,11 @@ Results for this release:
 
 | Check | Result |
 |---|---|
-| Date and freeze | 2 December 2026; PENDING-FINAL-CHECK |
-| `lake build` from an empty build directory, then `scripts/audit.py` | Passed on a fresh checkout (exit 0, no open-proof warning, working tree clean) |
+| Date and freeze | 2 December 2026; no Lean source and no comparator file changed after the checks below (only these verification tables were updated) |
+| `./scripts/check.sh` (`lake build CosetCSP` from empty + `scripts/audit.py`) | Passed on a fresh checkout in 38m 38s on one core (exit 0, no open-proof warning, working tree clean); prints "Checked 152 Lean declarations against the three permitted standard axioms." |
 | `#print axioms` for every declaration named in `CLAIM_MAP.tsv` | 152 declarations: nothing beyond `propext`, `Classical.choice`, `Quot.sound` (no `sorryAx`) |
-| Kernel replay, part (a): `leanchecker` on each module | 120 modules accepted (the root module only imports) |
-| Kernel replay, part (b): six checkers on the export | All six accept the export of 4,599 constants (79,418 declaration records), none skipped; export axioms `propext`, `Quot.sound`, `Classical.choice`; 3 compiler helpers are not exported (replayed in part (a)) |
-| Statement comparison with the comparator, standard and paranoid mode | Standard and paranoid: "Your solution is okay!", 150 theorem statements (none declined or skipped) |
+| Kernel replay, part (a): `leanchecker` on each module | 121 modules accepted (the root module only imports) |
+| Kernel replay, part (b): six checkers on the export + standalone `nanoda 0.4.32` | All six bundled checkers (`leanchecker`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, `con-ron`) and standalone `nanoda 0.4.32` accept the export of 4,605 constants (79,424 declaration records; `nanoda` reports 82,099 declarations), none skipped; export axioms `propext`, `Quot.sound`, `Classical.choice`; 3 compiler helpers are not exported (replayed in part (a)) |
+| Statement comparison with `lake comparator` (standard, `--paranoid`, and external `nanoda 0.4.32`) | Standard, `--paranoid` (all six kernels), and external `nanoda 0.4.32` (`external_kernels.nanoda` setting in `comparator/README.md`): "Your solution is okay!", 150 theorem statements (none declined or skipped) |
 
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [LICENSE](../LICENSE).
