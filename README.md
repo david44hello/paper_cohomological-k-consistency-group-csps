@@ -2,8 +2,6 @@
 
 Author: Dave Goel
 
-Copyright (C) Dave Goel 2026--now. All rights reserved.
-
 ## Papers (Zenodo & Hexagon)
 
 - **Focused Paper (v1.01, 22 pages):** *Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups*
@@ -19,5 +17,10 @@ Copyright (C) Dave Goel 2026--now. All rights reserved.
 - `paper/coset_csp_expanded_v1.24.pdf` — frozen PDF of the expanded edition (v1.24).
 - `tex_focused/` — public LaTeX source of the focused paper (v1.01).
 - `tex_expanded/` — public LaTeX source of the expanded edition (v1.24).
+- [lean/](lean/) — Lean 4 formalization (library `CosetCSP`, built on Mathlib): proves every main theorem, proposition, lemma, and definition claim of the focused paper (Theorems 1.1, 2.3, 2.4, and 3.6, Propositions 2.8 and 3.2, Lemmas 3.1, 3.3, 3.4, and 3.5, and Remark 2.7(i) for `ℤ`-affine `k`-consistency and `Coh_k`) from Lean's three standard axioms alone, together with a partial formalization of the expanded edition (Theorem 1.2, Section 4, parts of Sections 5 and 8, and partial coverage of Sections 6 and 7). Start with [lean/README.md](lean/README.md).
+- [comparator/](comparator/) — the 150 Lean statement specifications with proofs left open (`Challenge/`), plus `comparator.json` and instructions to compare them against `lean/` using `lake comparator`.
 
-The Lean 4 formalization will follow with version 2.
+## Licensing
+
+- `paper/`, `tex/`, `tex_focused/`, and `tex_expanded/`: Copyright (C) Dave Goel 2026--now. All rights reserved.
+- `lean/` and `comparator/`: Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see [LICENSE](LICENSE).
