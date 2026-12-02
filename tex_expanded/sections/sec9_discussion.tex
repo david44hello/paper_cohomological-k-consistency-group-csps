@@ -3,7 +3,7 @@
 
 \subsection{Summary of Results}
 
-Until this paper, the known completeness frontier of \'O~Conghaile's cohomological $k$-consistency algorithm ($\Coh{k}$, equivalently $\toZ{k}$) on finite-group coset $\CSP$s stood at finite nilpotent groups (ring-representable structures including abelian groups in~\cite[Theorem~8]{OC22} and all finite nilpotent groups in~\cite[Corollary~AO.3]{Gka26}) together with a restricted abelian-Sylow solvable subclass $\calC$ ($S_3, A_4, \dots$) in an independent November 2026 preprint~\cite{Duv26}, leaving $S_4$, general finite solvable groups, and every non-solvable group open. Meanwhile, every major competing linear and affine hierarchy fails on finite groups: $\mathrm{BLP}+\mathrm{AIP}$, $\mathrm{CLAP}$, and $\mathrm{Singleton\ BLP+AIP}$ already fail on an $8$-element template arising from $D_4$~\cite[Theorem~3.6 and Corollary~4.5]{Zhu26}, $\Z$-affine $k$-consistency and $\mathrm{BA}^k$ fail on $S_d$ ($d \ge 18$)~\cite[Theorem~6.3]{LP25}, and non-singleton saturated affine consistency and raw $\Z$-width fail on every non-nilpotent finite group~\cite[Theorems~3.7, 3.9, and~P.3]{Gka26} (with~\cite[Theorem~B]{Duv26} proving non-nilpotent failure for $\mathrm{BLP}+\mathrm{AIP}$ and $\mathrm{CLAP}$ and stating the sublinear $\Z$-affine lower bound---repaired by a single selector pair---while~\cite[Remark~5.9]{Duv26} outlines $\mathrm{BA}^k$, independently deduced in the Remark after Definition~2.2). Our results extend that completeness boundary far beyond nilpotent groups and class $\calC$:
+Until this paper, the known completeness frontier of \'O~Conghaile's cohomological $k$-consistency algorithm ($\Coh{k}$, equivalently $\toZ{k}$) on finite-group coset $\CSP$s stood at finite nilpotent groups (ring-representable structures including abelian groups in~\cite[Theorem~8]{OC22} and all finite nilpotent groups in~\cite[Corollary~AO.3]{Gka26}) together with a restricted solvable subclass $\calC$ defined by a coprime abelian normal series ($S_3, A_4, \dots$) in an anonymous November~23, 2026 GitHub draft~\cite{Duv26}, leaving $S_4$, general finite solvable groups, and every non-solvable group open. Meanwhile, every major competing linear and affine hierarchy fails on finite groups: $\mathrm{BLP}+\mathrm{AIP}$, $\mathrm{CLAP}$, and $\mathrm{Singleton\ BLP+AIP}$ already fail on an $8$-element template arising from $D_4$~\cite[Theorem~3.6 and Corollary~4.5]{Zhu26}, $\Z$-affine $k$-consistency and $\mathrm{BA}^k$ fail on $S_d$ ($d \ge 18$)~\cite[Theorem~6.3]{LP25}, and non-singleton saturated affine consistency and raw $\Z$-width fail on every non-nilpotent finite group~\cite[Theorems~3.7, 3.9, and~P.3]{Gka26} (with~\cite[Theorem~B]{Duv26} proving non-nilpotent failure for $\mathrm{BLP}+\mathrm{AIP}$ and $\mathrm{CLAP}$ and stating the sublinear $\Z$-affine lower bound---repaired by a single selector pair---while~\cite[Remark~5.9]{Duv26} outlines $\mathrm{BA}^k$, independently deduced in the Remark after Definition~2.2). Our results extend that completeness boundary far beyond nilpotent groups and class $\calC$:
 \begin{itemize}
   \item Every finite solvable group---of arbitrary order, Fitting height, and $p$-length---is solved by constant-width $\Coh{k}$ via a completely CFSG-free proof (Theorem~\ref{thm:solvable}), demonstrating a strict qualitative separation between cohomological $k$-consistency and non-singleton saturated affine consistency, $\Z$-affine $k$-consistency, and $\mathrm{BA}^k$~\cite[Theorem~3.9]{Gka26} (with~\cite[Theorem~B and Remark~5.9]{Duv26} and the Remark after Definition~2.2), which fail on every non-nilpotent finite group.
   \item Across the Classification of Finite Simple Groups, constant-width $\Coh{k}$ solves \emph{both the sporadic and exceptional Lie-type branches completely}---all $26$ sporadic simple groups and the Tits group (with $\M$, universal Schur covers, and wreath products $\Aut(S)\wr_\Omega Q$ with solvable $Q$ of arbitrary degree) and all $10$ exceptional Lie families across every $\F_q$ up to $E_8(q)$. It also solves all six classical families through dimension~$16$ (all $\F_q$), odd-characteristic $\Omega_{17}(q)$, all-$\F_q$ $\POmega^-_{18}(q)$, characteristic-$2$ $\PSL_n, \PSU_n$ through dimension~$18$ ($\Aut, \Gamma$) and symplectic/orthogonal families through dimension~$24$ ($\Aut, \Gamma, \mathrm{A}\Gamma, P{\cdot}\Gamma$), and $A_n, S_n, 2{\cdot}A_n, 2{\cdot}S_n^\pm$ ($n \le 74$).
@@ -17,14 +17,14 @@ The sharp obstructions of Theorem~\ref{thm:sharpness_intro} pinpoint the next fr
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
-{\footnotesize
+{\footnotesize\raggedright
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
 
 \bibitem{Goe26Foc}
 D.~Goel,
 \emph{Cohomological $k$-Consistency Decides Coset CSPs over All Finite Solvable Groups},
-preprint (first version November 30, 2026), \mbox{\url{https://doi.org/10.5281/zenodo.24738345}}
+preprint (first version November 30, 2026), \mbox{\url{https://doi.org/10.5281/zenodo.24738345}} and \mbox{\url{https://hexagonmath.org/2612.00186}}
 
 \bibitem{Asc00}
 M.~Aschbacher,
@@ -129,7 +129,7 @@ Graduate Texts in Mathematics, vol.~163, Springer-Verlag, New York, 1996.
 \bibitem{Duv26}
 Draft (GitHub repository \texttt{Duvet05/cohomological-consistency}),
 \emph{Cohomological $k$-consistency on group coset-CSPs},
-unrefereed preprint (November 2026), \mbox{\url{https://github.com/Duvet05/cohomological-consistency}}
+GitHub draft (November 23, 2026; unrefereed), \mbox{\url{https://github.com/Duvet05/cohomological-consistency}}
 
 \bibitem{FV98}
 T.~Feder and M.~Y. Vardi,

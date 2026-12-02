@@ -3,7 +3,7 @@
 
 \subsection{Summary and Separation from Prior Hierarchies}
 
-Prior work established constant-width $\Coh{k}$ on finite abelian groups~\cite[Theorem~8]{OC22}, all finite nilpotent groups~\cite[Corollary~AO.3]{Gka26}, and---in an anonymous November 2026 preprint~\cite{Duv26}---the restricted abelian-Sylow solvable subclass $\calC$ (at explicit width $k \ge \max(3, r)$), leaving $S_4$ and general solvable groups open. By contrast, all six major competing linear and affine relaxations and hierarchies fail on finite-group coset $\CSP$s (Section~\ref{sec:intro}, Remark~\ref{rem:nilpotent}, and Figure~\ref{fig:survey}): $\mathrm{BLP}+\mathrm{AIP}$, $\mathrm{CLAP}$, and $\mathrm{Singleton\ BLP+AIP}$ already fail on $D_4^{\mathrm{idemp}}$~\cite{Zhu26}, while non-singleton saturated affine consistency, $\Z$-affine $k$-consistency, and $\mathrm{BA}^k$ fail on every non-nilpotent finite group~\cite{Gka26,LP25,Duv26} (see Remark~\ref{rem:nilpotent}).
+Prior work established constant-width $\Coh{k}$ on finite abelian groups~\cite[Theorem~8]{OC22}, all finite nilpotent groups~\cite[Corollary~AO.3]{Gka26}, and---in an anonymous November~23, 2026 GitHub draft~\cite{Duv26}---the restricted solvable subclass $\calC$ defined by a coprime abelian normal series (in the single-sorted setting, at explicit width $k \ge \max(3, r)$), leaving $S_4$ and general solvable groups open. By contrast, all six major competing linear and affine relaxations and hierarchies fail on finite-group coset $\CSP$s (Section~\ref{sec:intro}, Remark~\ref{rem:nilpotent}, and Figure~\ref{fig:survey}): $\mathrm{BLP}+\mathrm{AIP}$, $\mathrm{CLAP}$, and $\mathrm{Singleton\ BLP+AIP}$ already fail on $D_4^{\mathrm{idemp}}$~\cite{Zhu26}, while non-singleton saturated affine consistency, $\Z$-affine $k$-consistency, and $\mathrm{BA}^k$ fail on every non-nilpotent finite group~\cite{Gka26,LP25,Duv26} (see Remark~\ref{rem:nilpotent}).
 
 Theorem~\ref{thm:main} settles coset $\CSP$s over all finite solvable groups: constant-width $\Coh{k}$ decides every multi-sorted coset $\CSP$ over any finite family of finite solvable groups, regardless of group order, Sylow structure, Fitting height, or constraint arity. The proof is self-contained and independent of the Classification of Finite Simple Groups, establishing a strict qualitative separation between pinned cohomological $k$-consistency and non-singleton saturated affine consistency (as well as $\Z$-affine $k$-consistency and $\mathrm{BA}^k$) on every non-nilpotent finite solvable group.
 
@@ -11,14 +11,14 @@ Theorem~\ref{thm:main} settles coset $\CSP$s over all finite solvable groups: co
 
 The natural frontier beyond solvable groups lies in non-solvable finite groups, general Maltsev algebras, and quantitative width bounds. On the non-solvable side, the companion expanded version~\cite[Theorems~1.1, 6.2--6.3, 7.2, and~8.2--8.4]{Goe26Exp} builds directly on Sections~\ref{sec:prelims}--\ref{sec:solvable} to prove constant-width $\Coh{k}$ completeness for all $26$ sporadic simple groups, all $10$ exceptional Lie families, low-dimensional classical groups, and alternating and symmetric groups through degree~$74$. Unbounded-dimension classical groups and alternating groups $A_n$ for $n \ge 75$ remain open; by Cayley's theorem, every finite group $G$ embeds in $A_{|G|+2}$ and any coset $\CSP$ over a subgroup is a coset $\CSP$ over the ambient group, so settling all alternating groups would resolve all finite-group coset $\CSP$s completely.
 
-In the broader setting of universal algebra, Gkantzounis~\cite{Gka26} proves completeness of saturated affine consistency for all finite \emph{nilpotent} Maltsev templates (and of $\Coh{k}$ for all finite nilpotent groups~\cite[Corollary~AO.3]{Gka26}), while Theorem~\ref{thm:main} covers all finite \emph{solvable} groups. Within \'O~Conghaile's Question~13~\cite{OC22} (which asks whether constant-width $\Coh{k}$ decides every template admitting a weak near-unanimity polymorphism), deciding whether constant-width $\Coh{k}$ solves $\CSP(\mathbb{A})$ for every finite Maltsev algebra $\mathbb{A}$ generating a solvable variety in commutator theory is a natural joint generalization of both results. Finally, our induction yields a constant width $k(\calF, r)$ depending on the family and arity, whereas the preprint~\cite[Theorem~A]{Duv26} obtains explicit width $k \ge \max(3, r)$ on its restricted abelian-Sylow subclass $\calC$; determining whether $k(G, r)$ can be bounded polynomially in $r$ and group invariants such as chief length or Fitting height---or even independently of $|G|$ for fixed $r$---remains open.
+In the broader setting of universal algebra, Gkantzounis~\cite{Gka26} proves completeness of saturated affine consistency for all finite \emph{nilpotent} Maltsev templates (and of $\Coh{k}$ for all finite nilpotent groups~\cite[Corollary~AO.3]{Gka26}), while Theorem~\ref{thm:main} covers all finite \emph{solvable} groups. Within \'O~Conghaile's Question~13~\cite{OC22} (which asks whether constant-width $\Coh{k}$ decides every template admitting a weak near-unanimity polymorphism), deciding whether constant-width $\Coh{k}$ solves $\CSP(\mathbb{A})$ for every finite Maltsev algebra $\mathbb{A}$ generating a solvable variety in commutator theory is a natural joint generalization of both results. Finally, our induction yields a constant width $k(\calF, r)$ depending on the family and arity, whereas the GitHub draft~\cite[Theorem~A]{Duv26} obtains explicit width $k \ge \max(3, r)$ on its restricted solvable subclass $\calC$; determining whether $k(G, r)$ can be bounded polynomially in $r$ and group invariants such as chief length or Fitting height---or even independently of $|G|$ for fixed $r$---remains open.
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
 
-{\footnotesize
+{\footnotesize\raggedright
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\setlength{\itemsep}{1.8pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
 
 \bibitem{BHZ26}
 L.~Barto, M.~Hadek, and D.~Zhuk,
@@ -68,7 +68,7 @@ in \emph{Proc.\ 39th Annual ACM/IEEE Symposium on Logic in Computer Science (LIC
 \bibitem{Duv26}
 Draft (GitHub repository \texttt{Duvet05/cohomological-consistency}),
 \emph{Cohomological $k$-consistency on group coset-CSPs},
-unrefereed preprint (November 2026), \mbox{\url{https://github.com/Duvet05/cohomological-consistency}}
+GitHub draft (November 23, 2026; unrefereed), \mbox{\url{https://github.com/Duvet05/cohomological-consistency}}
 
 \bibitem{FV98}
 T.~Feder and M.~Y. Vardi,

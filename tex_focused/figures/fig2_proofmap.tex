@@ -1,43 +1,49 @@
 \begin{figure}[t]
 \centering
-\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  font=\scriptsize,
-  every node/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  lbox/.style={draw, rounded corners=2.5pt, align=center, inner sep=5pt, minimum height=0.95cm},
+  font=\footnotesize,
+  every node/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\centering}},
+  lbox/.style={draw, rounded corners=2.5pt, align=flush center, inner sep=4.5pt, minimum height=1.18cm},
   fnd/.style={lbox, fill=accentbluefill, draw=accentblue, thick},
   red/.style={lbox, fill=accentamberfill, draw=accentamber, thick},
   c1/.style={lbox, fill=teal!12!white, draw=teal!75!black, thick},
-  c2/.style={lbox, fill=accentpurplefill, draw=accentpurple, thick},
+  c2/.style={lbox, fill=accentpurplefill, draw=accentpurple, double, double distance=1.1pt, thick},
   thm/.style={lbox, fill=okgreenfill, draw=okgreen, very thick},
-  arr/.style={-{Stealth[length=5pt]}, thick, draw=black!75}
+  arr/.style={-{Stealth[length=5.5pt]}, thick, draw=black!75}
 ]
 
-\node[fnd] (F1) at (-5.6, 0) {\textbf{Maltsev Fixpoints \&}\\\textbf{Exact Pinning-Lifting} (Theorem~\ref{thm:maltsev})\\{\tiny $\calS(U)$ cosets; $\calS(U_0) = \pi_{U_0}(\Sol(\calJ))$}};
-\node[fnd] (F2) at (0, 0) {\textbf{Multi-Sorted $p$-Group}\\\textbf{Nullstellensatz} (Theorem~\ref{thm:nilpotent_pc})\\{\tiny Chief-series backward RREF; $\mathbb{E}_w[F] \equiv 0$}};
-\node[fnd] (F3) at (5.6, 0) {\textbf{Subdirect Reduction \&}\\\textbf{$1$-Cocycle Exactness} (Proposition~\ref{prop:cocycle})\\{\tiny $\Sol(\calJ)\neq\emptyset \iff \mathbf{c}^* \in \im(\Phi)$; locality}};
+\node[fnd, text width=4.95cm] (F1) at (-5.50, 0) {\textbf{Maltsev Fixpoints \&}\\\textbf{Pinning-Lifting} (Thm.~\ref{thm:maltsev})\\{\scriptsize $\calS(U)$ cosets; $\calS(U_0) = \pi_{U_0}(\Sol(\calJ))$}};
+\node[fnd, text width=4.95cm] (F2) at (0, 0) {\textbf{Multi-Sorted $p$-Group}\\\textbf{Nullstellensatz} (Thm.~\ref{thm:nilpotent_pc})\\{\scriptsize Chief-series RREF; $\mathbb{E}_w[F] \equiv 0$}};
+\node[fnd, text width=4.95cm] (F3) at (5.50, 0) {\textbf{Subdirect Reduction \&}\\\textbf{$1$-Cocycle} (Prop.~\ref{prop:cocycle})\\{\scriptsize $\Sol(\calJ)\neq\emptyset \iff \mathbf{c}^* \in \im(\Phi)$}};
 
-\node[red, minimum width=16.8cm] (M) at (0, -2.05) {\textbf{Strong Induction on $\max_{G\in\calF} |G|$: Monolithic Reduction \& Full-Group Tagging (Section~\ref{sec:solvable})}\\[2pt]
-{\scriptsize Eliminate non-monolithic order-$M$ groups (Prop~\ref{prop:cocycle}(1)); adjoin one monolithic solvable $\Gamma$ ($N = \operatorname{Mon}(\Gamma) \cong \F_p^d$, $Q = \Gamma/N \in \calF_{i-1}$);}\\
-{\scriptsize tag $Z_x := N$ exclusively on $X_{\mathrm{full}}$ ($\pi_x(\calS(\{x\})) = Q$), shifting every variable in $X_{\mathrm{other}}$ into a proper subgroup in $\calF_{i-1}$.}};
+\node[red, text width=15.95cm] (M) at (0, -2.18) {\textbf{Strong Induction on $\max_{G\in\calF} |G|$: Monolithic Reduction \& Full-Group Tagging (Section~\ref{sec:solvable})}\\[2pt]
+{\scriptsize Eliminate non-monolithic order-$M$ groups (Prop.~\ref{prop:cocycle}(1)); adjoin one monolithic solvable $\Gamma$ ($N = \operatorname{Mon}(\Gamma) \cong \F_p^d$, $Q = \Gamma/N \in \calF_{i-1}$);}\\
+{\scriptsize tag $Z_x := N$ exclusively on $X_{\mathrm{full}}$ ($q_x(\calS(\{x\})) = Q$), shifting every variable in $X_{\mathrm{other}}$ into a proper subgroup in $\calF_{i-1}$.}};
 
-\node[c1, minimum width=7.2cm, minimum height=3.2cm] (C1) at (-4.80, -5.35) {\textbf{Case 1: Central Monolith ($N \le Z(\Gamma)$)}\\[4pt]
-  1.\ \textbf{Hall Simultaneous Alignment} (Lemma~\ref{lem:hall}):\\
-  $\mathbf{g}\overline{H}\mathbf{g}^{-1} = \overline{P}_p^* \cdot \overline{R}'$, with $\overline{P}_p^* = \Sol(\calJ_{Q_p})$.\\[4pt]
+\node[c1, text width=6.95cm, minimum height=3.55cm] (C1) at (-4.50, -5.70) {%
+\begin{minipage}[t][3.20cm][t]{\linewidth}\centering
+\textbf{Case 1: Central Monolith ($N \le Z(\Gamma)$)}\\[5pt]
+  {\scriptsize 1.\ \textbf{Hall Simultaneous Alignment} (Lemma~\ref{lem:hall}):\\
+  $\mathbf{g}\overline{H}\mathbf{g}^{-1} = \overline{P}_p^* \cdot \overline{R}'$, with $\overline{P}_p^* = \Sol(\calJ_{Q_p})$.\\[5pt]
   2.\ \textbf{Solvable Central Lifting} (Proposition~\ref{prop:central_solv}):\\
   $\Phi(\overline{R}') = \{0\}$; $r_{\max}$-powering kills $\mathbf{z}(\tilde{\mathbf{r}})$;\\
-  Thm~\ref{thm:nilpotent_pc} on $\alpha_*(w)$ forces $\mathbf{c}^* \in \im(\Phi)$.};
+  Thm.~\ref{thm:nilpotent_pc} on $\alpha_*(w)$ forces $\mathbf{c}^* \in \im(\Phi)$.}%
+\end{minipage}};
 
-\node[c2, minimum width=9.0cm, minimum height=3.2cm] (C2) at (3.90, -5.35) {\textbf{Case 2: Non-Central Monolith ($N \not\le Z(\Gamma)$)}\\[3pt]
-  1.\ Full-group tagging makes $\Vcok$ \textbf{semisimple}.\\[2pt]
+\node[c2, text width=8.45cm, minimum height=3.55cm] (C2) at (3.75, -5.70) {%
+\begin{minipage}[t][3.20cm][t]{\linewidth}\centering
+\textbf{Case 2: Non-Central Monolith ($N \not\le Z(\Gamma)$)}\\[3pt]
+  {\scriptsize 1.\ Full-group tagging makes $\Vcok$ \textbf{semisimple}.\\[2pt]
   2.\ \textbf{Iterated-Kernel Stabilization} (Lemma~\ref{lem:iterated_kernel}):\\
   $U^* = \Phi(K_*) \subseteq \im(\Phi)$; $\widetilde{V} = \Vcok/U^*$ faithful over $\overline{Q}_* \le \prod_j A_j$.\\[2pt]
   3.\ \textbf{Fitting-Height \& Coprime Coboundary} (Lemma~\ref{lem:fitting_coboundary}):\\
-  $\pi_j(O_{p'}(\overline{Q}_*)) \neq \{1\}$ $\implies$ $\widetilde{\Phi}$ is a coboundary $\implies$ $\Phi(H_1) \subseteq W$.\\[2pt]
-  4.\ \textbf{Dual-Socle Vanishing} (Lemma~\ref{lem:dualsocle}): $\mathbf{c}^* \in W$ for every max $W \supseteq U^*$.};
+  $\pi_j(O_{p'}(\overline{Q}_*)) \neq \{1\} \implies \widetilde{\Phi}$ is a coboundary $\implies \Phi(H_1) \subseteq W$.\\[2pt]
+  4.\ \textbf{Dual-Socle Vanishing} (Lemma~\ref{lem:dualsocle}):\\
+  $\mathbf{c}^* \in W$ for every maximal $W \supseteq U^*$.}%
+\end{minipage}};
 
-\node[thm, minimum width=16.8cm] (END) at (0, -8.55) {\textbf{Theorem~\ref{thm:main} / Theorem~\ref{thm:solvable}: Completeness for All Finite Solvable Groups (CFSG-Free)}\\[2pt]
-In Case~2, $\mathbf{c}^* + U^* \in \Rad_{\overline{H}}(\widetilde{V}) = \{0\} \implies \mathbf{c}^* \in U^* = \Phi(K_*) \subseteq \im(\Phi) \implies \Sol(\calJ) \neq \emptyset$.};
+\node[thm, text width=15.95cm] (END) at (0, -8.95) {\textbf{Theorem~\ref{thm:main} / Theorem~\ref{thm:solvable}: Completeness for All Finite Solvable Groups (CFSG-Free)}\\[2pt]
+{\scriptsize In Case~2, $\mathbf{c}^* + U^* \in \Rad_{\overline{H}}(\widetilde{V}) = \{0\} \implies \mathbf{c}^* \in U^* = \Phi(K_*) \subseteq \im(\Phi) \implies \Sol(\calJ) \neq \emptyset$.}};
 
 \draw[arr] (F1.south) -- (M.north -| F1.south);
 \draw[arr] (F2.south) -- (M.north -| F2.south);
@@ -47,8 +53,7 @@ In Case~2, $\mathbf{c}^* + U^* \in \Rad_{\overline{H}}(\widetilde{V}) = \{0\} \i
 \draw[arr] (C1.south) -- (END.north -| C1.south);
 \draw[arr] (C2.south) -- (END.north -| C2.south);
 
-\end{tikzpicture}%
-}
-\caption{\textbf{Proof architecture for Theorem~\ref{thm:main} (CFSG-free).} The three foundational tools of Section~\ref{sec:prelims} (blue) feed a single strong induction on group order (amber) that splits each monolithic solvable extension $1 \to N \to \Gamma \to Q \to 1$ into a central case (teal, Section~\ref{sec:solv_central}) and a non-central case (purple, Section~\ref{sec:solv_noncentral}), closing every finite solvable family in Theorem~\ref{thm:solvable} (green).}
+\end{tikzpicture}
+\caption{\textbf{Proof architecture for Theorem~\ref{thm:main} (CFSG-free).} The three foundational tools of Section~\ref{sec:prelims} (blue) feed a single strong induction on group order (amber) that splits each monolithic solvable extension $1 \to N \to \Gamma \to Q \to 1$ into a central case (teal, single border, Section~\ref{sec:solv_central}) and a non-central case (purple, double border, Section~\ref{sec:solv_noncentral}), closing every finite solvable family in Theorem~\ref{thm:solvable} (green).}
 \label{fig:proofmap}
 \end{figure}

@@ -4,100 +4,106 @@
 \begin{tikzpicture}[
   font=\footnotesize,
   every node/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  box/.style={draw, rounded corners=2pt, minimum height=0.68cm, inner sep=3.5pt, align=center},
+  box/.style={draw, rounded corners=2pt, minimum height=0.72cm, inner sep=3pt, align=flush center},
   ok/.style={box, fill=okgreenfill, draw=okgreen, thick, text=black},
-  part/.style={box, fill=accentamberfill, draw=accentamber, thick, text=black},
-  fail/.style={box, fill=failredfill, draw=failred, thick, text=black},
-  open/.style={box, fill=opengreyfill, draw=opengrey, dashed, text=black},
+  fail/.style={box, preaction={fill=failredfill}, pattern=north east lines, pattern color=failred!45!white, draw=failred, thick, text=black},
+  expref/.style={box, fill=accentbluefill, draw=accentblue, densely dashdotted, thick, text=black},
+  open/.style={box, fill=opengreyfill, draw=opengrey, dashed, thick, text=black},
   hdr/.style={font=\small\bfseries, text=black},
   subhdr/.style={font=\scriptsize\bfseries, anchor=west},
   arr/.style={-{Stealth[length=5.5pt]}, thick, draw=black!75}
 ]
 
-\node[ok, minimum width=2.8cm, minimum height=0.44cm] at (2.1, 1.00) {Proved (Solved)};
-\node[part, minimum width=3.5cm, minimum height=0.44cm] at (5.85, 1.00) {Partial Subclass Only};
-\node[fail, minimum width=2.9cm, minimum height=0.44cm] at (9.65, 1.00) {Proved to Fail};
-\node[open, minimum width=3.8cm, minimum height=0.44cm] at (13.75, 1.00) {Open / Proved in~\cite{Goe26Exp}};
+\node[ok, minimum width=2.7cm, minimum height=0.46cm] at (2.15, 1.05) {Proved (Solved)};
+\node[fail, minimum width=2.9cm, minimum height=0.46cm] at (5.55, 1.05) {Proved to Fail};
+\node[expref, minimum width=4.4cm, minimum height=0.46cm] at (9.80, 1.05) {Proved in Expanded~\cite{Goe26Exp}};
+\node[open, minimum width=2.4cm, minimum height=0.46cm] at (13.80, 1.05) {Open};
 
-\node[hdr, anchor=west] at (0, 0.18) {(A) Consistency Hierarchies on Finite-Group Coset CSPs: Competing Algorithms vs.\ \'O~Conghaile's $\Coh{k}$};
+\node[hdr, anchor=west] at (0, 0.25) {(A) Consistency Hierarchies on Finite-Group Coset CSPs: Competing Algorithms vs.\ \'O~Conghaile's $\Coh{k}$};
 
-\node[font=\scriptsize\bfseries, anchor=east] at (4.15, -0.44) {Algorithm / Hierarchy};
-\node[font=\scriptsize\bfseries, align=center] at (5.55, -0.44) {Abelian\\[-1pt]{\tiny groups}};
-\node[font=\scriptsize\bfseries, align=center] at (8.55, -0.44) {Nilpotent\\[-1pt]{\tiny non-abelian ($D_4,\dots$)}};
-\node[font=\scriptsize\bfseries, align=center] at (12.15, -0.44) {Solvable\\[-1pt]{\tiny non-nilpotent ($S_3, A_4, S_4,\dots$)}};
-\node[font=\scriptsize\bfseries, align=center] at (16.15, -0.44) {Non-solvable\\[-1pt]{\tiny($A_5, S_{18}$, Monster, $\dots$)}};
+\node[font=\scriptsize\bfseries, anchor=east] at (3.60, -0.44) {Algorithm / Hierarchy};
+\node[font=\scriptsize\bfseries, align=flush center] at (4.76, -0.44) {Abelian\\[-1pt]{\scriptsize\normalfont groups}};
+\node[font=\scriptsize\bfseries, align=flush center] at (7.52, -0.44) {Nilpotent\\[-1pt]{\scriptsize\normalfont non-abelian ($D_4,\dots$)}};
+\node[font=\scriptsize\bfseries, align=flush center] at (10.94, -0.44) {Solvable\\[-1pt]{\scriptsize\normalfont non-nilp.\ ($S_3, A_4, S_4,\dots$)}};
+\node[font=\scriptsize\bfseries, align=flush center] at (14.88, -0.44) {Non-solvable\\[-1pt]{\scriptsize\normalfont ($A_5, S_{18}$, Monster, $\dots$)}};
 
-\node[subhdr, text=failred!80!black] at (0.05, -0.98) {Competing Linear and Affine Hierarchies (Prior Work \& Remark~\ref{rem:nilpotent}; Each Fails on Finite Groups):};
+\node[subhdr, text=failred!80!black] at (0.00, -1.08) {Competing Linear and Affine Hierarchies (Prior Work \& Remark~\ref{rem:nilpotent}; Each Fails on Some Finite Group):};
 
-\node[anchor=east, font=\scriptsize, align=right] at (4.15, -1.68) {\textbf{Saturated affine consistency}\\[-1pt]{\scriptsize\& raw $\Z$-width (non-singleton~\cite{Gka26})}};
-\node[ok, text width=2.05cm] at (5.55, -1.68) {\scriptsize Solved~\cite{Gka26}};
-\node[ok, text width=3.15cm] at (8.55, -1.68) {\scriptsize Solved~\cite{Gka26}};
-\node[fail, text width=3.30cm] at (12.15, -1.68) {\scriptsize Fails on every\\[-1pt]\scriptsize non-nilpotent $G$~\cite{Gka26}};
-\node[fail, text width=3.95cm] at (16.15, -1.68) {\scriptsize Fails on every\\[-1pt]\scriptsize non-nilpotent $G$~\cite{Gka26}};
+\node[anchor=east, font=\scriptsize, align=right] at (3.60, -1.86) {\textbf{Saturated affine}\\[-1pt]\textbf{consistency} {\scriptsize\& raw $\Z$-width}\\[-1pt]{\scriptsize(non-singl.~\cite{Gka26})}};
+\node[ok, text width=1.82cm, minimum height=0.90cm] at (4.76, -1.86) {\scriptsize Solved~\cite{Gka26}};
+\node[ok, text width=3.12cm, minimum height=0.90cm] at (7.52, -1.86) {\scriptsize Solved~\cite{Gka26}};
+\node[fail, text width=3.18cm, minimum height=0.90cm] at (10.94, -1.86) {\scriptsize Fails on every\\[-1pt]\scriptsize non-nilpotent $G$~\cite{Gka26}};
+\node[fail, text width=3.95cm, minimum height=0.90cm] at (14.88, -1.86) {\scriptsize Fails on every\\[-1pt]\scriptsize non-nilpotent $G$~\cite{Gka26}};
 
-\node[anchor=east, font=\scriptsize, align=right] at (4.15, -2.90) {\textbf{$\Z$-affine $k$-consistency}\\[-1pt]{\scriptsize\cite{DO24}}};
-\node[ok, text width=2.05cm] at (5.55, -2.90) {\scriptsize Solved~\cite{DO24,LP25}};
-\node[ok, text width=3.15cm] at (8.55, -2.90) {\scriptsize Solved (Rem.~\ref{rem:nilpotent}, from~\cite[Thm.~3.8]{Gka26};\\[-1pt]\scriptsize odd $2$-nilp.~\cite{LP25})};
-\node[fail, text width=3.30cm] at (12.15, -2.90) {\scriptsize Fails on every non-nilp.\ $G$\\[-1pt]\scriptsize (\cite[Thm.~B]{Duv26}; Rem.~\ref{rem:nilpotent})};
-\node[fail, text width=3.95cm] at (16.15, -2.90) {\scriptsize Fails on every non-nilp.\ $G$~\cite{Duv26}\\[-1pt]\scriptsize (Rem.~\ref{rem:nilpotent}; $S_d$, $d\!\ge\!18$~\cite{LP25})};
+\node[anchor=east, font=\scriptsize, align=right] at (3.60, -3.22) {\textbf{$\Z$-affine}\\[-1pt]\textbf{$k$-consistency}~\cite{DO24}};
+\node[ok, text width=1.82cm, minimum height=1.38cm] at (4.76, -3.22) {\scriptsize Solved~\cite{DO24,LP25}};
+\node[ok, text width=3.12cm, minimum height=1.38cm] at (7.52, -3.22) {\scriptsize Solved (Thm.~\ref{thm:nilpotent_pc} + Rem.~\ref{rem:nilpotent};\\[-1pt]\scriptsize cf.~\cite[Thm.~3.8]{Gka26};\\[-1pt]\scriptsize odd $2$-nilp.~\cite{LP25})};
+\node[fail, text width=3.18cm, minimum height=1.38cm] at (10.94, -3.22) {\scriptsize Fails on every\\[-1pt]\scriptsize non-nilp.~$G$\\[-1pt]\scriptsize (\cite[Thm.~B]{Duv26}; Rem.~\ref{rem:nilpotent})};
+\node[fail, text width=3.95cm, minimum height=1.38cm] at (14.88, -3.22) {\scriptsize Fails on every non-nilp.\ $G$~\cite{Duv26}\\[-1pt]\scriptsize (Rem.~\ref{rem:nilpotent}; $S_d$, $d\!\ge\!18$~\cite{LP25})};
 
-\node[anchor=east, font=\scriptsize, align=right] at (4.15, -4.16) {\textbf{Affine Sherali--Adams $\mathrm{BA}^k$}\\[-1pt]{\scriptsize\cite{CZ23b}}};
-\node[ok, text width=2.05cm] at (5.55, -4.16) {\scriptsize Solved~\cite{CZ23b,LP25}};
-\node[ok, text width=3.15cm] at (8.55, -4.16) {\scriptsize Solved (refines $\Z$-affine;\\[-1pt]\scriptsize Rem.~\ref{rem:nilpotent}; odd $2$-nilp.~\cite{LP25})};
-\node[fail, text width=3.30cm] at (12.15, -4.16) {\scriptsize Fails on all non-nilp.\ $G$\\[-1pt]\scriptsize (Rem.~\ref{rem:nilpotent}; \cite[Rem.~5.9]{Duv26})};
-\node[fail, text width=3.95cm] at (16.15, -4.16) {\scriptsize Fails on $S_d$ ($d\!\ge\!18$)~\cite{LP25}\\[-1pt]\scriptsize \& every non-nilp.\ $G$ (Rem.~\ref{rem:nilpotent})};
+\node[anchor=east, font=\scriptsize, align=right] at (3.60, -4.74) {\textbf{Affine Sherali--Adams}\\[-1pt]\textbf{$\mathrm{BA}^k$}~\cite{CZ23b}};
+\node[ok, text width=1.82cm, minimum height=1.24cm] at (4.76, -4.74) {\scriptsize Solved~\cite{CZ23b,LP25}};
+\node[ok, text width=3.12cm, minimum height=1.24cm] at (7.52, -4.74) {\scriptsize Solved (refines $\Z$-affine;\\[-1pt]\scriptsize Rem.~\ref{rem:nilpotent};\\[-1pt]\scriptsize odd~$2$-nilp.~\cite{LP25})};
+\node[fail, text width=3.18cm, minimum height=1.24cm] at (10.94, -4.74) {\scriptsize Fails on all non-nilp.~$G$\\[-1pt]\scriptsize (Rem.~\ref{rem:nilpotent};\\[-1pt]\scriptsize \cite[Rem.~5.9]{Duv26})};
+\node[fail, text width=3.95cm, minimum height=1.24cm] at (14.88, -4.74) {\scriptsize Fails on $S_d$ ($d\!\ge\!18$)~\cite{LP25}\\[-1pt]\scriptsize \& every non-nilp.\ $G$ (Rem.~\ref{rem:nilpotent})};
 
-\node[anchor=east, font=\scriptsize, align=right] at (4.15, -5.44) {\textbf{$\mathrm{BLP}+\mathrm{AIP}$, $\mathrm{CLAP}$ \&}\\[-1pt]\textbf{$\mathrm{Singleton\ BLP+AIP}$}};
-\node[ok, text width=2.05cm] at (5.55, -5.44) {\scriptsize Solved~\cite{BGWZ20,CZ23,LP25,Zhu26}};
-\node[fail, text width=3.15cm] at (8.55, -5.44) {\scriptsize Fails on $D_4$-template\\[-1pt]\scriptsize (domain size $8$~\cite{Zhu26})};
-\node[fail, text width=3.30cm] at (12.15, -5.44) {\scriptsize Fails ($D_4 < S_4$~\cite{Zhu26};\\[-1pt]\scriptsize $\mathrm{BLP}/\mathrm{CLAP}$: non-nilp.~\cite{Duv26})};
-\node[fail, text width=3.95cm] at (16.15, -5.44) {\scriptsize Fails ($D_4 < S_5$~\cite{Zhu26}; $\mathrm{BLP}/\mathrm{CLAP}$:\\[-1pt]\scriptsize $S_d$, $d\!\ge\!18$~\cite{LP25}; non-nilp.~\cite{Duv26})};
+\node[anchor=east, font=\scriptsize, align=right] at (3.60, -6.18) {\textbf{$\mathrm{BLP}+\mathrm{AIP}$, $\mathrm{CLAP}$ \&}\\[-1pt]\textbf{$\mathrm{Singleton\ BLP+AIP}$}};
+\node[ok, text width=1.82cm, minimum height=1.22cm] at (4.76, -6.18) {\scriptsize Solved\\[-1pt]\scriptsize \cite{BGWZ20,CZ23,LP25,Zhu26}};
+\node[fail, text width=3.12cm, minimum height=1.22cm] at (7.52, -6.18) {\scriptsize Fails on $D_4$-template\\[-1pt]\scriptsize (domain size $8$~\cite{Zhu26})};
+\node[fail, text width=3.18cm, minimum height=1.22cm] at (10.94, -6.18) {\scriptsize Fails ($D_4 < S_4$~\cite{Zhu26};\\[-1pt]\scriptsize $\mathrm{BLP}/\mathrm{CLAP}$: non-nilp.~\cite{Duv26})};
+\node[fail, text width=3.95cm, minimum height=1.22cm] at (14.88, -6.18) {\scriptsize Fails ($D_4 < S_5$~\cite{Zhu26};\\[-1pt]\scriptsize $\mathrm{BLP}/\mathrm{CLAP}$: $S_d$, $d\!\ge\!18$~\cite{LP25};\\[-1pt]\scriptsize non-nilp.~\cite{Duv26})};
 
-\draw[black!35, dashed, thick] (0, -6.22) -- (18.4, -6.22);
+\draw[black!35, dashed, thick] (0, -7.08) -- (16.96, -7.08);
 
-\node[subhdr, text=okgreen!85!black] at (0.05, -6.58) {Cohomological $k$-Consistency ($\Coh{k}$~\cite{OC22}): BEFORE (Prior Work) $\to$ AFTER (This Paper):};
+\node[subhdr, text=okgreen!85!black] at (0.00, -7.46) {Cohomological $k$-Consistency ($\Coh{k}$~\cite{OC22}): BEFORE (Top Row) $\downarrow$ AFTER (Bottom Row):};
 
-\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.15, -7.48) {Cohomological $\Coh{k}$\\[-1pt]{\scriptsize\normalfont BEFORE (Prior Work)}};
-\node[ok, text width=2.05cm] at (5.55, -7.48) {\scriptsize Solved~\cite{OC22}};
-\node[ok, text width=3.15cm] at (8.55, -7.48) {\scriptsize Solved~\cite[Cor.~AO.3]{Gka26}};
-\node[part, text width=3.30cm] at (12.15, -7.48) {\scriptsize Subclass $\calC$ only~\cite{Duv26}\\[-1pt]\scriptsize ($S_3, A_4$, ab.\ Sylows);\\[-1pt]\scriptsize $S_4$ \& rest open};
-\node[open, text width=3.95cm] at (16.15, -7.48) {\scriptsize Open~\cite{Gka26}};
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (3.60, -8.34) {Cohomological $\Coh{k}$\\[-1pt]{\scriptsize\normalfont BEFORE (Prior Work)}};
+\node[ok, text width=1.82cm, minimum height=1.08cm] (A1B) at (4.76, -8.34) {\scriptsize Solved~\cite{OC22}};
+\node[ok, text width=3.12cm, minimum height=1.08cm] (A2B) at (7.52, -8.34) {\scriptsize Solved~\cite[Cor.~AO.3]{Gka26}};
+\node[ok, text width=1.50cm, inner sep=2pt, minimum height=1.08cm] (A3Ba) at (10.09, -8.34) {\scriptsize Subclass $\calC$\\[-1pt]\scriptsize only~\cite{Duv26}};
+\node[open, text width=1.52cm, inner sep=2pt, minimum height=1.08cm] (A3Bb) at (11.79, -8.34) {\scriptsize $S_4$ \& rest\\[-1pt]\scriptsize open~\cite{Gka26}};
+\node[open, text width=3.95cm, minimum height=1.08cm] (A4B) at (14.88, -8.34) {\scriptsize Open~\cite{Gka26}};
 
-\node[anchor=east, font=\scriptsize\bfseries, text=okgreen, align=right] at (4.15, -8.98) {Cohomological $\Coh{k}$\\[-1pt]{\scriptsize AFTER (This Paper)}};
-\node[ok, text width=2.05cm] at (5.55, -8.98) {\scriptsize Solved~\cite{OC22}};
-\node[ok, text width=3.15cm] at (8.55, -8.98) {\scriptsize Solved\\[-1pt]\scriptsize (Thms~\ref{thm:main}, \ref{thm:nilpotent_pc}; cf.~\cite{Gka26})};
-\node[ok, text width=3.30cm, very thick] at (12.15, -8.98) {\scriptsize\textbf{ALL SOLVED}\\[-1pt]\scriptsize (arbitrary Sylows \& Fitting\\[-1pt]\scriptsize height, CFSG-free; Thm~\ref{thm:main})};
-\node[open, text width=3.95cm] at (16.15, -8.98) {\scriptsize Not proved here; sporadics,\\[-1pt]\scriptsize exceptionals, low-dim.\ classicals,\\[-1pt]\scriptsize $A_n, S_n$ ($n\!\le\!74$) proved in~\cite{Goe26Exp}};
+\node[anchor=east, font=\scriptsize\bfseries, text=okgreen, align=right] at (3.60, -10.60) {Cohomological $\Coh{k}$\\[-1pt]{\scriptsize AFTER (This Paper)}};
+\node[ok, text width=1.82cm, minimum height=1.84cm] (A1A) at (4.76, -10.60) {\scriptsize Solved~\cite{OC22}};
+\node[ok, text width=3.12cm, minimum height=1.84cm] (A2A) at (7.52, -10.60) {\scriptsize Solved\\[-1pt]\scriptsize (Thms.~\ref{thm:main}, \ref{thm:nilpotent_pc}; cf.~\cite{Gka26})};
+\node[ok, text width=3.18cm, minimum height=1.84cm, very thick] (A3A) at (10.94, -10.60) {\scriptsize\textbf{ALL SOLVED}\\[-1pt]\scriptsize (arbitrary Sylows\\[-1pt]\scriptsize \& Fitting height,\\[-1pt]\scriptsize CFSG-free; Thm.~\ref{thm:main})};
+\node[expref, text width=2.10cm, inner sep=2.5pt, minimum height=1.84cm] (A4Aa) at (13.93, -10.60) {\scriptsize\textbf{In~\cite{Goe26Exp}:}\\[-1pt]\scriptsize sporadics, exc.,\\[-1pt]\scriptsize low-dim.\\[-1pt]\scriptsize classicals,\\[-1pt]\scriptsize $A_n, S_n$ ($n\!\le\!74$)};
+\node[open, text width=1.60cm, inner sep=2pt, minimum height=1.84cm] (A4Ab) at (16.09, -10.60) {\scriptsize\textbf{Open:}\\[-1pt]\scriptsize higher-dim.\\[-1pt]\scriptsize classicals;\\[-1pt]\scriptsize $A_n, S_n$ ($n\!\ge\!75$)};
 
-\draw[black!30, thick] (0, -9.98) -- (18.4, -9.98);
-\node[hdr, anchor=west] at (0, -10.42) {(B) Solvable Hierarchy for Constant-Width $\Coh{k}$: Before $\to$ After};
+\draw[arr] (A1B.south) -- (A1A.north);
+\draw[arr] (A2B.south) -- (A2A.north);
+\draw[arr] (A3A.north |- A3Ba.south) -- (A3A.north);
+\draw[arr] (A4B.south) -- (A4B.south |- A4Aa.north);
 
-\node[font=\scriptsize\bfseries, anchor=east] at (4.45, -11.00) {Solvable Stratum};
-\node[font=\scriptsize\bfseries] at (7.35, -11.00) {BEFORE (Prior Work)};
-\node[font=\scriptsize\bfseries] at (14.35, -11.00) {AFTER (This Paper, Theorem~\ref{thm:main})};
+\draw[black!30, thick] (0, -11.78) -- (16.96, -11.78);
+\node[hdr, anchor=west] at (0, -12.24) {(B) Solvable Hierarchy for Constant-Width $\Coh{k}$: BEFORE (Top Row) $\downarrow$ AFTER (Bottom Row)};
 
-\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -11.80) {Abelian groups\\[-1pt]{\scriptsize\normalfont(Fitting height $1$, class $1$)}};
-\node[ok, text width=4.65cm] at (7.35, -11.80) {\scriptsize Solved by $\Coh{k}$ (\'O~Conghaile~\cite[Thm.~8]{OC22})};
-\draw[arr] (9.88, -11.80) -- (10.52, -11.80);
-\node[ok, text width=7.45cm] at (14.35, -11.80) {\scriptsize Subsumed (Theorem~\ref{thm:main})};
+\node[font=\scriptsize\bfseries, anchor=east] at (3.60, -13.14) {Solvable Stratum};
+\node[font=\scriptsize\bfseries, align=flush center] at (5.16, -13.14) {Abelian groups\\[-1pt]{\scriptsize\normalfont Fitting height $1$,}\\[-1pt]{\scriptsize\normalfont class $1$}};
+\node[font=\scriptsize\bfseries, align=flush center] at (8.24, -13.14) {Nilpotent groups\\[-1pt]{\scriptsize\normalfont Fitting height $1$,}\\[-1pt]{\scriptsize\normalfont arbitrary class}};
+\node[font=\scriptsize\bfseries, align=flush center] at (11.60, -13.14) {Solvable subclass $\calC$\\[-1pt]{\scriptsize\normalfont coprime abelian normal}\\[-1pt]{\scriptsize\normalfont series ($S_3, A_4,\dots$)}};
+\node[font=\scriptsize\bfseries, align=flush center] at (15.18, -13.14) {General finite solvable\\[-1pt]{\scriptsize\normalfont $S_4$, non-abelian Sylows,}\\[-1pt]{\scriptsize\normalfont any Fitting height $h \ge 2$}};
 
-\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -12.84) {Nilpotent groups\\[-1pt]{\scriptsize\normalfont(Fitting height $1$, any class)}};
-\node[ok, text width=4.65cm] at (7.35, -12.84) {\scriptsize Solved by $\Coh{k}$ (Gkantzounis~\cite[Cor.~AO.3]{Gka26})};
-\draw[arr] (9.88, -12.84) -- (10.52, -12.84);
-\node[ok, text width=7.45cm] at (14.35, -12.84) {\scriptsize Subsumed; self-contained $p$-group Nullstellensatz (Thm~\ref{thm:nilpotent_pc})};
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (3.60, -14.82) {Cohomological $\Coh{k}$\\[-1pt]{\scriptsize\normalfont BEFORE (Prior Work)}};
+\node[ok, text width=2.56cm, minimum height=1.72cm] (B1B) at (5.16, -14.82) {\scriptsize Solved by $\Coh{k}$\\[-1pt]\scriptsize (\'O~Conghaile\\[-1pt]\scriptsize \cite[Thm.~8]{OC22})};
+\node[ok, text width=3.02cm, minimum height=1.72cm] (B2B) at (8.24, -14.82) {\scriptsize Solved by $\Coh{k}$\\[-1pt]\scriptsize (Gkantzounis\\[-1pt]\scriptsize \cite[Cor.~AO.3]{Gka26})};
+\node[ok, text width=3.26cm, minimum height=1.72cm] (B3B) at (11.60, -14.82) {\scriptsize Solved at $k \ge \max(3,r)$\\[-1pt]\scriptsize (\cite[Thm.~A]{Duv26}, single-sorted;\\[-1pt]\scriptsize abelian Sylows required)};
+\node[open, text width=3.36cm, minimum height=1.72cm] (B4B) at (15.18, -14.82) {\scriptsize\textbf{Open} for $\Coh{k}$~\cite{Gka26,Duv26}\\[-1pt]\scriptsize (impossible for\\[-1pt]\scriptsize sat.\ affine~\cite{Gka26})};
 
-\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -13.98) {Coprime abelian-Sylow\\[-1pt]{\scriptsize\normalfont solvable subclass $\calC$ ($S_3, A_4,\dots$)}};
-\node[part, text width=4.65cm] at (7.35, -13.98) {\scriptsize Solved at \mbox{$k \ge \max(3,r)$} in~\cite[Thm.~A]{Duv26}\\[-1pt]\scriptsize (abelian Sylow subgroups required)};
-\draw[arr] (9.88, -13.98) -- (10.52, -13.98);
-\node[ok, text width=7.45cm] at (14.35, -13.98) {\scriptsize Subsumed (constant $k(\calF,r)$; explicit \mbox{$k \ge \max(3,r)$} in~\cite{Duv26})};
+\node[anchor=east, font=\scriptsize\bfseries, text=okgreen, align=right] at (3.60, -17.44) {Cohomological $\Coh{k}$\\[-1pt]{\scriptsize AFTER (This Paper, Thm.~\ref{thm:main})}};
+\node[ok, text width=2.56cm, minimum height=1.88cm] (B1A) at (5.16, -17.48) {\scriptsize Subsumed\\[-1pt]\scriptsize (Thm.~\ref{thm:main})};
+\node[ok, text width=3.02cm, minimum height=1.88cm] (B2A) at (8.24, -17.48) {\scriptsize Subsumed; self-contained\\[-1pt]\scriptsize $p$-group Nullstellensatz\\[-1pt]\scriptsize (Thm.~\ref{thm:nilpotent_pc})};
+\node[ok, text width=3.26cm, minimum height=1.88cm] (B3A) at (11.60, -17.48) {\scriptsize Subsumed (constant $k(\calF,r)$;\\[-1pt]\scriptsize explicit $k \ge \max(3,r)$\\[-1pt]\scriptsize in~\cite{Duv26})};
+\node[ok, text width=3.36cm, minimum height=1.88cm, very thick] (B4A) at (15.18, -17.48) {\scriptsize\textbf{ALL SOLVED:}\\[-1pt]\scriptsize any order,\\[-1pt]\scriptsize Sylow structure,\\[-1pt]\scriptsize Fitting height \& arity;\\[-1pt]\scriptsize CFSG-free (Thm.~\ref{thm:main})};
 
-\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -15.28) {General finite solvable\\[-1pt]{\scriptsize\normalfont($S_4$, non-abelian Sylows,}\\[-1pt]{\scriptsize\normalfont arbitrary Fitting height $h \ge 2$)}};
-\node[open, text width=4.65cm] at (7.35, -15.28) {\scriptsize\textbf{Open} for $\Coh{k}$~\cite{Gka26,Duv26}\\[-1pt]\scriptsize (impossible for sat.\ affine~\cite{Gka26})};
-\draw[arr] (9.88, -15.28) -- (10.52, -15.28);
-\node[ok, text width=7.45cm, very thick] at (14.35, -15.28) {\scriptsize\textbf{Solved for all finite solvable groups} --- arbitrary order,\\[-1pt]\scriptsize Sylow structure, Fitting height, and arity, CFSG-free (Thm~\ref{thm:main})};
+\draw[arr] (B1B.south) -- (B1A.north);
+\draw[arr] (B2B.south) -- (B2A.north);
+\draw[arr] (B3B.south) -- (B3A.north);
+\draw[arr] (B4B.south) -- (B4A.north);
 
 \end{tikzpicture}%
 }
-\caption{\textbf{Before $\to$ After survey of consistency hierarchies and the finite solvable coset-CSP landscape.} Panel~(A) compares prior linear and affine hierarchies (together with the direct deductions in Remark~\ref{rem:nilpotent}) against \'O~Conghaile's cohomological $k$-consistency ($\Coh{k}$) across four progressively harder classes of finite groups (green = proved to solve all coset CSPs in the class; amber = proved only for a proper subclass; red = proved to fail on some group in the class; grey = open or proved in the expanded version~\cite{Goe26Exp}). Panel~(B) traces the solvable hierarchy before and after Theorem~\ref{thm:main}: prior work covered abelian groups~\cite{OC22}, nilpotent groups~\cite{Gka26}, and in an anonymous November 2026 preprint~\cite{Duv26} a restricted subclass $\calC$ with abelian Sylow subgroups (such as $S_3$ and $A_4$), leaving $S_4$ and general solvable groups open. Theorem~\ref{thm:main} resolves all finite solvable groups without invoking the Classification of Finite Simple Groups.}
+\caption{\textbf{Before and after: survey of consistency hierarchies and the finite solvable coset-CSP landscape.} In both panels, prior work sits above this paper's results (top $\downarrow$ bottom), with group classes increasing in generality from left to right. Legend: solid green = proved to solve all coset CSPs in the class; diagonally hatched red = proved to fail on some group in the class; dash-dotted blue = not proved here, proved in the companion expanded version~\cite{Goe26Exp}; dashed grey = open. Panel~(A) compares competing linear and affine hierarchies (with Remark~\ref{rem:nilpotent}) against \'O~Conghaile's cohomological $k$-consistency ($\Coh{k}$). Panel~(B) traces the solvable hierarchy before and after Theorem~\ref{thm:main}: prior work covered abelian groups~\cite{OC22}, nilpotent groups~\cite{Gka26}, and in an anonymous November~23, 2026 GitHub draft~\cite{Duv26} a restricted subclass $\calC$ defined by a coprime abelian normal series ($S_3, A_4,\dots$), leaving $S_4$ and general solvable groups open. Theorem~\ref{thm:main} resolves all finite solvable groups without invoking the Classification of Finite Simple Groups.}
 \label{fig:survey}
 \end{figure}

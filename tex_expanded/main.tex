@@ -11,6 +11,9 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{needspace}
+\usepackage[raggedright]{titlesec}
+\titleformat*{\section}{\Large\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
+\titleformat*{\subsection}{\large\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{enumitem}
 \usepackage{booktabs}
@@ -25,8 +28,10 @@
 \definecolor{linkblue}{RGB}{0,70,170}
 \definecolor{okgreen}{RGB}{27,120,55}
 \definecolor{okgreenfill}{RGB}{217,240,211}
-\definecolor{failred}{RGB}{190,30,45}
-\definecolor{failredfill}{RGB}{252,216,216}
+\definecolor{okgreenchar2}{RGB}{15,85,40}
+\definecolor{okgreenchar2fill}{RGB}{162,216,162}
+\definecolor{failred}{RGB}{185,28,42}
+\definecolor{failredfill}{RGB}{252,224,224}
 \definecolor{opengrey}{RGB}{120,120,125}
 \definecolor{opengreyfill}{RGB}{232,232,235}
 \definecolor{accentblue}{RGB}{30,90,160}
@@ -121,21 +126,22 @@
 
 \title{\Large\bfseries Expanded Version of ``Cohomological $k$-Consistency Decides\\Coset CSPs over All Finite Solvable Groups''}
 \author{Dave Goel}
-\date{\small First version: November 30, 2026. This version (1.24): December 2, 2026.}
+\date{\small First version: November 30, 2026. This version (2.00): December 2, 2026.}
 
 \begin{document}
 \maketitle
 
 \begin{center}
 \small\textbf{NOTE:} This is an expanded version of the more focused article~\cite{Goe26Foc}:\\
-\url{https://doi.org/10.5281/zenodo.24738345}
+\url{https://hexagonmath.org/2612.00186}
 \end{center}
 
 \begin{abstract}
-A central open problem after the Bulatov--Zhuk resolution of the Feder--Vardi Constraint Satisfaction Problem (CSP) dichotomy is whether a single uniform polynomial-time algorithm solves all tractable CSPs, or even all finite-group coset CSPs (systems of coset equations over finite groups). Recent impossibility theorems rule out the major competing linear and affine hierarchies---including $\mathrm{BLP}+\mathrm{AIP}$, $\mathrm{CLAP}$, and $\mathrm{Singleton\ BLP+AIP}$ (which already fail on an $8$-element template arising from the dihedral group $D_4$ of order~$8$), $\Z$-affine $k$-consistency and $\mathrm{BA}^k$ on $S_d$ ($d \ge 18$), and non-singleton saturated affine consistency and raw $\Z$-width (which fail on every non-nilpotent finite group, with an independent anonymous preprint extending the non-nilpotent lower bound to $\Z$-affine $k$-consistency, $\mathrm{BLP}+\mathrm{AIP}$, and $\mathrm{CLAP}$). This leaves \'O~Conghaile's (2022) cohomological $k$-consistency algorithm ($\Coh{k}$) as a leading surviving candidate, previously established for ring-representable structures including finite abelian groups, for all finite nilpotent groups, and for a restricted solvable subclass with abelian Sylow subgroups such as $S_3$ and $A_4$. Here ``solves'' means that for one fixed constant $k$, independent of instance size, $\Coh{k}$ decides every instance in the class.
+After the Bulatov--Zhuk Constraint Satisfaction Problem (CSP) dichotomy, a central open question is whether a single, simple, uniform polynomial-time algorithm solves all tractable CSPs. Coset CSPs over finite groups are a key test case: recent results rule out the major competing linear and affine hierarchies there. \'O~Conghaile's cohomological $k$-consistency ($\Coh{k}$) is a leading remaining candidate, previously established only for abelian groups, nilpotent groups, and a restricted solvable subclass.
 
-Going beyond nilpotent groups and restricted abelian-Sylow subclasses, we prove that for every group $G$ in four broad classes and every arity $r \ge 1$ (variables per constraint), there exists a constant $k = k(G, r)$ such that $\Coh{k}$ solves all $r$-ary coset CSPs over $G$ (and over any finite multi-sorted family $\calF$ drawn from them). First, $\Coh{k}$ solves all finite solvable groups, proved without the Classification of Finite Simple Groups. Second, it solves all $26$ sporadic simple groups and the Tits group---including the Baby Monster and the Monster---with their automorphism groups, universal Schur covers, and wreath products with finite solvable permutation groups. Third, it solves all $10$ infinite families of exceptional groups of Lie type, up to $E_8(q)$, over every finite field. Fourth, it solves all six classical simple families through dimension~$16$ over every finite field (plus odd-characteristic $17$-dimensional orthogonal groups, all $18$-dimensional minus-orthogonal groups, and, in characteristic~$2$, all five classical families through dimension~$18$ and the symplectic and orthogonal families through dimension~$24$), as well as alternating and symmetric groups and their Schur double covers through degree~$74$. Our non-solvable lifting method rests on a commutator condition on perfect linear groups (\emph{factor-commutativity}); we determine its sharp threshold in every characteristic. In odd characteristic it holds through dimension~$15$ and first fails at dimension~$16$, for one explicit group, which is the unique obstruction through dimension~$19$. In characteristic~$2$ it holds through dimension~$24$ and fails at dimension~$25$. Classical groups beyond these dimensions and alternating groups of degree $n \ge 75$ remain open.
+We prove that $\Coh{k}$, with a constant $k$ depending only on the groups and the constraint arity (not on the instance), decides all coset CSPs over any finite family of groups drawn from four broad classes: (1) all finite solvable groups, without the Classification of Finite Simple Groups; (2) all $26$ sporadic simple groups and the Tits group, with their automorphism groups, universal Schur covers, and wreath products with solvable permutation groups; (3) all ten exceptional families of Lie type over every finite field; and (4) all six classical simple families and their automorphism groups through dimension~$16$ over every finite field (several further, up to dimension~$24$ in characteristic~$2$), plus alternating and symmetric groups and their Schur double covers through degree~$74$. Our method for the non-solvable classes rests on a commutator condition on perfect linear groups whose sharp threshold we determine: it first fails in dimension~$16$ in odd characteristic (for one explicit group, which does not block the $16$-dimensional classical groups) and in dimension~$25$ in characteristic~$2$. Larger classical and alternating groups remain open. The solvable-group theorem, the non-solvable lifting engines, the sharp factor-commutativity thresholds, and the simple members of the low-dimensional classical and bounded-degree alternating families are verified in Lean.\footnotemark
 \end{abstract}
+\footnotetext{Theorems 1.1(1), 1.2, 2.3, 2.4, 3.6, 4.2, 4.4, 4.7, 4.10, 4.11, 5.1(1)--(2), 5.2, and 5.3 are proved in Lean 4 from Lean's three standard axioms, and Theorems 1.1(4), 8.2, and 8.3 (for simple members) and Theorem 8.4 are proved from Lean's three standard axioms and Schreier's conjecture, checked with lake comparator using nanoda 0.4.32: \url{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.00/lean}}
 
 \input{sections/sec1_intro}
 \input{sections/sec2_prelims}

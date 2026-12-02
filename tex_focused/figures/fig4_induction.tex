@@ -1,52 +1,46 @@
-\begin{figure}[t]
+\begin{figure}[htbp]
 \centering
-\resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
-  font=\scriptsize,
-  every node/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  box/.style={draw, rounded corners=2.5pt, align=center, inner sep=5.5pt, minimum height=1.75cm},
-  arr/.style={-{Stealth[length=5pt]}, thick, draw=black!75}
+  font=\footnotesize,
+  every node/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000\centering}},
+  stepbox/.style={draw, rounded corners=2.5pt, align=flush center, inner sep=4.5pt, text width=15.0cm},
+  indbox/.style={stepbox, fill=accentamberfill, draw=accentamber, thick},
+  c2box/.style={stepbox, fill=accentpurplefill, draw=accentpurple, double, double distance=1.0pt, thick},
+  endbox/.style={stepbox, fill=okgreenfill, draw=okgreen, very thick},
+  arr/.style={-{Stealth[length=5.5pt]}, thick, draw=black!75}
 ]
 
-\node[box, fill=accentbluefill, draw=accentblue, thick, minimum width=4.8cm] (EXT) at (-6.90, 1.85) {\textbf{Monolithic Solvable Step}\\[2pt]
-$1 \to N \to \Gamma \xrightarrow{\pi} Q \to 1$\\[2pt]
-$N = \F_p^d$ irreducible $\F_p[A]$-module,\\
-$A = Q/C_Q(N) \neq \{1\}$, $O_p(A)=\{1\}$};
+\node[indbox] (S1) at (0, 0)
+  {\textbf{1.\ Monolithic Solvable Step:} $1 \to N \to \Gamma \xrightarrow{q} Q \to 1$\\
+   {\scriptsize $N = \F_p^d$ irreducible $\F_p[A]$-module, \quad $A = Q/C_Q(N) \neq \{1\}$, \quad $O_p(A) = \{1\}$}};
 
-\node[box, fill=accentbluefill!55!white, draw=accentblue, minimum width=4.8cm] (COC) at (-6.90, -1.55) {\textbf{Global $1$-Cocycle (Prop~\ref{prop:cocycle})}\\[2pt]
-$\Phi : \overline{H} \to \Vcok = \coker(M^{(Z)})$\\[2pt]
-$\Sol(\calJ) \neq \emptyset \iff \mathbf{c}^* \in \im(\Phi)$\\
-Full-group tagging $\implies$ $\Vcok$ \textbf{semisimple}};
+\node[indbox, fill=accentamberfill!55!white] (S2) at (0, -1.56)
+  {\textbf{2.\ Global $1$-Cocycle \& Full-Group Tagging (Proposition~\ref{prop:cocycle}):} $\Phi : \overline{H} \to \Vcok = \coker(M^{(Z)})$\\
+   {\scriptsize $\Sol(\calJ) \neq \emptyset \iff \mathbf{c}^* \in \im(\Phi)$; \quad full-group tagging makes every $Z_x = N$ irreducible, so $\Vcok$ is \textbf{semisimple}}};
 
-\node[box, fill=accentpurplefill, draw=accentpurple, thick, minimum width=5.3cm] (CHAIN) at (0.0, 1.85) {\textbf{Iterated-Kernel Chain (Lemma~\ref{lem:iterated_kernel})}\\[2pt]
-$\{0\} = U_{-1}^* \le U_0^* \le U_1^* \le \dots \le U^*$\\[2pt]
-$K_\ell = \ker(\overline{H}\to\Aut(\Vcok/U_{\ell-1}^*))$\\
-$\Phi(K_\ell) = U_\ell^*$ identically as sets};
+\node[c2box] (S3) at (0, -3.14)
+  {\textbf{3.\ Iterated-Kernel Stabilization (Lemma~\ref{lem:iterated_kernel}):} $\{0\} = U_{-1}^* \le U_0^* \le U_1^* \le \dots \le U^*$\\
+   {\scriptsize $K_\ell = \ker(\overline{H} \to \Aut(\Vcok/U_{\ell-1}^*))$, \quad $\Phi(K_\ell) = U_\ell^*$ identically as sets, \quad $U^* = \Phi(K_*) \subseteq \im(\Phi)$}};
 
-\node[box, fill=accentpurplefill!55!white, draw=accentpurple, minimum width=5.3cm] (QUOT) at (0.0, -1.55) {\textbf{Stabilized Semisimple Quotient}\\[2pt]
-$\widetilde{V} := \Vcok / U^* = \bigoplus_{j=1}^t L_j$\\[2pt]
-$\overline{Q}_* := \overline{H}/K_* \hookrightarrow \prod_{j=1}^t A_j$ (subdirect, $A_j \cong A$)\\
-$\widetilde{\Phi} \in Z^1(\overline{Q}_*, \widetilde{V})$};
+\node[c2box, fill=accentpurplefill!55!white] (S4) at (0, -4.74)
+  {\textbf{4.\ Stabilized Semisimple Quotient:} $\widetilde{V} := \Vcok / U^* = \bigoplus_{j=1}^t L_j$\\
+   {\scriptsize $\overline{Q}_* := \overline{H}/K_* \hookrightarrow \prod_{j=1}^t A_j$ (faithful subdirect action, $A_j \cong A$), \quad induced cocycle $\widetilde{\Phi} \in Z^1(\overline{Q}_*, \widetilde{V})$}};
 
-\node[box, fill=accentamberfill, draw=accentamber, thick, minimum width=5.3cm] (FIT) at (7.05, 1.85) {\textbf{Coprime Coboundary (Lemma~\ref{lem:fitting_coboundary})}\\[2pt]
-$N_* := O_{p'}(\overline{Q}_*)$ has $h(\overline{Q}_*/N_*) < h(A)$\\[2pt]
-$\implies \pi_j(N_*) \neq \{1\}$ $\forall j \implies \widetilde{V}^{N_*} = \{0\}$\\
-$\implies \widetilde{\Phi}(\mathbf{g}) = (\mathbf{g}-1)\widetilde{\mathbf{w}}$ is a coboundary};
+\node[c2box] (S5) at (0, -6.38)
+  {\textbf{5.\ Fitting-Height Drop \& Coprime Coboundary (Lemma~\ref{lem:fitting_coboundary}):}\\
+   {\scriptsize $N_* := O_{p'}(\overline{Q}_*)$ has $h(\overline{Q}_*/N_*) < h(A) \implies \pi_j(N_*) \neq \{1\}\;\forall j \implies \widetilde{V}^{N_*} = \{0\} \implies \widetilde{\Phi}(\mathbf{g}) = (\mathbf{g}-1)\widetilde{\mathbf{w}}$}};
 
-\node[box, fill=okgreenfill, draw=okgreen, very thick, minimum width=5.3cm] (RAD) at (7.05, -1.55) {\textbf{Dual-Socle Collapse (Lemma~\ref{lem:dualsocle})}\\[2pt]
-For every maximal $W \supseteq U^*$:\\[2pt]
-$\Phi(H_1) \subseteq W \implies \mathbf{c}^* \in W$\\
-$\implies \mathbf{c}^* + U^* \in \Rad_{\overline{H}}(\widetilde{V}) = \{0\}$\\
-$\implies \mathbf{c}^* \in U^* = \Phi(K_*) \subseteq \im(\Phi)$};
+\node[endbox] (S6) at (0, -8.02)
+  {\textbf{6.\ Dual-Socle Vanishing (Lemma~\ref{lem:dualsocle} \& Theorem~\ref{thm:solvable}):} For every maximal submodule $W \supseteq U^*$,\\
+   {\scriptsize $\Phi(H_1) \subseteq W \implies \mathbf{c}^* \in W \implies \mathbf{c}^* + U^* \in \Rad_{\overline{H}}(\widetilde{V}) = \{0\} \implies \mathbf{c}^* \in U^* = \Phi(K_*) \subseteq \im(\Phi)$}};
 
-\draw[arr] (EXT.south) -- (COC.north);
-\draw[arr] (COC.east) -- ++(0.35,0) |- (CHAIN.west);
-\draw[arr] (CHAIN.south) -- (QUOT.north);
-\draw[arr] (QUOT.east) -- ++(0.35,0) |- (FIT.west);
-\draw[arr] (FIT.south) -- (RAD.north);
+\draw[arr] (S1.south) -- (S2.north);
+\draw[arr] (S2.south) -- (S3.north);
+\draw[arr] (S3.south) -- (S4.north);
+\draw[arr] (S4.south) -- (S5.north);
+\draw[arr] (S5.south) -- (S6.north);
 
-\end{tikzpicture}%
-}
-\caption{\textbf{The non-central solvable lifting step (Theorem~\ref{thm:solvable}, Case~2).} Full-group tagging ensures that $\Vcok$ is a semisimple $\F_p[\overline{H}]$-module. Iterated-kernel stabilization (Lemma~\ref{lem:iterated_kernel}) quotients out the largest cocycle-covered submodule $U^* = \Phi(K_*) \subseteq \im(\Phi)$, leaving a faithful subdirect action of $\overline{Q}_* \hookrightarrow \prod_{j=1}^t A_j$ on $\widetilde{V} = \Vcok/U^*$. Fitting-height drop forces $N_* = O_{p'}(\overline{Q}_*)$ to act nontrivially on every summand $L_j$, making $\widetilde{\Phi}$ a coboundary (Lemma~\ref{lem:fitting_coboundary}). Dual-socle vanishing (Lemma~\ref{lem:dualsocle}) then places $\mathbf{c}^* + U^*$ in every maximal submodule of $\widetilde{V}$, hence in $\Rad_{\overline{H}}(\widetilde{V}) = \{0\}$, proving $\mathbf{c}^* \in U^* \subseteq \im(\Phi)$.}
+\end{tikzpicture}
+\caption{\textbf{The non-central solvable lifting step (Theorem~\ref{thm:solvable}, Case~2), in proof order.} Colors match Figure~\ref{fig:proofmap}: monolithic reduction and full-group tagging (amber, Steps~1--2) make $\Vcok$ a semisimple $\F_p[\overline{H}]$-module; the Case~2 non-central lemmas (double-bordered purple, Steps~3--5) quotient out the largest cocycle-covered submodule $U^* = \Phi(K_*) \subseteq \im(\Phi)$ (Lemma~\ref{lem:iterated_kernel}), leaving a faithful subdirect action of $\overline{Q}_* \hookrightarrow \prod_{j=1}^t A_j$ on $\widetilde{V} = \Vcok/U^*$ whose Fitting-height drop makes $\widetilde{\Phi}$ a coboundary (Lemma~\ref{lem:fitting_coboundary}); Dual-Socle Vanishing (Lemma~\ref{lem:dualsocle}, green, Step~6) then places $\mathbf{c}^* + U^*$ in every maximal submodule of $\widetilde{V}$, hence in $\Rad_{\overline{H}}(\widetilde{V}) = \{0\}$, proving $\mathbf{c}^* \in U^* \subseteq \im(\Phi)$.}
 \label{fig:induction}
 \end{figure}
