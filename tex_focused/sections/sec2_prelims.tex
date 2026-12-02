@@ -1,0 +1,201 @@
+\section{Preliminaries}
+\label{sec:prelims}
+
+\subsection{Multi-Sorted Coset CSPs and Cohomological \texorpdfstring{$k$}{k}-Consistency}
+
+Throughout this paper, every group is finite unless explicitly stated otherwise. We fix two elementary conventions:
+\begin{itemize}
+  \item \textbf{Left conjugation action and left-kernel normal form:} For an extension $1 \to Z \to K \xrightarrow{\pi} Q \to 1$ with $Z$ abelian (written additively) and a fixed section $\sigma : Q \to K$ satisfying $\sigma(1) = 1$, every element $y \in K$ writes uniquely as $y = z\,\sigma(q)$ with $z \in Z$ and $q = \pi(y)$, and $K$ acts on $Z$ on the left by $a \cdot z := aza^{-1}$ (inducing the left action $q \cdot z := \sigma(q) z \sigma(q)^{-1}$ of $Q$ on $Z$).
+  \item \textbf{Projections and quotients:} On a direct product $\prod_{x\in X} K_x$, $\pi_U$ and $\pi_x$ denote the coordinate projections onto a subset $U \subseteq X$ or a single coordinate $x \in X$; when quotienting each $K_x$ by a normal subgroup $Z_x$, we write $q_x : K_x \twoheadrightarrow K_x/Z_x$ for the single-group quotient map and $\pi_U : \prod_{x\in U} K_x \twoheadrightarrow \prod_{x\in U} (K_x/Z_x)$ for the induced product map. In Section~\ref{sec:intro}, $D_4$ denotes the dihedral group of order~$8$, matching~\cite{Zhu26}.
+\end{itemize}
+
+\begin{definition}[Multi-sorted coset CSP]
+\label{def:coset_csp}
+Let $\calF$ be a finite family of finite groups and $r \ge 1$ an integer. An instance $\calJ = (X, \{K_x\}_{x\in X}, \calC)$ of $\CSP(\Coset(\calF, r))$ consists of a finite variable set $X$, a domain group $K_x \in \calF$ for each $x \in X$, and a finite set $\calC$ of constraints, where each constraint $C \in \calC$ has scope $S_C \subseteq X$ of arity $|S_C| \le r$ and specifies a coset $g_C H_C \subseteq \prod_{x\in S_C} K_x$ (with $H_C \le \prod_{x\in S_C} K_x$ a subgroup and $g_C \in \prod_{x\in S_C} K_x$). The solution set is
+\[
+  \Sol(\calJ) := \Bigl\{\mathbf{x} \in \prod_{x\in X} K_x : \mathbf{x}|_{S_C} \in g_C H_C \text{ for all } C \in \calC\Bigr\}.
+\]
+Every domain group $K_x$ carries the canonical Maltsev operation $m_x(a,b,c) := ab^{-1}c$, which preserves every coset $g_C H_C$ coordinatewise.
+\end{definition}
+
+Following \'O~Conghaile~\cite{OC22} and Lichter--Pago~\cite[Section~5.4]{LP25}, we define cohomological $k$-consistency concretely via iterative $k$-consistency and pinned integer-affine relaxations (Figure~\ref{fig:pinning}). Intuitively, ordinary unpinned $\Z$-affine $k$-consistency asks only for a single global integer-weighted combination of surviving local tuples, which can average out mutually incompatible local branches across distinct primes~\cite{LP25,Gka26}. Requiring a separate $\Z$-affine solution \emph{pinned} at each surviving local tuple $s_0 \in \calS(U_0)$ ($w_{U_0} = \mathbf{e}_{s_0}$) and iterating this pruning with $k$-consistency forces every surviving local tuple to carry its own $\Z$-affine solution of the entire instance, enabling exact quotient lifting (Theorem~\ref{thm:maltsev}(3)).
+
+\begin{definition}[Cohomological $k$-consistency $\Coh{k}$]
+\label{def:cohk}
+Let $\calJ = (X, \{K_x\}_{x\in X}, \calC)$ be an $r$-ary coset $\CSP$ and let $k \ge r$. Write $\binom{X}{\le k} := \{U \subseteq X : |U| \le k\}$. The algorithm $\Coh{k}$ maintains a family of surviving local partial assignments $\calS = \{\calS(U) \subseteq \prod_{x\in U} K_x\}_{U \in \binom{X}{\le k}}$, initialized by setting $\calS(U)$ to the set of tuples on $U$ compatible with all constraints $C$ whose scope satisfies $S_C \subseteq U$, and iterates the following two pruning rules to a fixpoint:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{$k$-consistency:} For all $W \subseteq U \in \binom{X}{\le k}$, replace $\calS(W)$ by $\calS(W) \cap \pi_W(\calS(U))$ and remove from $\calS(U)$ all $t$ with $\pi_W(t) \notin \calS(W)$.
+  \item \textbf{Pinned $\Z$-affine pruning (pinning a single local tuple $s_0 \in \calS(U_0)$):} Applied to a $k$-consistent family $\calS$ simultaneously across all surviving tuples at once: keep a tuple $s_0 \in \calS(U_0)$ ($U_0 \in \binom{X}{\le k}$) only if there exists a \emph{$\Z$-affine $k$-solution pinned at $(U_0, s_0)$}, meaning integer vectors $w = \{w_U \in \Z^{\calS(U)}\}_{U \in \binom{X}{\le k}}$ satisfying
+  \[
+    \sum_{t \in \calS(U)} w_U(t) = 1, \qquad
+    \sum_{\substack{t \in \calS(U) \\ t|_W = s}} w_U(t) = w_W(s) \quad (\forall W \subseteq U,\, s \in \calS(W)), \qquad
+    w_{U_0} = \mathbf{e}_{s_0},
+  \]
+  where $\mathbf{e}_{s_0}(t) = \mathbf{1}_{t = s_0}$.
+\end{enumerate}
+The algorithm \emph{accepts} if the resulting fixpoint $\calS$ is non-empty (equivalently $\calS(\emptyset) \neq \emptyset$) and \emph{rejects} otherwise. More generally, a family $\calS$ contained in the initial sets is \emph{$\Coh{k}$-stable} if neither rule~(1) nor rule~(2) removes any tuple from it. Because $\Coh{k}$-stable families are closed under coordinatewise union, every instance admits a unique greatest $\Coh{k}$-stable family---the \emph{fixpoint} computed by $\Coh{k}$ (so the order of rules~(1) and~(2) does not affect the output)---and $\Coh{k}$ accepts iff a non-empty $\Coh{k}$-stable family exists. Running rule~(1) alone yields the greatest $k$-consistent family $\calS_0$; an (unpinned) \emph{$\Z$-affine $k$-solution} of $\calJ$ is a family $w$ satisfying the sum-$1$ and marginalization equations of rule~(2) on $\calS_0$ without the pinning condition, and \emph{$\Z$-affine $k$-consistency} accepts iff $\calS_0$ is non-empty and admits such a $w$~\cite{DO24,LP25}. We say $\Coh{k}$ \emph{decides} (or \emph{solves}) $\CSP(\Coset(\calF, r))$ if every instance accepted by $\Coh{k}$ has $\Sol(\calJ) \neq \emptyset$. (Soundness is immediate: any global solution $\mathbf{x} \in \Sol(\calJ)$ yields pinned indicators $w_U = \mathbf{e}_{\mathbf{x}|_U}$ and survives all rounds, so whenever $\Coh{k}$ decides the class, it accepts exactly the satisfiable instances.)
+\end{definition}
+
+For fixed $k$, each pruning step solves polynomially many linear systems over $\Z$ (via Hermite normal form), so $\Coh{k}$ runs in deterministic polynomial time in the input size~\cite{OC22,LP25}.
+
+\input{figures/fig3_pinning}
+
+\subsection{Maltsev Fixpoints, Functorial Quotients, and Exact Pinning-Lifting}
+
+\begin{theorem}[Maltsev Fixpoint Structure and Exact Pinning-Lifting]
+\label{thm:maltsev}
+Let $\calJ = (X, \{K_x\}_{x\in X}, \calC)$ be an $r$-ary coset $\CSP$ and let $k \ge r$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Coset preservation via Maltsev $\Z$-convolution:} If $\calS$ is the fixpoint of $\Coh{k}$, assumed non-empty, then for every $U \in \binom{X}{\le k}$, the surviving set $\calS(U)$ is a coset of a subgroup of $\prod_{x\in U} K_x$.
+  \item \textbf{Functorial quotient pushforward:} Let $\calS$ be any non-empty $\Coh{k}$-stable family on $\calJ$, and let $q_x : K_x \twoheadrightarrow \overline{K}_x$ ($x \in X$) be group surjections with induced product maps $\pi_U$. Define the refined quotient instance $\overline{\calJ}_{\calS}$ on domains $\{\overline{K}_x\}$ with constraints $\pi_{S_C}(\calS(S_C))$ ($C \in \calC$) and $\pi_U(\calS(U))$ ($|U| \le r$)---a coset $\CSP$ whenever $\calS$ is Maltsev-closed, in particular when $\calS$ is the fixpoint by part~(1)---or any coarser quotient instance satisfied by $\pi(\calS)$. Then $\overline{\calS}(U) := \pi_U(\calS(U))$ is a non-empty $\Coh{k}$-stable family on that quotient instance; on $\overline{\calJ}_{\calS}$, for every $U \in \binom{X}{\le r}$, $\overline{\calS}(U)$ equals the $U$-component of the fixpoint of $\Coh{k}$ on $\overline{\calJ}_{\calS}$.
+  \item \textbf{Exact Pinning-Lifting:} Suppose $\Coh{k'}$ decides a pinning-closed class $\calC_{\mathrm{dom}}$ of coset $\CSP$s (meaning fixing any variable $x=a$ stays in $\calC_{\mathrm{dom}}$), and $\calJ \in \calC_{\mathrm{dom}}$. If $\calS$ is any non-empty $\Coh{k'+m}$-stable family ($m \ge 1$), then for every $U_0 \subseteq X$ with $|U_0| \le m$,
+  \[
+    \calS(U_0) \subseteq \pi_{U_0}(\Sol(\calJ)),
+  \]
+  with equality $\calS(U_0) = \pi_{U_0}(\Sol(\calJ))$ whenever $\calS$ is the fixpoint of $\Coh{k'+m}$ or whenever $\calS(U_0)$ is imposed as a constraint of $\calJ$ (as holds on every scope $S_C$ and every $|U_0| \le r$ of $\overline{\calJ}_{\calS}$ in part~(2)).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since the order of rules~(1) and~(2) does not change the greatest $\Coh{k}$-stable family, we compute $\calS$ by alternating full $k$-consistency (rule~(1) to fixpoint) with simultaneous rounds of rule~(2) applied to all surviving tuples at once. We show by induction on rounds that every $\calS^{(t)}(U)$ is closed under the coordinatewise Maltsev operation $m_U(a,b,c) = ab^{-1}c$. This holds initially because constraints are cosets, and $k$-consistency clearly preserves Maltsev closure (intersections, projections, and preimages of cosets remain cosets). For a pinned $\Z$-affine pruning step applied to a $k$-consistent Maltsev-closed family $\calS^{(t)}$, suppose $s_1, s_2, s_3 \in \calS^{(t)}(U_0)$ survive with pinned $\Z$-affine $k$-solutions $w^{(1)}, w^{(2)}, w^{(3)}$ supported on $\calS^{(t)}$. Define the coordinatewise Maltsev $\Z$-convolution
+\[
+  (w^{(1)} \star_m w^{(2)} \star_m w^{(3)})_U(s) := \sum_{\substack{t_1, t_2, t_3 \in \calS^{(t)}(U) \\ m_U(t_1,t_2,t_3) = s}} w^{(1)}_U(t_1)\, w^{(2)}_U(t_2)\, w^{(3)}_U(t_3).
+\]
+By induction hypothesis, $m_U(t_1,t_2,t_3) \in \calS^{(t)}(U)$, keeping the support inside $\calS^{(t)}(U)$. Summing over $s \in \calS^{(t)}(U)$ gives the product $\prod_{j=1}^3 \sum_{t_j} w^{(j)}_U(t_j) = 1$; marginalizing to $W \subseteq U$ commutes with $m_U$ because $m_U$ acts coordinatewise; and on $U_0$, the convolution equals $\mathbf{e}_{s_1} \star_m \mathbf{e}_{s_2} \star_m \mathbf{e}_{s_3} = \mathbf{e}_{m_{U_0}(s_1,s_2,s_3)}$. Thus $m_{U_0}(s_1,s_2,s_3)$ also survives, so $\calS^{(t+1)}(U_0)$ is a coset.
+
+(2) Clearly $\overline{\calS}$ satisfies $k$-consistency. For any $\bar{s}_0 \in \overline{\calS}(U_0)$, pick $s_0 \in \calS(U_0)$ with $\pi_{U_0}(s_0) = \bar{s}_0$ and a $\Z$-affine $k$-solution $w$ pinned at $(U_0, s_0)$. Pushing forward via $\overline{w}_U(\bar{t}) := \sum_{t \in \calS(U),\, \pi_U(t)=\bar{t}} w_U(t)$ preserves sum~$1$, marginalization, and pinning $\overline{w}_{U_0} = \mathbf{e}_{\bar{s}_0}$, so $\overline{\calS}$ is $\Coh{k}$-stable. On any $U \in \binom{X}{\le r}$, $\overline{\calS}(U)$ is imposed as a constraint of $\overline{\calJ}_{\calS}$, so the greatest stable family (fixpoint) on $\overline{\calJ}_{\calS}$ both contains $\overline{\calS}(U)$ and is contained in $\overline{\calS}(U)$, forcing equality on $U$.
+
+(3) Fix $s_0 \in \calS(U_0)$ with $|U_0| \le m$, and consider the pinned instance $\calJ|_{U_0 = s_0}$. For every $W \subseteq X$ with $|W| \le k'$, define the slice
+\[
+  \calS_{s_0}(W) := \bigl\{t \in \calS(W) : t|_{W \cap U_0} = s_0|_{W \cap U_0} \text{ and } (t, s_0) \in \calS(W \cup U_0)\bigr\},
+\]
+where $(t, s_0)$ denotes the unique tuple on $W \cup U_0$ agreeing with $t$ on $W$ and $s_0$ on $U_0$. Since $|W \cup U_0| \le k'+m$, $\calS_{s_0}$ is non-empty and $k'$-consistent. Given any $t_0 \in \calS_{s_0}(W_0)$ ($|W_0| \le k'$), take a $\Z$-affine $(k'+m)$-solution $w$ of $\calS$ pinned at $(W_0 \cup U_0, (t_0, s_0))$, and set $w'_W(t) := w_{W \cup U_0}(t, s_0)$. By marginalizing $w$ from $W \cup U_0$ to $U_0$ at $s_0$ and from $W \cup U_0$ to $W' \cup U_0$ at $(t', s_0)$, the family $w'$ has sum $w_{U_0}(s_0) = 1$, marginalizes correctly on all $W' \subseteq W$ of size $\le k'$, and satisfies $w'_{W_0} = \mathbf{e}_{t_0}$ (since $w_{W_0 \cup U_0} = \mathbf{e}_{(t_0, s_0)}$). Thus $\calS_{s_0}$ is a non-empty $\Coh{k'}$-stable family on $\calJ|_{U_0 = s_0} \in \calC_{\mathrm{dom}}$, so $\Coh{k'}$ accepts $\calJ|_{U_0 = s_0}$ and $\Sol(\calJ|_{U_0 = s_0}) \neq \emptyset$, i.e., $s_0 \in \pi_{U_0}(\Sol(\calJ))$, proving $\calS(U_0) \subseteq \pi_{U_0}(\Sol(\calJ))$. The reverse inclusion $\pi_{U_0}(\Sol(\calJ)) \subseteq \calS(U_0)$ holds by soundness when $\calS$ is the fixpoint of $\Coh{k'+m}$, and holds tautologically whenever $\calS(U_0)$ is imposed as a constraint of $\calJ$.
+\end{proof}
+
+\subsection{Multi-Sorted \texorpdfstring{$p$}{p}-Group Nullstellensatz Ideal Membership}
+
+The algebraic engine feeding every prime-power step in Section~\ref{sec:solvable} is a bounded-scope-width $\F_p$-Nullstellensatz ideal membership theorem for multi-sorted finite $p$-groups: any low-degree polynomial vanishing on all global solutions of a $p$-group coset $\CSP$ can be proved zero from the constraint equations using only constant variable scope, forcing its $\F_p$-expectation under every $\Z$-affine $k_{\mathrm{NS}}$-solution to vanish. (Bounded-width ideal membership for many-sorted nilpotent Maltsev algebras was also studied in~\cite[Lemma~E.2 and Theorem~I.3]{Gka26}; we give a self-contained group-specialized chief-series RREF proof here to supply the exact scope-width form invoked in Section~\ref{sec:solvable} without depending on any unrefereed preprint.)
+
+\smallskip
+\noindent\textbf{Chief-series polynomial setup.}
+Let $p$ be a prime and $\calF_p$ a finite family of finite $p$-groups. Fix for each $G \in \calF_p$ of order $p^{L_G}$ a descending central chief series $G = G_0 \trianglerighteq G_1 \trianglerighteq \dots \trianglerighteq G_{L_G} = \{1\}$ ($[G, G_{j-1}] \le G_j$, $|G_{j-1}/G_j| = p$), identifying $G$ bijectively with $\F_p^{L_G}$ via coordinates $(x^{(1)}, \dots, x^{(L_G)})$ ($x^{(j)}$ parametrizing $G_{j-1}/G_j$) so that
+\[
+  (x \cdot y)^{(j)} = x^{(j)} + y^{(j)} + \omega_{G,j}(x^{(<j)}; y^{(<j)})
+\]
+for an $\F_p$-polynomial $\omega_{G,j}$ depending only on layers $< j$. For any monomial $m$ in $\{x_v^{(j)}\}$, let $\supp_\Gamma(m) \subseteq X$ be the set of $\CSP$ variables appearing in $m$, and define the \emph{group-variable degree} $\deg_\Gamma(P) := \max_m |\supp_\Gamma(m)|$. For a polynomial $P = \sum_m c_m m$ with $\deg_\Gamma(P) \le k$ and any $\Z$-affine $k$-solution $w$ of an instance $\calJ_p$ on its greatest $k$-consistent family $\calS$, define the $\F_p$-expectation
+\[
+  \mathbb{E}_w[P] := \sum_m c_m \sum_{\mathbf{t} \in \calS(\supp_\Gamma(m))} w_{\supp_\Gamma(m)}(\mathbf{t})\, m(\mathbf{t}) \pmod p.
+\]
+Let $I(\calJ_p)$ be the ideal generated by the coset-defining polynomials of $\calJ_p$ (any family of $\F_p$-polynomials on each scope $S_C$ whose common zeros in $\prod_{x\in S_C}\F_p^{L_{K_x}}$ are $g_C H_C$, such as $e_C^{(j)}$ below; changing generating sets on $S_C$ stays within scope-width $r$) and the field axioms $(x_v^{(j)})^p - x_v^{(j)}$. A \emph{Nullstellensatz representation} $F = \sum_i Q_i A_i$ ($A_i$ generators of $I(\calJ_p)$) has \emph{scope-width} at most $k$ if $|\supp_\Gamma(m) \cup \supp_\Gamma(A_i)| \le k$ for every $A_i$ and every monomial $m$ of $Q_i$. Notice that taking $\F_p$-linear combinations of Nullstellensatz representations never increases scope-width, while multiplying a representation of scope-width $\le \kappa$ by a polynomial of $\deg_\Gamma \le d$ increases scope-width by at most $d$.
+
+\begin{theorem}[Multi-Sorted $p$-Group Nullstellensatz Ideal Membership]
+\label{thm:nilpotent_pc}
+Let $p$ be a prime, let $\calF_p$ be a finite family of finite $p$-groups, and let $r, M_0 \ge 1$. There exists a constant $k_{\mathrm{NS}} = k_{\mathrm{NS}}(\calF_p, r, M_0)$ such that for every satisfiable $r$-ary coset $\CSP$ instance $\calJ_p$ over $\calF_p$ with $W := \Sol(\calJ_p)$ and every polynomial $F \in \F_p[\{x_v^{(j)}\}]$ with $\deg_\Gamma(F) \le r$ and total degree $\le M_0$ vanishing identically on $W$, $F$ admits a Nullstellensatz representation in $I(\calJ_p)$ of scope-width at most $k_{\mathrm{NS}}$. In particular, for every $\Z$-affine $k_{\mathrm{NS}}$-solution $w$ of $\calJ_p$, $\mathbb{E}_w[F] \equiv 0 \pmod p$. Moreover, if $\calJ_p$ is unsatisfiable, then $1$ admits a Nullstellensatz representation in $I(\calJ_p)$ of scope-width at most $k_{\mathrm{NS}}(\calF_p, r, 1)$.
+\end{theorem}
+
+To keep the proof transparent, we isolate its two structural ingredients before assembling the theorem. Put $L := \max_{G \in \calF_p} L_G$; by padding shorter groups with trivial top coordinates $x_v^{(j)} = 0$, assume every domain has $L$ central layers. Write $X = \{1,\dots,n\}$ and $\mathbf{x}^{(j)} = (x_1^{(j)}, \dots, x_n^{(j)}) \in \F_p^n$. For each constraint $C$ ($g_C H_C$ on scope $S_C$, $|S_C| \le r$) and each layer $j \in \{1,\dots,L\}$, the layer-$j$ fiber of $H_C$ over its projection to layers $< j$ is an $\F_p$-subspace $K_{C,j} \le \F_p^{S_C}$ defined by a parity-check matrix $M_{K_{C,j}}$, giving the layer-$j$ polynomial equations
+\begin{equation}
+\label{eq:layer_j}
+  e_C^{(j)}(\mathbf{x}) := M_{K_{C,j}} \mathbf{x}^{(j)}|_{S_C} - \mathbf{q}_C^{(j)}(\mathbf{x}^{(<j)}|_{S_C}) = \mathbf{0},
+\end{equation}
+where $\deg_\Gamma(\mathbf{q}_C^{(j)}) \le r$ and total degree $\deg(\mathbf{q}_C^{(j)}) \le M_{\mathrm{con}}(\calF_p, r)$. Let $M^{(j)}$ be the global stacked matrix of all $M_{K_{C,j}}$, and let $W_j$ denote the set of global assignments to layers $1,\dots,j$ compatible with the layer-$(\le j)$ projection of every constraint $C$. Whenever $W_{j-1} \neq \emptyset$, fix $\mathbf{g}_{j-1} \in W_{j-1}$, so $W_{j-1} = \mathbf{g}_{j-1} H_{j-1}$ where $H_{j-1}$ is the solution subgroup of the homogenized layer-$(\le j-1)$ system.
+
+\begin{claim}[Group-Homomorphism Property of Layer-$j$ Compatibility Polynomials]
+\label{clm:hom}
+Assume $W_{j-1} \neq \emptyset$. For any linear dependence $\boldsymbol{\lambda} \in \ker((M^{(j)})^T)$, define the compatibility polynomial
+\[
+  F_{\boldsymbol{\lambda}}(\mathbf{x}^{(<j)}) := \sum_C \boldsymbol{\lambda}_C^T e_C^{(j)}(\mathbf{x}) = -\sum_C \boldsymbol{\lambda}_C^T \mathbf{q}_C^{(j)}(\mathbf{x}^{(<j)}|_{S_C}),
+\]
+which already has a Nullstellensatz representation in $I(\calJ_p)$ of scope-width at most $r$. Then the shifted map $F_{\boldsymbol{\lambda},0}(\mathbf{h}) := F_{\boldsymbol{\lambda}}(\mathbf{g}_{j-1}\mathbf{h}) - F_{\boldsymbol{\lambda}}(\mathbf{g}_{j-1})$ is a group homomorphism $H_{j-1} \to (\F_p, +)$.
+\end{claim}
+
+\begin{proof}
+For any $\mathbf{h}, \mathbf{h}' \in H_{j-1}$ and each constraint $C$, because $\mathbf{g}_{j-1}, \mathbf{g}_{j-1}\mathbf{h}, \mathbf{g}_{j-1}\mathbf{h}' \in W_{j-1}$, we can lift $\mathbf{g}_{j-1}|_{S_C}$ \emph{locally} to $\tilde{\mathbf{g}}_C \in g_C H_C$ and $\mathbf{h}|_{S_C}, \mathbf{h}'|_{S_C}$ locally to $\tilde{\mathbf{h}}_C, \tilde{\mathbf{h}}'_C \in H_C$. By the coordinatewise $2$-cocycle law for layer~$j$, the alternating sum
+\[
+  (\tilde{\mathbf{g}}_C \tilde{\mathbf{h}}_C \tilde{\mathbf{h}}'_C)^{(j)} - (\tilde{\mathbf{g}}_C \tilde{\mathbf{h}}_C)^{(j)} - (\tilde{\mathbf{g}}_C \tilde{\mathbf{h}}'_C)^{(j)} + \tilde{\mathbf{g}}_C^{(j)} = \mathbf{u}|_{S_C}
+\]
+depends only on the \emph{global} vector $\mathbf{u} := \boldsymbol{\Omega}_j(\mathbf{g}_{j-1}\mathbf{h}; \mathbf{h}') - \boldsymbol{\Omega}_j(\mathbf{g}_{j-1}; \mathbf{h}') \in \F_p^X$ (where $\boldsymbol{\Omega}_j$ collects the coordinatewise cocycles $\omega_{K_v, j}$). Multiplying on the left by $M_{K_{C,j}}$ on each scope $S_C$ yields
+\[
+  \mathbf{q}_C^{(j)}(\mathbf{g}_{j-1}\mathbf{h}\mathbf{h}') - \mathbf{q}_C^{(j)}(\mathbf{g}_{j-1}\mathbf{h}) - \mathbf{q}_C^{(j)}(\mathbf{g}_{j-1}\mathbf{h}') + \mathbf{q}_C^{(j)}(\mathbf{g}_{j-1}) = M_{K_{C,j}}\mathbf{u}|_{S_C}.
+\]
+Weighting by $\boldsymbol{\lambda}_C^T$ and summing over $C$ annihilates the right-hand side identically because $(\boldsymbol{\lambda}^T M^{(j)})\mathbf{u} = 0$, proving $F_{\boldsymbol{\lambda},0}(\mathbf{h}\mathbf{h}') = F_{\boldsymbol{\lambda},0}(\mathbf{h}) + F_{\boldsymbol{\lambda},0}(\mathbf{h}')$.
+\end{proof}
+
+\begin{lemma}[Backward Simultaneous RREF Parameterization]
+\label{lem:backward_rref}
+For each $j \in \{1,\dots,L\}$, there exist constants $d_j, D_j, \kappa_j$ depending only on $(\calF_p, r)$ such that either:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $W_j = \emptyset$ and $1 \in I(\calJ_p)$ has a Nullstellensatz representation of scope-width at most $\kappa_j$; or
+  \item $W_j \neq \emptyset$ and $W_j$ admits a bijection $\Psi_j : \F_p^{m_j} \xrightarrow{\sim} W_j$ expressing every coordinate $x_i^{(a)}$ ($a \le j$) as an $\F_p$-polynomial in free single-variable parameters $t_\alpha^{(b)} = x_{i_\alpha}^{(b)}$ ($b \le a$), affine-linear with constant coefficients in $\{t_\alpha^{(a)}\}$ plus a polynomial in strictly lower-layer parameters $\{t_\alpha^{(b)} : b < a\}$, with $\deg_\Gamma(\Psi_{j,i,a}) \le d_j$ and total degree $\le D_j$, such that every defining relation $x_i^{(a)} - \Psi_{j,i,a}(\mathbf{t})$ admits a Nullstellensatz representation in $I(\calJ_p)$ of scope-width at most $\kappa_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We induct on $j = 1, \dots, L$. At layer $j = 1$, equation~\eqref{eq:layer_j} gives the pure $\F_p$-linear system $M^{(1)} \mathbf{x}^{(1)} = \mathbf{q}^{(1)}$ (where $\mathbf{q}^{(1)}$ stacks the constant vectors $\mathbf{q}_C^{(1)}$): if inconsistent, Gaussian elimination yields a linear combination of rows of $e_C^{(1)}$ equal to $1$ at scope-width $\le r$; if consistent, reduced row echelon form (RREF) expresses every pivot coordinate linearly in the free variables ($\deg_\Gamma = 1$) via $\F_p$-linear combinations of $e_C^{(1)}$ (scope-width $\le r$).
+
+For the inductive step from $j-1$ to $j$, assume $W_{j-1} \neq \emptyset$ with parameterization $\Psi_{j-1}$. For each $\boldsymbol{\lambda} \in \ker((M^{(j)})^T)$, substitute $\Psi_{j-1}$ into every monomial of $F_{\boldsymbol{\lambda}}(\mathbf{x}^{(<j)})$ by factor-by-factor telescoping ($\prod_{\ell=1}^t u_\ell - \prod_{\ell=1}^t v_\ell = \sum_{s=1}^t u_1\cdots u_{s-1}(u_s - v_s)v_{s+1}\cdots v_t$, replacing one coordinate $x_i^{(a)}$ of degree at most $M_{\mathrm{con}}$ at a time by $\Psi_{j-1,i,a}(\mathbf{t})$) and reduce each exponent modulo the field axioms $t_\alpha^p - t_\alpha$. Since each factor $u_s - v_s$ has scope-width at most $\kappa_{j-1}$ and the remaining at most $M_{\mathrm{con}} - 1$ factors each have $\deg_\Gamma \le \max(1, d_{j-1})$, neither operation exceeds scope-width $\kappa_{j-1} + M_{\mathrm{con}} \max(1, d_{j-1})$ (independent of $n$), and this yields the unique reduced polynomial $\widetilde{F}_{\boldsymbol{\lambda}}(\mathbf{t})$ of degree $\le p-1$ in each parameter.
+
+We now work backward through layers $a = j-1, j-2, \dots, 1$. At stage $a$, consider the \emph{residual} compatibility equations $\widetilde{F}_{\boldsymbol{\lambda}'}(\mathbf{t})$ obtained after simultaneous RREF at layers $j-1, \dots, a+1$ has cancelled all layer-$(>a)$ free parameters from them purely by $\F_p$-linear row combinations (so $\boldsymbol{\lambda}' \in \ker((M^{(j)})^T)$ remains a valid row dependence). Because each such residual equation has zero dependence on all layer-$(>a)$ free parameters, its shifted homomorphism $F_{\boldsymbol{\lambda}',0}$ (Claim~\ref{clm:hom}) vanishes identically on the kernel $N_a := H_{j-1} \cap \ker(\pi_{\le a})$ (the subgroup with trivial coordinates on layers $\le a$) and therefore descends to a homomorphism on $H_a := H_{j-1}/N_a \hookrightarrow \prod_{v\in X}(K_v / G_{v,a})$, where layer~$a$ is \emph{central}. Shifting any surviving layer-$a$ free parameter $t_\alpha^{(a)} \mapsto t_\alpha^{(a)} + \delta$ while keeping all other layers $\le a$ fixed multiplies $\pi_{\le a}(\Psi_{j-1}(\mathbf{t}))$ on the right by a fixed central basis element $\bar{\mathbf{e}}_\alpha^{(a)} \in H_a$ independent of $\mathbf{t}^{(<a)}$, so the finite difference
+\[
+  F_{\boldsymbol{\lambda}'}\bigl(\Psi_{j-1}(\mathbf{t} + \delta\mathbf{e}_\alpha^{(a)})\bigr) - F_{\boldsymbol{\lambda}'}\bigl(\Psi_{j-1}(\mathbf{t})\bigr) = \delta \cdot F_{\boldsymbol{\lambda}',0}(\bar{\mathbf{e}}_\alpha^{(a)}) \in \F_p
+\]
+is a constant independent of $\mathbf{t}^{(<a)}$ and all other parameters. By uniqueness of reduced polynomials on $\F_p^{m_{j-1}}$ (the Combinatorial Nullstellensatz), every residual $\widetilde{F}_{\boldsymbol{\lambda}'}(\mathbf{t})$ is therefore affine-linear in $\{t_\alpha^{(a)}\}$ with constant coefficients independent of $\mathbf{t}^{(<a)}$, plus a polynomial in $\mathbf{t}^{(<a)}$.
+
+Performing \emph{simultaneous RREF across all residual $\boldsymbol{\lambda}'$ at layer $a$} takes only $\F_p$-linear combinations (never increasing scope-width): equations whose layer-$a$ coefficients cancel pass unchanged to stage $a-1$ (yielding a constant equation once $a = 0$), while each eliminated pivot $t_\alpha^{(a)}$ is expressed as an $\F_p$-linear combination of the remaining layer-$a$ free variables ($\deg_\Gamma = 1$) plus a lower-layer polynomial $R(\mathbf{t}^{(<a)})$ of constant $\deg_\Gamma$ and constant total degree. If any equation reduces to a nonzero constant, we immediately obtain a Nullstellensatz representation of $1 \in I(\calJ_p)$ at constant scope-width $\le \kappa_j$ (branch~(a)). Otherwise, substituting the eliminated layer-$a$ pivots into $\Psi_{j-1}$ and the already-derived layer-$(>a)$ pivot relations preserves affine-linearity in all surviving layer-$b$ parameters and increases $\deg_\Gamma$, total degree, and scope-width by bounded factors at each of the at most $L$ backward stages, keeping $d_j$, $D_j$, and $\kappa_j$ bounded purely as functions of $(\calF_p, r)$. Finally, performing RREF on $M^{(j)}$ solves all layer-$j$ pivot variables in terms of the layer-$j$ free variables and the updated lower-layer free variables, completing the induction to $j = L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nilpotent_pc}]
+Apply Lemma~\ref{lem:backward_rref} at $j = L$. If $\calJ_p$ is unsatisfiable, then $W_L = \emptyset$ and branch~(a) gives a Nullstellensatz representation of $1 \in I(\calJ_p)$ of scope-width at most $\kappa_L$. Now suppose $\calJ_p$ is satisfiable ($W = W_L \neq \emptyset$) and let $F(\mathbf{x})$ be any polynomial with $\deg_\Gamma(F) \le r$ and total degree $\le M_0$ vanishing on $W$. Substituting $\Psi_L : \F_p^{m_L} \xrightarrow{\sim} W$ via factor-by-factor telescoping ($\prod u_\ell - \prod v_\ell = \sum (u_1\cdots u_{s-1})(u_s - v_s)(v_{s+1}\cdots v_t)$) expresses $F(\mathbf{x}) - \widetilde{F}(\mathbf{t})$ as a Nullstellensatz combination in $I(\calJ_p)$ of scope-width at most $\kappa_L + M_0 \max(1, d_L)$. Because $\widetilde{F} \in \F_p[\mathbf{t}]$ vanishes on all of $\F_p^{m_L}$ and has $\deg_\Gamma(\widetilde{F}) \le M_0 d_L$, reducing every exponent modulo $t_\alpha^p - t_\alpha$ (which stays within scope-width $M_0 d_L$) reduces $\widetilde{F}$ identically to $0$ by the Combinatorial Nullstellensatz. Thus $F = \sum_i Q_i A_i \in I(\calJ_p)$ has scope-width at most
+\[
+  k_{\mathrm{NS}}(\calF_p, r, M_0) := \max\bigl(r,\, \kappa_L + M_0 \max(1, d_L)\bigr).
+\]
+For every generator $A_i$ and every monomial $m$ of $Q_i$, the set $U := \supp_\Gamma(m) \cup \supp_\Gamma(A_i)$ has size $|U| \le k_{\mathrm{NS}}$ and $m \cdot A_i$ vanishes identically on $\calS(U)$; hence linearity and marginalization of any $\Z$-affine $k_{\mathrm{NS}}$-solution $w$ give $\mathbb{E}_w[m \cdot A_i] = \sum_{\mathbf{t}\in\calS(U)} w_U(\mathbf{t})(m\cdot A_i)(\mathbf{t}) \equiv 0 \pmod p$, and summing yields $\mathbb{E}_w[F] \equiv 0 \pmod p$.
+\end{proof}
+
+\begin{remark}[Nilpotent completeness and relation to $\Z$-affine $k$-consistency and $\mathrm{BA}^k$]
+\label{rem:nilpotent}
+Two consequences connect Theorem~\ref{thm:nilpotent_pc} and prior work to the competing hierarchies in Figure~\ref{fig:survey}:
+\begin{enumerate}[label=\textup{(\roman*)}, itemsep=2pt, topsep=2pt]
+  \item \emph{Nilpotent completeness:} Every finite nilpotent group splits via B\'ezout powering as the direct product of its Sylow $p$-subgroups (and each constraint coset splits as the product of its $p$-components), so the refutation branch of Theorem~\ref{thm:nilpotent_pc} recovers completeness of constant-width $\Z$-affine $k$-consistency (and hence $\Coh{k}$) for all finite nilpotent groups (matching the nilpotent completeness of raw $\Z$-width and saturated affine consistency in~\cite[Theorems~3.8 and~I.6]{Gka26} and of $\Coh{k}$ in~\cite[Corollary~AO.3]{Gka26}). Moreover, in any accepting run of $\mathrm{BA}^k$ ($k \ge r$; \cite[Sections~5.1--5.2]{LP25}), non-negativity of the $\mathrm{BLP}^k$ component forces its support to be $k$-consistent (hence contained in $\calS_0$) and compatible with all constraints, so its $\mathrm{AIP}^k$ component yields an unpinned $\Z$-affine $k$-solution on $\calS_0$; thus $\mathrm{BA}^k$ refines $\Z$-affine $k$-consistency and likewise decides every finite nilpotent group (extending~\cite[Theorem~1.2(3)]{LP25}).
+  \item \emph{Non-nilpotent failure:} For every non-nilpotent finite group $G$, the unsatisfiable ternary instances $(I_n)$ of~\cite[Theorems~O.1 and~P.3]{Gka26} admit, for distinct primes $p \neq q$, two non-negative rational raw families $\nu^{(p)}$ (over $\Z[1/p]$) and $\nu^{(q)}$ (over $\Z[1/q]$) through any sublinear width $k = o(N_n)$ (pushed forward from~\cite[Lemma~4.10]{LP25} and lifted via~\cite[Lemma~P.1]{Gka26}). Non-negativity guarantees that their supports are $k$-consistent (contained in $\calS_0$), so their B\'ezout integer combination $\nu = u p^a \nu^{(p)} + v q^b \nu^{(q)}$ fools $\Z$-affine $k$-consistency on $F := \supp(\nu^{(p)}) \cup \supp(\nu^{(q)}) \subseteq \calS_0$, while the non-negative average $\frac{1}{2}(\nu^{(p)} + \nu^{(q)})$ has exact support $F$ and pairs with $\nu$ via~\cite[Lemma~5.4 and Theorem~5.5]{LP25} to fool $\mathrm{BA}^k$ at every sublinear width (providing an independent route alongside~\cite[Theorem~B and Remark~5.9]{Duv26}).
+\end{enumerate}
+Our proof of Theorem~\ref{thm:main} in Section~\ref{sec:solvable} inducts from the trivial group and uses only Theorem~\ref{thm:nilpotent_pc}, so it is independent of~\cite{Gka26,Duv26}.
+\end{remark}
+
+\subsection{Subdirect Monolith Reduction and \texorpdfstring{$1$}{1}-Cocycle Exactness}
+
+A finite group $\Gamma$ is \emph{monolithic} if it has a unique minimal normal subgroup $N = \operatorname{Mon}(\Gamma)$. The next proposition handles all non-monolithic steps and converts any elementary abelian $p$-layer into an exact $1$-cocycle membership problem.
+
+\needspace{5\baselineskip}
+\begin{proposition}[Subdirect Monolith Reduction, $1$-Cocycle Exactness, and Locality]
+\label{prop:cocycle}
+\leavevmode\nopagebreak
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \textbf{Subdirect monolith reduction:} Let $\calF$ be a finite family of finite groups and let $\Gamma \in \calF$ possess nontrivial normal subgroups $N_1, N_2 \trianglelefteq \Gamma$ with $N_1 \cap N_2 = \{1\}$ (in particular, whenever $\Gamma \neq \{1\}$ is non-monolithic). Put $\calF_< := (\calF \setminus \{\Gamma\}) \cup \{\Gamma/N_1, \Gamma/N_2\}$. If $\Coh{k_<}$ decides $\CSP(\Coset(\calF_<, 2r))$, then $\Coh{k_<}$ decides $\CSP(\Coset(\calF, r))$. In particular, if every finite family drawn from a class of groups is decided by constant-width $\Coh{k}$ at every arity, the same holds for the closure of that class under finite direct and subdirect products.
+  \item \textbf{$1$-Cocycle exactness:} Let $\calJ = (X, \{K_x\}, \calC)$ be an $r$-ary coset $\CSP$ with elementary abelian $p$-group normal subgroups $Z_x \trianglelefteq K_x$ (allowing $Z_x = \{1\}$ on some variables) and canonical quotient maps $q_x : K_x \twoheadrightarrow Q_x := K_x / Z_x$. Suppose $\calS$ is a non-empty $\Coh{k}$ fixpoint such that the refined quotient instance $\overline{\calJ}_{\calS}$ satisfies Exact Pinning-Lifting: $\overline{\calS}(T) = \pi_T(\Sol(\overline{\calJ}_{\calS}))$ for every $T \subseteq X$ with $|T| \le r$. Fix a global quotient solution $\bar{\mathbf{g}} \in \Sol(\overline{\calJ}_{\calS})$ and shift each variable by a preimage $\mathbf{g}$ (leaving $\calS$ isomorphic) so that $\mathbf{1} \in \Sol(\overline{\calJ}_{\calS})$ and $\overline{H} := \Sol(\overline{\calJ}_{\calS}) \le \prod_{x\in X} Q_x$ is a subgroup. After replacing each $K_x$ by $q_x^{-1}(\pi_x(\overline{H}))$, adjoining $\calS(T)$ as constraints for all $|T| \le r$ (which leaves $\Sol(\calJ)$ and $\calS$ unchanged), and tightening each constraint to $\calS(S_C)$ (so $\pi_{S_C}(H_C) = \pi_{S_C}(\overline{H})$), every constraint takes the form $\mathbf{y}|_{S_C} \in \mathbf{z}_C^* H_C$ with $\mathbf{z}_C^* \in \mathbf{Z}_{S_C} := \prod_{x\in S_C} Z_x$ and $K_{C,Z} := H_C \cap \mathbf{Z}_{S_C} \le \mathbf{Z}_{S_C}$. Let $M_{K_{C,Z}}$ be an $\F_p$-parity-check matrix for $K_{C,Z}$, let $M^{(Z)} : \prod_{x\in X} Z_x \to \bigoplus_{C\in\calC} (\mathbf{Z}_{S_C}/K_{C,Z})$ be the stacked constraint map, and set
+  \[
+    \Vcok := \coker(M^{(Z)}), \qquad \mathbf{c}^* := \bigl[-M_{K_{C,Z}} \mathbf{z}_C^*\bigr]_{C\in\calC} \in \Vcok.
+  \]
+  Fix sections $\sigma_x : Q_x \to K_x$ ($\sigma_x(1) = 1$) in left-kernel normal form $y_x = z_x \sigma_x(q_x)$. For each $\bar{\mathbf{y}} \in \overline{H}$ and each $C \in \calC$, pick any lift $\tilde{\mathbf{y}}_C \in H_C$ with $\pi_{S_C}(\tilde{\mathbf{y}}_C) = \bar{\mathbf{y}}|_{S_C}$ and write $\tilde{\mathbf{y}}_C = \mathbf{z}(\tilde{\mathbf{y}}_C)\,\boldsymbol{\sigma}_{S_C}(\bar{\mathbf{y}}|_{S_C})$. Then the map $\Phi : \overline{H} \to \Vcok$ defined by
+  \[
+    \Phi(\bar{\mathbf{y}}) := \bigl[M_{K_{C,Z}}\, \mathbf{z}(\tilde{\mathbf{y}}_C)\bigr]_{C\in\calC} \pmod{\im(M^{(Z)})}
+  \]
+  is a well-defined $1$-cocycle in $Z^1(\overline{H}, \Vcok)$ (independent of the lifts $\tilde{\mathbf{y}}_C$ and of the coordinatewise $2$-cocycles of $\sigma_x$), and
+  \[
+    \Sol(\calJ) \neq \emptyset \iff \mathbf{c}^* \in \im(\Phi).
+  \]
+  \item \textbf{Composition-factor locality:} Every simple $\F_p[\overline{H}]$-composition factor $L$ of $\Vcok$ is isomorphic to a composition factor of $Z_x$ for some variable $x \in X$ (its \emph{support}, written $x \in \supp(L)$). For every such $x$, $\ker(\pi_x|_{\overline{H}}) \le K_L := \ker(\overline{H} \to \Aut(L))$, and $O_p(\overline{H}/K_L) = \{1\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Embed $\iota : \Gamma \hookrightarrow (\Gamma/N_1) \times (\Gamma/N_2)$. Split each $\Gamma$-variable $x \in X$ into a pair $(x_1, x_2)$ with domains $\Gamma/N_1$ and $\Gamma/N_2$, add the binary coset constraint $(x_1, x_2) \in \iota(\Gamma)$, and rewrite each $r$-ary constraint on $S_C$ as a $(\le 2r)$-ary constraint on the split scope $S'_C$. Any subset $U' \subseteq X'$ of size $\le k_<$ touches at most $k_<$ original variables $U \subseteq X$, so pushing forward a $\Coh{k_<}$ fixpoint $\calS$ on $\calJ$ via $\iota$ produces a non-empty $\Coh{k_<}$-stable family on the split instance $\calJ'$ over $\calF_<$ (hence a non-empty fixpoint), which is therefore satisfiable, yielding a solution to $\calJ$.
+
+(2) Because $K_{C,Z} = H_C \cap \mathbf{Z}_{S_C} = \ker(M_{K_{C,Z}})$, changing the lift $\tilde{\mathbf{y}}_C$ multiplies $\mathbf{z}(\tilde{\mathbf{y}}_C)$ by an element of $K_{C,Z}$, leaving $M_{K_{C,Z}}\mathbf{z}(\tilde{\mathbf{y}}_C)$ unchanged. Since $H_C$ normalizes $K_{C,Z}$, $\overline{H}$ acts linearly on $\mathbf{Z}_{S_C}/K_{C,Z}$ compatibly with $M^{(Z)}$, making $\Vcok$ an $\F_p[\overline{H}]$-module. For $\bar{\mathbf{y}}_1, \bar{\mathbf{y}}_2 \in \overline{H}$ with lifts $\tilde{\mathbf{y}}_{C,1}, \tilde{\mathbf{y}}_{C,2} \in H_C$, writing $\sigma_x(q_1)\sigma_x(q_2) = \omega_x(q_1,q_2)\sigma_x(q_1 q_2)$ gives
+\[
+  \mathbf{z}(\tilde{\mathbf{y}}_{C,1}\tilde{\mathbf{y}}_{C,2}) = \mathbf{z}(\tilde{\mathbf{y}}_{C,1}) + \bar{\mathbf{y}}_1|_{S_C} \cdot \mathbf{z}(\tilde{\mathbf{y}}_{C,2}) + \boldsymbol{\omega}_{S_C}(\bar{\mathbf{y}}_1|_{S_C}, \bar{\mathbf{y}}_2|_{S_C}).
+\]
+Because the global vector $\boldsymbol{\omega}(\bar{\mathbf{y}}_1, \bar{\mathbf{y}}_2) :=\allowbreak (\omega_x(\bar{y}_{1,x}, \bar{y}_{2,x}))_{x\in X}$ lies in $\prod_{x\in X} Z_x$, its image $[M_{K_{C,Z}}\boldsymbol{\omega}_{S_C}]_{C\in\calC}$ lies in $\im(M^{(Z)})$ and vanishes identically in $\Vcok$. Hence $\Phi(\bar{\mathbf{y}}_1\bar{\mathbf{y}}_2) = \Phi(\bar{\mathbf{y}}_1) + \bar{\mathbf{y}}_1 \cdot \Phi(\bar{\mathbf{y}}_2)$, i.e., $\Phi \in Z^1(\overline{H}, \Vcok)$. Finally, by soundness of $\Coh{k}$, every global solution $\mathbf{y} \in \Sol(\calJ)$ satisfies $\mathbf{y}|_U \in \calS(U)$ for all $|U| \le k$ and hence projects into $\Sol(\overline{\calJ}_{\calS}) = \overline{H}$. Thus a global assignment $y_x = z_x \sigma_x(\bar{y}_x)$ lies in $\Sol(\calJ)$ iff $\bar{\mathbf{y}} \in \overline{H}$ and $\mathbf{z}|_{S_C} \sigma_{S_C}(\bar{\mathbf{y}}|_{S_C}) \in \mathbf{z}_C^* H_C$ for all $C$, equivalently $M_{K_{C,Z}}(\mathbf{z}|_{S_C} - \mathbf{z}_C^* - \mathbf{z}(\tilde{\mathbf{y}}_C)) = \mathbf{0}$ for all $C$, which holds for some $\mathbf{z} \in \prod_x Z_x$ iff $\mathbf{c}^* = \Phi(\bar{\mathbf{y}})$ in $\Vcok$.
+
+(3) By definition, $\Vcok$ is a quotient of $\bigoplus_{C\in\calC} (\mathbf{Z}_{S_C}/K_{C,Z})$, which in turn is a quotient of $\bigoplus_{C\in\calC} \bigoplus_{x\in S_C} Z_x$. By Jordan--H\"older, every simple $\F_p[\overline{H}]$-composition factor $L$ of $\Vcok$ occurs as a composition factor of $Z_x$ for some $x \in X$. Since $\overline{H}$ acts on $Z_x$ through $\pi_x : \overline{H} \to Q_x$, $\ker(\pi_x|_{\overline{H}})$ acts trivially on $Z_x$ and hence on $L$, so $\ker(\pi_x|_{\overline{H}}) \le K_L$. Because $L$ is a faithful irreducible $\F_p[\overline{H}/K_L]$-module, the fixed-point subspace $L^{O_p(\overline{H}/K_L)}$ is nonzero and $\overline{H}$-invariant, forcing $O_p(\overline{H}/K_L) = \{1\}$.
+\end{proof}

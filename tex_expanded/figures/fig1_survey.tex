@@ -1,0 +1,116 @@
+\begin{figure}[p!]
+\centering
+\resizebox{0.96\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, minimum height=0.66cm, inner sep=3pt, align=center},
+  ok/.style={box, fill=okgreenfill, draw=okgreen, thick, text=black},
+  fail/.style={box, fill=failredfill, draw=failred, thick, text=black},
+  wall/.style={box, fill=accentamberfill, draw=accentamber, thick, text=black},
+  open/.style={box, fill=opengreyfill, draw=opengrey, dashed, text=black},
+  hdr/.style={font=\small\bfseries, text=black},
+  subhdr/.style={font=\scriptsize\bfseries, anchor=west},
+  arr/.style={-{Stealth[length=5.5pt]}, thick, draw=black!75}
+]
+
+\node[ok, minimum width=2.8cm, minimum height=0.46cm] at (2.1, 0.92) {Proved (Solved)};
+\node[fail, minimum width=2.9cm, minimum height=0.46cm] at (5.45, 0.92) {Proved to Fail};
+\node[wall, minimum width=5.2cm, minimum height=0.46cm] at (9.95, 0.92) {Our Proof Method Stops (Open)};
+\node[open, minimum width=3.0cm, minimum height=0.46cm] at (14.55, 0.92) {Open / Unknown};
+
+\node[hdr, anchor=west] at (0, 0.15) {(A) Consistency Hierarchies on Finite-Group Coset CSPs: Competing Algorithms vs.\ \'O~Conghaile's $\Coh{k}$};
+
+\node[font=\scriptsize\bfseries, anchor=east] at (4.1, -0.44) {Algorithm / Hierarchy};
+\node[font=\scriptsize\bfseries, align=center] at (5.5, -0.44) {Abelian\\[-1pt]{\tiny groups}};
+\node[font=\scriptsize\bfseries, align=center] at (8.25, -0.44) {Nilpotent\\[-1pt]{\tiny non-abelian ($D_4,\dots$)}};
+\node[font=\scriptsize\bfseries, align=center] at (11.35, -0.44) {Solvable\\[-1pt]{\tiny non-nilpotent ($S_3, S_4,\dots$)}};
+\node[font=\scriptsize\bfseries, align=center] at (15.6, -0.44) {Non-solvable\\[-1pt]{\tiny($A_5, S_{18}$, Monster, $\dots$)}};
+
+\node[subhdr, text=failred!80!black] at (0.05, -0.94) {Competing Algorithms (Prior Work, with Remark after Def.~2.2; Each Fails on Some Finite Group):};
+
+\node[anchor=east, font=\scriptsize, align=right] at (4.1, -1.56) {\textbf{Saturated affine consistency}\\[-1pt]{\scriptsize(non-singleton~\cite{Gka26})}};
+\node[ok, text width=1.95cm] at (5.5, -1.56) {Solved {\scriptsize\cite{Gka26}}};
+\node[ok, text width=2.65cm] at (8.25, -1.56) {Solved {\scriptsize\cite{Gka26}}};
+\node[fail, text width=2.65cm] at (11.35, -1.56) {Fails {\scriptsize\cite{Gka26}}};
+\node[fail, text width=4.95cm] at (15.6, -1.56) {Fails {\scriptsize\cite{Gka26}}};
+
+\node[anchor=east, font=\scriptsize, align=right] at (4.1, -2.54) {\textbf{BA$^k$, $\Z$-affine}\\[-1pt]{\scriptsize(\cite{CZ23b,DO24})}};
+\node[ok, text width=1.95cm] at (5.5, -2.54) {Solved {\scriptsize\cite{CZ23b,DO24,LP25}}};
+\node[ok, text width=2.65cm] at (8.25, -2.54) {Solved {\scriptsize(Rem.~Def.~2.2; \cite{Gka26})}};
+\node[fail, text width=2.65cm] at (11.35, -2.54) {Fails {\scriptsize(Rem.~Def.~2.2; \cite{Duv26})}};
+\node[fail, text width=4.95cm] at (15.6, -2.54) {Fails {\scriptsize($S_{18}$~\cite{LP25}; non-nilp.\ Rem.~Def.~2.2, \cite{Duv26})}};
+
+\node[anchor=east, font=\scriptsize, align=right] at (4.1, -3.76) {\textbf{BLP+AIP, CLAP \&}\\[-1pt]\textbf{Singleton BLP+AIP}};
+\node[ok, text width=1.95cm] at (5.5, -3.76) {Solved\\[-1pt]{\scriptsize\cite{BGWZ20,CZ23,LP25,Zhu26}}};
+\node[fail, text width=2.65cm] at (8.25, -3.76) {Fails on $D_4$ {\scriptsize\cite{Zhu26}}};
+\node[fail, text width=2.65cm] at (11.35, -3.76) {Fails\\[-1pt]{\scriptsize($S_4$ contains $D_4$~\cite{Zhu26})}};
+\node[fail, text width=4.95cm] at (15.6, -3.76) {Fails {\scriptsize($S_5$ contains $D_4$~\cite{Zhu26}; $S_{18}$~\cite{LP25})}};
+
+\draw[black!35, dashed, thick] (0, -4.46) -- (18.2, -4.46);
+
+\node[subhdr, text=okgreen!85!black] at (0.05, -4.80) {The Algorithm of This Paper's Theorems (\'O~Conghaile's $\Coh{k}$~\cite{OC22}): BEFORE (Prior Work) $\to$ AFTER (This Paper):};
+
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.1, -5.50) {Cohomological $\Coh{k}$\\[-1pt]{\scriptsize\normalfont BEFORE (Prior Work)}};
+\node[ok, text width=1.95cm] at (5.5, -5.50) {Solved {\scriptsize\cite{OC22}}};
+\node[ok, text width=2.65cm] at (8.25, -5.50) {Solved {\scriptsize\cite[Cor.~AO.3]{Gka26}}};
+\node[ok, text width=1.18cm, inner sep=2pt] at (10.65, -5.50) {\scriptsize $\calC$~\cite{Duv26}};
+\node[open, text width=1.22cm, inner sep=2pt] at (12.02, -5.50) {\scriptsize Rest open};
+\node[open, text width=4.95cm] at (15.6, -5.50) {Open {\scriptsize\cite{Gka26}}};
+
+\node[anchor=east, font=\scriptsize\bfseries, text=okgreen, align=right] at (4.1, -6.50) {Cohomological $\Coh{k}$\\[-1pt]{\scriptsize AFTER (This Paper)}};
+\node[ok, text width=1.95cm] at (5.5, -6.50) {Solved {\scriptsize\cite{OC22}}};
+\node[ok, text width=2.65cm] at (8.25, -6.50) {Solved\\[-1pt]{\scriptsize(\cite{Gka26}; Thm~\ref{thm:nilpotent_pc})}};
+\node[ok, text width=2.65cm] at (11.35, -6.50) {\textbf{All Solved}\\[-1pt]{\scriptsize(Thm~\ref{thm:solvable})}};
+\node[ok, text width=3.12cm, inner sep=2pt] at (14.62, -6.50) {\scriptsize\textbf{Solved:} 26 sporadics,\\[-1pt]\scriptsize 10 exc., low-dim.\ classicals,\\[-1pt]\scriptsize $A_n, S_n$ ($n\!\le\!74$; B)};
+\node[open, text width=1.64cm, inner sep=2pt] at (17.32, -6.50) {\scriptsize Open:\\[-1pt]\scriptsize higher dim;\\[-1pt]\scriptsize $n\!\ge\!75$};
+
+\draw[black!30, thick] (0, -7.26) -- (18.2, -7.26);
+\node[hdr, anchor=west] at (0, -7.68) {(B) What Constant-Width $\Coh{k}$ ($k$ Fixed per Group \& Arity) Solves, Family by Family: Before $\to$ After};
+
+\node[font=\scriptsize\bfseries, anchor=east] at (4.45, -8.22) {Group Family};
+\node[font=\scriptsize\bfseries] at (6.9, -8.22) {BEFORE (Prior Work)};
+\node[font=\scriptsize\bfseries] at (14.05, -8.22) {AFTER (This Paper)};
+
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -9.00) {Finite Solvable Groups\\[-1pt]{\scriptsize\normalfont(arbitrary order, Fitting height)}};
+\node[ok, text width=2.35cm, inner sep=2pt] at (5.95, -9.00) {\scriptsize Nilp.~\cite{OC22,Gka26};\\[-1pt]\scriptsize $\calC$~\cite{Duv26}};
+\node[open, text width=1.70cm, inner sep=2pt] at (8.15, -9.00) {\scriptsize $S_4$ \& rest\\[-1pt]\scriptsize open};
+\draw[arr] (9.22, -9.00) -- (9.78, -9.00);
+\node[ok, text width=8.05cm] at (14.05, -9.00) {\textbf{ALL SOLVED} --- all finite solvable groups, CFSG-free (Thm~\ref{thm:solvable})};
+
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -10.16) {26 Sporadics + Tits\\[-1pt]{\scriptsize\normalfont($\Aut(S)$, Schur covers, wreaths)}};
+\node[open, text width=4.2cm] at (6.9, -10.16) {None of the $27$ proved (open)};
+\draw[arr] (9.22, -10.16) -- (9.78, -10.16);
+\node[ok, text width=8.05cm] at (14.05, -10.16) {\textbf{26/26 + Tits SOLVED} (incl.\ the Monster, Schur covers,\\[-1pt]$\Aut(S)$, wreaths with solvable top; Thms~\ref{thm:sporadics}--\ref{thm:sporadic_wreaths})};
+
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -11.32) {10 Exceptional Lie Families\\[-0.5pt]{\scriptsize\normalfont($\Sz={}^2B_2,{}^2G_2,G_2,{}^3D_4,{}^2F_4,$}\\[1.5pt]{\scriptsize\normalfont$F_4,E_6,{}^2E_6,E_7,E_8$)}};
+\node[open, text width=4.2cm] at (6.9, -11.32) {None of the $10$ proved (open)};
+\draw[arr] (9.22, -11.32) -- (9.78, -11.32);
+\node[ok, text width=8.05cm] at (14.05, -11.32) {\textbf{10/10 FAMILIES SOLVED} across \textbf{every} $\F_q$, up to $\Aut(E_8(q))$ (Thm~\ref{thm:exceptionals})};
+
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -12.52) {Classical Groups (every $q$ to $16$D;\\[-1pt]odd $q$ above $16$D)};
+\node[open, text width=4.2cm] at (6.9, -12.52) {No family proved (open)};
+\draw[arr] (9.22, -12.52) -- (9.78, -12.52);
+\node[ok, text width=3.95cm, inner sep=2pt] at (11.99, -12.52) {\scriptsize\textbf{All 6 $\le$16D}; \textbf{$\Omega_{17}$ (odd $q$)},\\[-1pt]\scriptsize\textbf{$\POmega^-_{18}$ (all $q$)} {\scriptsize(Thm~\ref{thm:classical_16_18})}};
+\node[wall, text width=1.82cm, inner sep=2pt] at (15.10, -12.52) {\scriptsize\textbf{Stops (odd $q$)}\\[-1pt]\scriptsize 17--19D ($L_{16}$)};
+\node[open, text width=1.90cm, inner sep=2pt] at (17.15, -12.52) {\scriptsize Odd $q$: open\\[-1pt]\scriptsize above};
+
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -13.98) {Classical Groups (Char $2$)\\[-1pt]{\scriptsize\normalfont($\PSL,\PSU,\PSp,\POmega^\pm$)}};
+\node[open, text width=4.2cm] at (6.9, -13.98) {No family proved (open)};
+\draw[arr] (9.22, -13.98) -- (9.78, -13.98);
+\node[ok, text width=3.95cm, inner sep=2pt] at (11.99, -13.98) {\scriptsize\textbf{All 5 $\le$18D}; \textbf{$\Sp,\Omega^\pm \le$24D}\\[-1pt]{\scriptsize(incl.\ $P{\cdot}\Gamma$; Thm~\ref{thm:classical_24})}};
+\node[wall, text width=1.82cm, inner sep=2pt] at (15.10, -13.98) {\scriptsize\textbf{Condition fails:}\\[-1pt]\scriptsize 25D ($L_{25}$)};
+\node[open, text width=1.90cm, inner sep=2pt] at (17.15, -13.98) {\scriptsize Open $\ge$19D ($\SL/\mathrm{SU}$),\\[-1pt]\scriptsize $\ge$26D ($\Sp/\Omega^\pm$)};
+
+\node[anchor=east, font=\scriptsize\bfseries, align=right] at (4.45, -15.43) {Alternating \& Symmetric\\[-1pt]{\scriptsize\normalfont($A_n, S_n, 2{\cdot}A_n, 2{\cdot}S_n^\pm$)}};
+\node[open, text width=4.2cm] at (6.9, -15.43) {Open for $\Coh{k}$};
+\draw[arr] (9.22, -15.43) -- (9.78, -15.43);
+\node[ok, text width=5.88cm] at (12.95, -15.43) {\mbox{\textbf{$n \le 74$ SOLVED}}\\[-1pt]{\scriptsize(incl.\ double covers $2{\cdot}A_n, 2{\cdot}S_n^\pm$; Thm~\ref{thm:alt_74})}};
+\node[open, text width=1.90cm, inner sep=2pt] at (17.15, -15.43) {\scriptsize Open $n\!\ge\!75$};
+
+\node[font=\footnotesize, text=accentamber, align=center] at (9.1, -16.83) {Amber boxes in (B) mark open dimensions where an explicit group breaks our proof's commutator condition (Thms~\ref{thm:fc_sharp16}--\ref{thm:fc_char2}; not a proof that $\Coh{k}$ fails):\\in odd char., $L_{16}$ breaks it inside subgroups of odd-char $\PSL_{17}, \POmega^+_{18}, \Omega_{19}$ (not in dim $16$, and never in $\Gamma\Sp_{16}, \Gamma\mathrm{O}^-_{16}$);\\in char.~$2$, $L_{25}$ breaks it at dim $25$ for linear groups (while char-$2$ $\Sp/\Omega^\pm$ above $24$D are simply not treated here).};
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Before $\to$ After survey of consistency hierarchies and finite-group coset CSPs.} In Panel~(A), each row is one algorithm, or a group of algorithms with the same known results, and each column is a class of finite groups; the classes grow harder from left to right. Green = proved to solve all coset CSPs in that class; red = proved to fail on some group in that class; grey = open. The top three rows are competing algorithms from prior work (with the direct deduction in the Remark after Definition~2.2): saturated affine consistency solves nilpotent groups and fails on every non-nilpotent group~\cite[Theorems~3.8 and~3.9]{Gka26}; $\mathrm{BA}^k$ and $\Z$-affine $k$-consistency fail on $S_{18}$~\cite[Theorem~6.3]{LP25} and, as noted in the Remark after Definition~2.2, inherit nilpotent completeness from~\cite[Theorem~3.8]{Gka26} and non-nilpotent failure from the proof of~\cite[Theorems~O.1 and~P.3]{Gka26} via~\cite[Sections~5.1--5.2 and Lemma~5.4]{LP25} (an independent route alongside~\cite[Theorem~B and Remark~5.9]{Duv26}); $\mathrm{BLP}+\mathrm{AIP}$ and $\mathrm{CLAP}$ are no stronger than $\mathrm{CSingl}(\mathrm{BLP}+\mathrm{AIP})$, which is equivalent to $\mathrm{Singleton\ BLP+AIP}$ and fails on $D_4$~\cite[Theorem~3.6 and Corollary~4.5]{Zhu26}, hence on solvable $S_4$ and non-solvable $S_5$, both containing $D_4$. The bottom two rows compare \'O~Conghaile's $\Coh{k}$~\cite{OC22} before and after this paper. Panel~(B) shows, family by family, what was proved for $\Coh{k}$ before this paper and what is proved here ($16\text{D} = \text{dimension } 16$): amber marks open cases where we identify the exact group stopping our proof's commutator condition, while grey marks open higher dimensions not treated here (in characteristic~$2$, the odd-dimensional orthogonal family coincides with the symplectic one, leaving five families).}
+\label{fig:survey}
+\end{figure}

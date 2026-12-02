@@ -1,0 +1,153 @@
+\section{Completeness for All Finite Solvable Groups (CFSG-Free)}
+\label{sec:solvable}
+
+In this section we prove Theorem~\ref{thm:main}(1): constant-width cohomological $k$-consistency completely solves every finite solvable multi-sorted coset $\CSP$ of arbitrary order, Fitting height, $p$-length, and arity. Beyond the results of Section~\ref{sec:prelims}, the proof uses only classical finite group theory (Philip Hall's theorem~\cite{Hal28}, Fitting subgroups, and Maschke averaging) and is completely independent of the Classification of Finite Simple Groups.
+
+\subsection{Hall Simultaneous Alignment and Central Extensions}
+
+\begin{lemma}[Hall Simultaneous Alignment]
+\label{lem:hall}
+Let $p$ be a prime, let $\{L_x\}_{x\in X}$ be finite solvable groups, and fix $Q_{p,x} \in \Syl_p(L_x)$ and $R_x \in \Hall_{p'}(L_x)$ for each $x \in X$ (so $L_x = Q_{p,x} R_x$). For every subgroup $\overline{H} \le \prod_{x\in X} L_x$, there exists $\mathbf{g} = (g_x)_{x\in X} \in \prod_{x\in X} L_x$ such that
+\[
+  \mathbf{g}\overline{H}\mathbf{g}^{-1} = \overline{P}_p^* \cdot \overline{R}', \qquad
+  \overline{P}_p^* \le \prod_{x\in X} Q_{p,x}, \qquad \overline{R}' \le \prod_{x\in X} R_x,
+\]
+where $\overline{P}_p^* \in \Syl_p(\mathbf{g}\overline{H}\mathbf{g}^{-1})$ and $\overline{R}' \in \Hall_{p'}(\mathbf{g}\overline{H}\mathbf{g}^{-1})$. Moreover, if $\overline{H} = \Sol(\overline{\calJ})$ for a coset $\CSP$ $\overline{\calJ}$ on $\{L_x\}$, then after conjugating $\overline{\calJ}$ coordinatewise by $\mathbf{g}$, the restricted $p$-group instance $\calJ_{Q_p}$ (obtained by intersecting every constraint subgroup with $\prod_{x\in S_C} Q_{p,x}$) satisfies $\Sol(\calJ_{Q_p}) = \overline{P}_p^*$ identically.
+\end{lemma}
+
+\begin{proof}
+Pick $\overline{P}_0 \in \Syl_p(\overline{H})$ and $\overline{R}_0 \in \Hall_{p'}(\overline{H})$ (existing by Hall's theorem~\cite{Hal28}, so $\overline{H} = \overline{P}_0 \overline{R}_0$). For each $x \in X$, $\pi_x(\overline{P}_0)$ is a $p$-subgroup and $\pi_x(\overline{R}_0)$ is a $p'$-subgroup of $L_x$, so by Sylow's and Hall's conjugacy theorems there exist $a_x, b_x \in L_x$ with $a_x \pi_x(\overline{P}_0) a_x^{-1} \le Q_{p,x}$ and $b_x \pi_x(\overline{R}_0) b_x^{-1} \le R_x$. Since $L_x = Q_{p,x} R_x$, factor $a_x b_x^{-1} = q_x r_x$ with $q_x \in Q_{p,x}$ and $r_x \in R_x$, and define $g_x := q_x^{-1} a_x = r_x b_x \in L_x$. Then $g_x \pi_x(\overline{P}_0) g_x^{-1} = q_x^{-1}(a_x\pi_x(\overline{P}_0)a_x^{-1})q_x \le Q_{p,x}$ and $g_x \pi_x(\overline{R}_0) g_x^{-1} = r_x(b_x\pi_x(\overline{R}_0)b_x^{-1})r_x^{-1} \le R_x$. Setting $\overline{P}_p^* := \mathbf{g}\overline{P}_0\mathbf{g}^{-1}$ and $\overline{R}' := \mathbf{g}\overline{R}_0\mathbf{g}^{-1}$ gives $\mathbf{g}\overline{H}\mathbf{g}^{-1} = \overline{P}_p^* \overline{R}'$. Finally, $\Sol(\calJ_{Q_p}) = (\mathbf{g}\overline{H}\mathbf{g}^{-1}) \cap \prod_x Q_{p,x}$ is a $p$-subgroup of $\mathbf{g}\overline{H}\mathbf{g}^{-1}$ containing the Sylow $p$-subgroup $\overline{P}_p^*$, forcing equality $\Sol(\calJ_{Q_p}) = \overline{P}_p^*$.
+\end{proof}
+
+\begin{proposition}[Universal Solvable Central Lifting]
+\label{prop:central_solv}
+Let $\calF_0$ be a finite subgroup-closed family of finite solvable groups such that $\Coh{k_0}$ solves $\CSP(\Coset(\calF_0, r'))$ for every arity $r' \ge 1$ (with constant $k_0 = k_0(\calF_0, r')$). Let $\Gamma$ be a finite solvable group with an elementary abelian central $p$-subgroup $Z \le Z(\Gamma)$ such that $\Gamma/Z \in \calF_0$. Then for every $r \ge 1$, constant-width $\Coh{k}$ solves $\CSP(\Coset(\calF_0 \cup \{\Gamma\}, r))$.
+\end{proposition}
+
+\begin{proof}
+Let $\calJ = (X, \{K_x\}, \calC)$ be an $r$-ary instance over $\calF_0 \cup \{\Gamma\}$ with a non-empty $\Coh{k}$ fixpoint $\calS$, where $k := \max\bigl(k_0(\calF_0, r) + r,\, k_{\mathrm{NS}}(\calF_p, r, M_0)\bigr)$ for the finite family $\calF_p$ of Sylow $p$-subgroups of groups in $\calF_0$ and degree bound $M_0$ determined by $\calF_0, \Gamma, r$. Set $Z_x := Z$ when $K_x = \Gamma$ and $Z_x := \{1\}$ when $K_x \in \calF_0$. By Theorem~\ref{thm:maltsev}(2)--(3), the refined quotient instance $\overline{\calJ}_{\calS}$ over $\calF_0$ satisfies Exact Pinning-Lifting on every subset $T \subseteq X$ with $|T| \le r$, so Proposition~\ref{prop:cocycle}(2) puts $\calJ$ in standard shifted form with $\overline{H} = \Sol(\overline{\calJ}_{\calS}) \le \prod_x Q_x$ ($Q_x \le K_x/Z_x$), $\mathbf{y}|_{S_C} \in \mathbf{z}_C^* H_C$, and $1$-cocycle $\Phi \in Z^1(\overline{H}, \Vcok)$.
+
+Apply Lemma~\ref{lem:hall} to align $\overline{H} = \overline{P}_p^* \cdot \overline{R}'$ coordinatewise with $\overline{P}_p^* = \Sol(\calJ_{Q_p}) \le \prod_x Q_{p,x}$ and $\overline{R}' \le \prod_x R_x$, lifting $\mathbf{g}$ coordinatewise to $\prod_x K_x$ (an isomorphism of $\calJ$ and $\calS$). Since $Z_x \le Z(K_x)$ is central, $\overline{H}$ acts trivially on $\Vcok$, so $\Phi : \overline{H} \to \Vcok$ is a homomorphism into the elementary abelian $p$-group $\Vcok$. Hence $\Phi(\overline{R}') = \{0\}$, so $\im(\Phi) = \Phi(\overline{P}_p^*)$.
+
+For each $x \in X$, pick a $p'$-Hall lift $\widetilde{R}_x \in \Hall_{p'}(\pi_x^{-1}(R_x))$ (so $\pi_x|_{\widetilde{R}_x} : \widetilde{R}_x \xrightarrow{\sim} R_x$ is an isomorphism with homomorphism inverse $\sigma_{R,x} := (\pi_x|_{\widetilde{R}_x})^{-1}$) and a section $\sigma_{p,x} : Q_{p,x} \to \pi_x^{-1}(Q_{p,x})$, giving the factorization section $\sigma_x(\bar{p}_x r_x) := \sigma_{p,x}(\bar{p}_x) \sigma_{R,x}(r_x)$. Every element $y_x \in K_x$ writes uniquely as $y_x = z_x \sigma_{p,x}(\bar{p}_x)\sigma_{R,x}(r_x)$ ($z_x \in Z_x, \bar{p}_x \in Q_{p,x}, r_x \in R_x$). Because $\pi_{S_C}(\calS(S_C)) = \pi_{S_C}(\overline{H}) = \pi_{S_C}(\overline{P}_p^*)\,\pi_{S_C}(\overline{R}')$ and the factorization $Q_{p,x} R_x$ is unique in each coordinate, the coordinatewise projection $\alpha_x(y_x) := \bar{p}_x \in Q_{p,x}$ satisfies $\alpha_{S_C}(\calS(S_C)) \subseteq \pi_{S_C}(H_C) \cap \prod_{x\in S_C} Q_{p,x}$ and pushes any $\Z$-affine $k$-solution $w$ of $\calS$ forward to a $\Z$-affine $k$-solution $\alpha_*(w)$ of the $p$-group instance $\calJ_{Q_p}$.
+
+Moreover, on each constraint $C$, $H_C = P_{C,p} \widetilde{R}'_C$ where $P_{C,p} := H_C \cap \pi_{S_C}^{-1}(\pi_{S_C}(\overline{P}_p^*)) \in \Syl_p(H_C)$ and $\widetilde{R}'_C \in \Hall_{p'}\bigl(H_C \cap \pi_{S_C}^{-1}(\pi_{S_C}(\overline{R}'))\bigr)$ projects onto $\pi_{S_C}(\overline{R}')$. Because $Z_x$ is central of exponent $p$ and $\sigma_{R,x}$ is a homomorphism, every $\tilde{\mathbf{r}} \in \widetilde{R}'_C$ satisfies $\tilde{\mathbf{r}} = \mathbf{z}(\tilde{\mathbf{r}}) \boldsymbol{\sigma}_{R,S_C}(\bar{\mathbf{r}})$ and raising to $r_{\max} := \operatorname{lcm}_x |R_x| \in \F_p^\times$ gives $\mathbf{1} = \tilde{\mathbf{r}}^{r_{\max}} = (r_{\max}\mathbf{z}(\tilde{\mathbf{r}}))\,\boldsymbol{\sigma}_{R,S_C}(\bar{\mathbf{r}}^{r_{\max}}) = r_{\max}\mathbf{z}(\tilde{\mathbf{r}})$, forcing $\mathbf{z}(\tilde{\mathbf{r}}) = \mathbf{0}$. Thus for every $\mathbf{y}_C = \mathbf{z}_C^* \tilde{\mathbf{p}}_C \tilde{\mathbf{r}}_C \in \mathbf{z}_C^* H_C$, the $Z$-coordinate obeys
+\[
+  M_{K_{C,Z}}\,\mathbf{z}(\mathbf{y}_C) = M_{K_{C,Z}}\,\mathbf{z}_C^* + M_{K_{C,Z}}\,\mathbf{z}(\tilde{\mathbf{p}}_C),
+\]
+depending only on $\alpha_{S_C}(\mathbf{y}_C) = \bar{\mathbf{p}}_C \in \prod_{x\in S_C} Q_{p,x}$.
+
+Suppose for contradiction that $\Sol(\calJ) = \emptyset$, i.e., $\mathbf{c}^* \notin \im(\Phi) = \Phi(\overline{P}_p^*)$. Since $\im(\Phi)$ is an $\F_p$-subspace of $\Vcok$, choose a linear functional $\boldsymbol{\lambda}^* \in \Vcok^* = \ker((M^{(Z)})^T)$ with $\langle \boldsymbol{\lambda}^*, \mathbf{c}^* \rangle = 1$ and $\langle \boldsymbol{\lambda}^*, \Phi(\overline{P}_p^*) \rangle = 0$. Define the chief-series polynomial $F_{\boldsymbol{\lambda}^*}(\bar{\mathbf{p}}) := \sum_{C\in\calC} (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}(\tilde{\mathbf{p}}_C)$ on $\prod_x Q_{p,x}$ (a sum of scope-local polynomials of $\Gamma$-degree $\le r$ and bounded total degree $\le M_0(\calF_0, \Gamma, r)$). By construction, $F_{\boldsymbol{\lambda}^*}$ vanishes identically on $\overline{P}_p^* = \Sol(\calJ_{Q_p})$, so Theorem~\ref{thm:nilpotent_pc}(1) forces $\mathbb{E}_{\alpha_*(w)}[F_{\boldsymbol{\lambda}^*}] \equiv 0 \pmod p$. On the other hand, by marginalization of $w$ from each $S_C$ to its singletons $\{x\}$, the linear combination $\sum_C (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\mathbf{z}(\mathbf{y}_C)$ cancels identically because $(\boldsymbol{\lambda}^*)^T M^{(Z)} = \mathbf{0}$, yielding
+\[
+  0 \equiv \mathbb{E}_w\Bigl[\sum_C (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}(\mathbf{y}_C)\Bigr] = \mathbb{E}_{\alpha_*(w)}[F_{\boldsymbol{\lambda}^*}] - \langle \boldsymbol{\lambda}^*, \mathbf{c}^* \rangle \equiv 0 - 1 = -1 \pmod p,
+\]
+a contradiction. Thus $\mathbf{c}^* \in \im(\Phi)$ and $\Sol(\calJ) \neq \emptyset$.
+\end{proof}
+
+\subsection{Dual-Socle Vanishing, Kernel Stabilization, and Sah's Coboundary Lemma}
+
+To lift \emph{non-central} elementary abelian $p$-layers over arbitrary solvable groups, we prove three auxiliary lemmas: Lemma~\ref{lem:iterated_kernel} quotients out the largest cocycle-covered submodule $U^* \subseteq \im(\Phi)$ so the remaining quotient acts faithfully; Lemma~\ref{lem:fitting_sah} then proves the induced $1$-cocycle on the top semisimple quotient is a coboundary; and Lemma~\ref{lem:dualsocle} (named for testing maximal quotients $\Vcok/W$, i.e., simple summands of the dual module) proves $\mathbf{c}^* \in W$ whenever the stabilizer kernel lands in $W$.
+
+\begin{lemma}[Universal Dual-Socle Vanishing]
+\label{lem:dualsocle}
+Under the setup of Proposition~\ref{prop:cocycle}(2), suppose every quotient $Q_x$ lies in a $\Coh{k_0}$-solved finite subgroup-closed solvable family $\calF_0$, and $\calS$ is a non-empty fixpoint of $\Coh{k}$ with $k - 1 \ge \max\bigl(k_0(\calF_0, r) + r,\, k_{\mathrm{NS}}(\calF_p, r, M_0)\bigr)$, where $\calF_p$ is the family of Sylow $p$-subgroups of groups in $\calF_0$ and $M_0 := \max(1,\, r(p-1)e)$ with $p^e := \max_{P\in\calF_p} |P|$. Let $W \subsetneq \Vcok$ be any maximal $\F_p[\overline{H}]$-submodule, set $L := \Vcok / W$, pick $x_1 \in \supp(L)$ (Proposition~\ref{prop:cocycle}(3)), and let $H_1 := \ker(\pi_{x_1}|_{\overline{H}})$. If $\Phi(H_1) \subseteq W$, then $\mathbf{c}^* \in W$.
+\end{lemma}
+
+\begin{proof}
+Align $\overline{H} = \overline{P}_p^* \cdot \overline{R}'$ by Lemma~\ref{lem:hall} and lift $\mathbf{g}$ coordinatewise to $\prod_x K_x$. Because $\mathbf{1} \in \overline{H} = \Sol(\overline{\calJ}_{\calS})$, we have $1 \in \pi_{x_1}(\calS(\{x_1\}))$, so pick $s_1 \in \calS(\{x_1\})$ with $\pi_{x_1}(s_1) = 1 \in Q_{x_1}$ and let $\calS_{s_1}$ be the pinned $\Coh{k-1}$-stable family on $\calJ|_{x_1 = s_1}$ (Theorem~\ref{thm:maltsev}(3)). Applying Theorem~\ref{thm:maltsev}(2)--(3) (Exact Pinning-Lifting with $k - 1 \ge k_0(\calF_0, r) + r$) to the pinned quotient instance $\overline{\calJ}_{\calS}|_{x_1 = 1}$ yields $\pi_{S_C}(\calS_{s_1}(S_C)) \subseteq \pi_{S_C}(H_1) =: H_{1,C}$ for every $C \in \calC$. Moreover, since $H_1 \trianglelefteq \overline{H}$ is normal, Hall's theorem gives $H_1 = (H_1 \cap \overline{P}_p^*) \cdot (H_1 \cap \overline{R}')$, and $H_1 \le K_L = \ker(\overline{H} \to \Aut(L))$ by Proposition~\ref{prop:cocycle}(3).
+
+Choose any nonzero functional $\boldsymbol{\lambda}^* \in W^\perp \subseteq \Vcok^* = \ker((M^{(Z)})^T)$. Because $H_1$ acts trivially on $L = \Vcok/W$, it acts trivially on $W^\perp$; since $\bigoplus_{C\in\calC} (\mathbf{Z}_{S_C}/K_{C,Z})$ is a direct sum over $C$ on which $\overline{H}$ acts constraint-wise, the constraint-level functional $(\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}$ is \emph{strictly $H_{1,C}$-invariant} on every constraint $C$:
+\[
+  (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}} (\mathbf{h}_1|_{S_C} \cdot \mathbf{z}) = (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}} \mathbf{z} \qquad (\forall \mathbf{h}_1 \in H_1,\, \mathbf{z} \in \mathbf{Z}_{S_C}).
+\]
+Fix the factorization sections $\sigma_x(\bar{p}_x r_x) = \sigma_{p,x}(\bar{p}_x)\sigma_{R,x}(r_x)$ with homomorphism $\sigma_{R,x} = (\pi_x|_{\widetilde{R}_x})^{-1}$ as in Proposition~\ref{prop:central_solv}. On each constraint $C$, since $\calS_{s_1}(S_C) \subseteq \mathbf{z}_C^* H_C \cap \pi_{S_C}^{-1}(H_{1,C}) = \mathbf{z}_C^*(H_C \cap \pi_{S_C}^{-1}(H_{1,C}))$, every element of the pinned coset $\calS_{s_1}(S_C)$ factors as $\mathbf{y}_C = \mathbf{z}_C^* \tilde{\mathbf{p}}_C \tilde{\mathbf{k}}_1$ with $\tilde{\mathbf{p}}_C \in H_C \cap \pi_{S_C}^{-1}(H_{1,C} \cap \pi_{S_C}(\overline{P}_p^*))$ and $\tilde{\mathbf{k}}_1 \in \widetilde{R}'_{1,C} \in \Hall_{p'}\bigl(H_C \cap \pi_{S_C}^{-1}(\pi_{S_C}(H_1 \cap \overline{R}'))\bigr)$, giving the exact non-central $Z$-coordinate expansion
+\[
+  \mathbf{z}(\mathbf{y}_C) = \mathbf{z}_C^* + \mathbf{z}(\tilde{\mathbf{p}}_C) + \bar{\mathbf{p}}_C \cdot \mathbf{z}(\tilde{\mathbf{k}}_1),
+\]
+where $\bar{\mathbf{p}}_C := \pi_{S_C}(\tilde{\mathbf{p}}_C) \in H_{1,C}$ and $\bar{\mathbf{r}}_C := \pi_{S_C}(\tilde{\mathbf{k}}_1) \in H_{1,C}$. Because $\sigma_{R,x}$ is a homomorphism, raising $\tilde{\mathbf{k}}_1$ to $r_{\max} = \operatorname{lcm}_x |R_x| \in \F_p^\times$ gives $\mathbf{0} = \mathbf{z}(\tilde{\mathbf{k}}_1^{r_{\max}}) = \sum_{j=0}^{r_{\max}-1} \bar{\mathbf{r}}_C^j \cdot \mathbf{z}(\tilde{\mathbf{k}}_1)$. Applying the strictly $H_{1,C}$-invariant functional $(\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}$ kills every $\bar{\mathbf{r}}_C^j$-action and yields
+\[
+  0 = (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}(\tilde{\mathbf{k}}_1^{r_{\max}}) = r_{\max}\,(\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}(\tilde{\mathbf{k}}_1) \implies (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}(\tilde{\mathbf{k}}_1) = 0,
+\]
+and by the same strict $H_{1,C}$-invariance, $(\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}(\bar{\mathbf{p}}_C \cdot \mathbf{z}(\tilde{\mathbf{k}}_1)) = (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}(\tilde{\mathbf{k}}_1) = 0$. Hence
+\[
+  (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}(\mathbf{y}_C) = (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}_C^* + (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}}\,\mathbf{z}(\tilde{\mathbf{p}}_C)
+\]
+depends purely on $\alpha_{S_C}(\mathbf{y}_C) = \bar{\mathbf{p}}_C$. Pushing a $\Z$-affine $(k-1)$-solution $w'$ of $\calS_{s_1}$ forward via $\alpha_x$ onto $\calJ_{1, Q_p}$ (obtained from $\calJ_{Q_p}$ by adding the constraint $x_1 = 1$, whose solution set is $H_1 \cap \overline{P}_p^*$), the polynomial $F_{\boldsymbol{\lambda}^*}(\bar{\mathbf{p}}) := \sum_C (\boldsymbol{\lambda}^*_C)^T M_{K_{C,Z}} \mathbf{z}(\tilde{\mathbf{p}}_C)$ vanishes identically on $H_1 \cap \overline{P}_p^*$ because $\Phi(H_1) \subseteq W \implies \langle \boldsymbol{\lambda}^*, \Phi(H_1)\rangle = 0$. By Theorem~\ref{thm:nilpotent_pc}(1) at width $k-1 \ge k_{\mathrm{NS}}$, $\mathbb{E}_{\alpha_*(w')}[F_{\boldsymbol{\lambda}^*}] \equiv 0 \pmod p$, which by marginalization of $w'$ and $(\boldsymbol{\lambda}^*)^T M^{(Z)} = \mathbf{0}$ forces $\langle \boldsymbol{\lambda}^*, \mathbf{c}^* \rangle = 0$. Since $\boldsymbol{\lambda}^* \in W^\perp$ was arbitrary, $\mathbf{c}^* \in W$.
+\end{proof}
+
+\begin{lemma}[Iterated-Kernel Stabilization]
+\label{lem:iterated_kernel}
+Let $\overline{H}$ be a finite group, $V_0$ a finite $\F_p[\overline{H}]$-module, and $\Phi \in Z^1(\overline{H}, V_0)$. Define ascending $\F_p[\overline{H}]$-submodules $U_\ell^* \le V_0$ and normal subgroups $K_\ell \trianglelefteq \overline{H}$ inductively by $U_{-1}^* := \{0\}$, and for $\ell \ge 0$:
+\[
+  K_\ell := \ker\bigl(\overline{H} \to \Aut(V_0 / U_{\ell-1}^*)\bigr), \qquad
+  U_\ell^* := \{v \in V_0 : v + U_{\ell-1}^* \in \Phi_\ell(K_\ell)\},
+\]
+where $\Phi_\ell : \overline{H} \to V_0 / U_{\ell-1}^*$ is the induced $1$-cocycle. Then for every $\ell \ge 0$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $\Phi(K_\ell) = U_\ell^*$ identically as sets (so $U_\ell^* \subseteq \im(\Phi)$);
+  \item $U_\ell^*$ is an $\F_p[\overline{H}]$-submodule of $V_0$ containing $U_{\ell-1}^*$;
+  \item the chain stabilizes at some $\ell_0 \ge 0$ with $U^* := U_{\ell_0}^* = \Phi(K_*) \subseteq \im(\Phi)$ (where $K_* := K_{\ell_0 + 1} = \ker(\overline{H} \to \Aut(V_0/U^*))$), such that $\Phi$ descends to a well-defined $1$-cocycle $\widetilde{\Phi} \in Z^1(\overline{H}/K_*, V_0/U^*)$ satisfying $\widetilde{\Phi}(\overline{H}/K_*) = \im(\Phi)/U^*$ and $\ker(\overline{H}/K_* \to \Aut(V_0/U^*)) = \{1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove (1) and (2) jointly by induction on $\ell$. For $\ell = 0$, $K_0 = \ker(\overline{H} \to \Aut(V_0))$ acts trivially on $V_0$, so $\Phi|_{K_0} : K_0 \to V_0$ is a homomorphism whose image $U_0^* = \Phi(K_0)$ is an $\F_p$-subspace; for any $\mathbf{g} \in \overline{H}$ and $\mathbf{k} \in K_0$, the cocycle identity gives $\mathbf{g}\cdot \Phi(\mathbf{k}) = \Phi(\mathbf{g}\mathbf{k}\mathbf{g}^{-1}) + (\mathbf{g}\mathbf{k}\mathbf{g}^{-1} - 1)\Phi(\mathbf{g}) = \Phi(\mathbf{g}\mathbf{k}\mathbf{g}^{-1}) \in U_0^*$ since $\mathbf{g}\mathbf{k}\mathbf{g}^{-1} \in K_0$.
+
+For $\ell \ge 1$, $K_\ell$ acts trivially on $V_0 / U_{\ell-1}^*$, so $\Phi_\ell|_{K_\ell} : K_\ell \to V_0/U_{\ell-1}^*$ is a group homomorphism, making $U_\ell^*$ an $\F_p[\overline{H}]$-submodule by the same conjugation check, and $K_{\ell-1} \le K_\ell \implies U_{\ell-1}^* \le U_\ell^*$. Clearly $\Phi(K_\ell) \subseteq U_\ell^*$. Conversely, given $v \in U_\ell^*$, pick $\mathbf{k}_\ell \in K_\ell$ with $\Phi(\mathbf{k}_\ell) - v \in U_{\ell-1}^*$. Since $K_\ell$ acts trivially on $V_0/U_{\ell-1}^*$, $\mathbf{k}_\ell^{-1} \cdot (v - \Phi(\mathbf{k}_\ell)) \in U_{\ell-1}^* = \Phi(K_{\ell-1})$ by induction hypothesis, so choose $\mathbf{h} \in K_{\ell-1} \le K_\ell$ with $\Phi(\mathbf{h}) = \mathbf{k}_\ell^{-1}\cdot(v - \Phi(\mathbf{k}_\ell))$. Then $\mathbf{k}_\ell \mathbf{h} \in K_\ell$ satisfies $\Phi(\mathbf{k}_\ell \mathbf{h}) = \Phi(\mathbf{k}_\ell) + \mathbf{k}_\ell\cdot \Phi(\mathbf{h}) = v$. Thus $\Phi(K_\ell) = U_\ell^*$.
+
+Since $V_0$ is finite, $U_{\ell_0}^* = U_{\ell_0+1}^*$ for some $\ell_0$. Then $K_* := K_{\ell_0+1} = \ker(\overline{H} \to \Aut(V_0/U^*))$ satisfies $\Phi(K_*) = U^*$. For any $\mathbf{g} \in \overline{H}$ and $\mathbf{k} \in K_*$, $\Phi(\mathbf{g}\mathbf{k}) \equiv \Phi(\mathbf{g}) \pmod{U^*}$ (as $\mathbf{g}\cdot U^* = U^*$), so $\widetilde{\Phi}(\mathbf{g} K_*) := \Phi(\mathbf{g}) + U^*$ is well-defined in $Z^1(\overline{H}/K_*, V_0/U^*)$.
+\end{proof}
+
+\begin{lemma}[Fitting-Height Subdirect Non-Vanishing and Sah's Coboundary Lemma]
+\label{lem:fitting_sah}
+Let $p$ be a prime and let $A \neq \{1\}$ be a finite solvable group with $O_p(A) = \{1\}$. Let $\overline{Q}_* \le \prod_{j=1}^t A_j$ ($A_j \cong A$) be a subdirect product, and let $\widetilde{V} = \bigoplus_{j=1}^t L_j$ be a finite semisimple $\F_p[\overline{Q}_*]$-module where each $L_j$ is a faithful irreducible $\F_p[A_j]$-module on which $\overline{Q}_*$ acts via $\pi_j : \overline{Q}_* \twoheadrightarrow A_j$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Putting $N_* := O_{p'}(\overline{Q}_*) \trianglelefteq \overline{Q}_*$, we have $\pi_j(N_*) \neq \{1\}$ for every $j \in \{1,\dots,t\}$.
+  \item Every $1$-cocycle $\widetilde{\Phi} \in Z^1(\overline{Q}_*, \widetilde{V})$ is a coboundary: there exists $\widetilde{\mathbf{w}} \in \widetilde{V}$ such that $\widetilde{\Phi}(\mathbf{g}) = (\mathbf{g} - 1)\widetilde{\mathbf{w}}$ for all $\mathbf{g} \in \overline{Q}_*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Because $\pi_j(O_p(\overline{Q}_*)) \le O_p(A_j) = \{1\}$ for every $j$, we have $O_p(\overline{Q}_*) = \{1\}$. Therefore the Fitting subgroup $F(\overline{Q}_*)$ is a nilpotent $p'$-group, so $F(\overline{Q}_*) \le N_* := O_{p'}(\overline{Q}_*)$. Writing $h(\cdot)$ for Fitting height (length of the shortest normal series with nilpotent quotients), the class of finite solvable groups of Fitting height $\le h(A) - 1$ is closed under subgroups, quotients, and finite direct products. Since $\overline{Q}_* \le \prod_{j=1}^t A_j$, we have $F(\overline{Q}_*) = \overline{Q}_* \cap \prod_{j=1}^t F(A_j)$, so $\overline{Q}_* / F(\overline{Q}_*)$ embeds into $\prod_{j=1}^t (A_j / F(A_j))$ and thus has Fitting height at most $h(A) - 1$. Consequently,
+\[
+  h(\overline{Q}_* / N_*) \le h(\overline{Q}_* / F(\overline{Q}_*)) \le h(A) - 1 < h(A).
+\]
+If $\pi_j(N_*) = \{1\}$ for some $j$, then $A_j$ would be a quotient of $\overline{Q}_*/N_*$, forcing $h(A) = h(A_j) \le h(\overline{Q}_*/N_*) < h(A)$, a contradiction. Hence $\pi_j(N_*) \neq \{1\}$ for every $j$.
+
+(2) For each $j$, $\pi_j(N_*)$ is a nontrivial normal subgroup of $A_j$ acting faithfully on the irreducible $\F_p[A_j]$-module $L_j$, so $L_j^{N_*} = \{0\}$ (as $L_j^{N_*}$ is an $A_j$-submodule strictly smaller than $L_j$). Hence $\widetilde{V}^{N_*} = \bigoplus_j L_j^{N_*} = \{0\}$. Since $p \nmid |N_*|$, Maschke's averaging gives $H^1(N_*, \widetilde{V}) = 0$, so there exists $\widetilde{\mathbf{w}} \in \widetilde{V}$ with $\widetilde{\Phi}(\mathbf{n}) = (\mathbf{n}-1)\widetilde{\mathbf{w}}$ for all $\mathbf{n} \in N_*$. Replacing $\widetilde{\Phi}$ by the cohomologous cocycle $\Psi(\mathbf{g}) := \widetilde{\Phi}(\mathbf{g}) - (\mathbf{g}-1)\widetilde{\mathbf{w}}$, we have $\Psi|_{N_*} \equiv 0$. Now for every $\mathbf{g} \in \overline{Q}_*$ and $\mathbf{n} \in N_*$, normality gives $\mathbf{g}^{-1}\mathbf{n}\mathbf{g} \in N_*$, so
+\[
+  \Psi(\mathbf{g}) = \Psi(\mathbf{g}\cdot \mathbf{g}^{-1}\mathbf{n}\mathbf{g}) = \Psi(\mathbf{n}\mathbf{g}) = \Psi(\mathbf{n}) + \mathbf{n}\cdot \Psi(\mathbf{g}) = \mathbf{n}\cdot \Psi(\mathbf{g}).
+\]
+Thus $\Psi(\mathbf{g}) \in \widetilde{V}^{N_*} = \{0\}$ for all $\mathbf{g} \in \overline{Q}_*$, proving $\widetilde{\Phi}(\mathbf{g}) = (\mathbf{g}-1)\widetilde{\mathbf{w}}$.
+\end{proof}
+
+\subsection{Proof of the Solvable Completeness Theorem}
+
+\begin{theorem}[Completeness for All Finite Solvable Groups]
+\label{thm:solvable}
+For every finite family $\calF$ of finite solvable groups and every constraint arity $r \ge 1$, there exists a constant $k = k(\calF, r)$ such that $\Coh{k}$ completely solves $\CSP(\Coset(\calF, r))$.
+\end{theorem}
+
+\begin{proof}
+We proceed by strong induction on $M(\calF) := \max_{G \in \calF} |G|$ (replacing $\calF$ by its closure under subgroups and quotients without increasing $M(\calF)$). The base case $M(\calF) = 1$ is trivial. For $M = M(\calF) > 1$, let $\calF_<$ denote the family of all groups in $\calF$ of order $< M$; by induction hypothesis, $\Coh{k_<(\calF_<, r')}$ solves $\CSP(\Coset(\calF_<, r'))$ for every arity $r' \ge 1$.
+
+First, repeatedly apply Proposition~\ref{prop:cocycle}(1) (Subdirect Monolith Reduction) to eliminate every non-monolithic group of order $M$ in $\calF$ (at the cost of doubling the arity at most once per non-monolithic group). Thus it suffices to adjoin the monolithic order-$M$ groups $\Gamma_1, \dots, \Gamma_s \in \calF$ one at a time: putting $\calF_0 := \calF_<$ and $\calF_i := \calF_{i-1} \cup \{\Gamma_i\}$, assume $\Coh{k_{i-1}}$ solves $\CSP(\Coset(\calF_{i-1}, r'))$ for every $r'$, and consider $\Gamma := \Gamma_i$.
+
+Because $\Gamma$ is monolithic and solvable, its unique minimal normal subgroup $N = \operatorname{Mon}(\Gamma) \cong \F_p^d$ is an elementary abelian $p$-group for some prime $p$, and $Q := \Gamma/N \in \calF_{i-1}$ acts irreducibly on $N$ by conjugation. Let $\calJ = (X, \{K_x\}, \calC)$ be an $r$-ary instance over $\calF_i$ with a non-empty $\Coh{k}$ fixpoint $\calS$, where $k := 1 + \max\bigl(k_{i-1}(\calF_{i-1}, r) + r,\, k_{\mathrm{NS}}(\calF_p, r, M_0)\bigr)$.
+
+\textbf{Full-group-only monolith tagging:} Partition $X = X_{\mathrm{full}} \sqcup X_{\mathrm{other}}$, where $x \in X_{\mathrm{full}}$ iff $K_x = \Gamma$ \emph{and} the unary surviving coset $\calS(\{x\})$ projects onto the full group $Q = \Gamma/N$. For any variable $x \in X_{\mathrm{other}}$ with $K_x = \Gamma$, shifting by a fixed element of $\calS(\{x\})$ restricts its domain to a proper subgroup $K'_x < \Gamma$ of order $< M$, which already lies in $\calF_{i-1}$. Set $Z_x := N$ for $x \in X_{\mathrm{full}}$ and $Z_x := \{1\}$ for $x \in X_{\mathrm{other}}$.
+
+Apply Theorem~\ref{thm:maltsev}(2)--(3) and Proposition~\ref{prop:cocycle}(2): the refined quotient instance $\overline{\calJ}_{\calS}$ over $\calF_{i-1}$ satisfies Exact Pinning-Lifting on every subset $T \subseteq X$ with $|T| \le r$, yielding the shifted subgroup $\overline{H} = \Sol(\overline{\calJ}_{\calS}) \le \prod_x Q_x$, the cokernel module $\Vcok = \coker(M^{(Z)})$, the target $\mathbf{c}^* \in \Vcok$, and the $1$-cocycle $\Phi \in Z^1(\overline{H}, \Vcok)$ with $\Sol(\calJ) \neq \emptyset \iff \mathbf{c}^* \in \im(\Phi)$.
+
+\textbf{Case 1 ($N \le Z(\Gamma)$, central monolith):} Proposition~\ref{prop:central_solv} directly implies $\mathbf{c}^* \in \im(\Phi)$, so $\Sol(\calJ) \neq \emptyset$.
+
+\textbf{Case 2 ($N \not\le Z(\Gamma)$, non-central monolith):} Set $A := Q / C_Q(N) \neq \{1\}$. Because $N$ is an irreducible faithful $\F_p[A]$-module, $O_p(A) = \{1\}$. Crucially, for \emph{every} variable $x \in X_{\mathrm{full}}$, $\pi_x(\overline{H}) = Q$ surjects onto $Q$, so $Z_x = N$ is an \emph{irreducible} $\F_p[\overline{H}]$-module, while $Z_x = \{1\}$ for all $x \in X_{\mathrm{other}}$. Because $\Vcok$ is a quotient of $\bigoplus_{C\in\calC}\bigoplus_{x\in S_C} Z_x$ (a direct sum of irreducible $\F_p[\overline{H}]$-modules), $\Vcok$ is semisimple as an $\F_p[\overline{H}]$-module.
+
+Apply Lemma~\ref{lem:iterated_kernel} to $\Phi \in Z^1(\overline{H}, \Vcok)$ to obtain the stabilized submodule $U^* = \Phi(K_*) \subseteq \im(\Phi)$, the quotient module $\widetilde{V} := \Vcok / U^*$, the quotient group $\overline{Q}_* := \overline{H}/K_*$, and the induced $1$-cocycle $\widetilde{\Phi} \in Z^1(\overline{Q}_*, \widetilde{V})$. If $U^* = \Vcok$, then $\mathbf{c}^* \in U^* = \Phi(K_*) \subseteq \im(\Phi)$ immediately. Otherwise $\widetilde{V} \neq \{0\}$ is semisimple, so we decompose $\widetilde{V} = \bigoplus_{j=1}^t L_j$ ($t \ge 1$) into simple $\F_p[\overline{Q}_*]$-modules. By Proposition~\ref{prop:cocycle}(3), each $L_j$ is isomorphic to $N$ pulled back along $\pi_{x_j} : \overline{H} \twoheadrightarrow Q$, so the image of $\overline{Q}_*$ in $\Aut(L_j)$ is isomorphic to $A_j \cong A$, and $\overline{Q}_*$ embeds subdirectly into $\prod_{j=1}^t A_j$ because $K_* = \ker(\overline{H} \to \Aut(\widetilde{V}))$.
+
+By Lemma~\ref{lem:fitting_sah}(2), $\widetilde{\Phi}$ is a coboundary on $\overline{Q}_*$: there exists $\widetilde{\mathbf{w}} \in \widetilde{V}$ with $\widetilde{\Phi}(\mathbf{g} K_*) = (\mathbf{g}-1)\widetilde{\mathbf{w}}$ for all $\mathbf{g} \in \overline{H}$. Now let $W \subsetneq \Vcok$ be any maximal $\F_p[\overline{H}]$-submodule containing $U^*$, let $L := \Vcok/W$, and pick $x_1 \in \supp(L)$ with $H_1 := \ker(\pi_{x_1}|_{\overline{H}})$. Because $H_1$ acts trivially on $L = \Vcok/W$, every $\mathbf{h}_1 \in H_1$ satisfies
+\[
+  \Phi(\mathbf{h}_1) + W = (\mathbf{h}_1 - 1)\widetilde{\mathbf{w}} + W = 0 \in \Vcok / W,
+\]
+so $\Phi(H_1) \subseteq W$. By Lemma~\ref{lem:dualsocle} (Universal Dual-Socle Vanishing), $\mathbf{c}^* \in W$. Since this holds for \emph{every} maximal $\F_p[\overline{H}]$-submodule $W \supseteq U^*$, the image $\widetilde{\mathbf{c}}^* := \mathbf{c}^* + U^*$ lies in the Jacobson radical $\Rad_{\overline{H}}(\widetilde{V})$. Because $\widetilde{V}$ is semisimple, $\Rad_{\overline{H}}(\widetilde{V}) = \{0\}$, forcing $\mathbf{c}^* \in U^* = \Phi(K_*) \subseteq \im(\Phi)$ and therefore $\Sol(\calJ) \neq \emptyset$.
+\end{proof}

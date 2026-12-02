@@ -1,0 +1,41 @@
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  font=\scriptsize,
+  every node/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  panel/.style={draw, rounded corners=3pt, inner sep=6pt, thick},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4.5pt},
+  arr/.style={-{Stealth[length=4.5pt]}, thick, draw=black!75}
+]
+
+\draw[panel, draw=failred, fill=failredfill!30!white] (-8.40, 2.10) rectangle (-0.30, -4.15);
+\node[font=\scriptsize\bfseries, text=failred!85!black] at (-4.35, 1.70) {(A) Unpinned $\Z$-Affine: One Global Combination};
+
+\node[box, fill=white, draw=failred!75!black, minimum width=3.2cm] (B1) at (-6.25, 0.55) {\textbf{Local branch $1$}\\($p$-prime weight $u p^a$)};
+\node[box, fill=white, draw=failred!75!black, minimum width=3.2cm] (B2) at (-2.45, 0.55) {\textbf{Local branch $2$}\\($q$-prime weight $v q^b$)};
+\node[box, fill=failredfill, draw=failred, minimum width=7.0cm] (AVG) at (-4.35, -1.20) {\textbf{Single global $\Z$-linear combination}\\[1pt]$w = u p^a \nu^{(p)} + v q^b \nu^{(q)}$\\{\scriptsize B\'ezout sum $u p^a + v q^b = 1$ averages}\\{\scriptsize incompatible branches globally}};
+\node[box, fill=white, draw=black!50, dashed, minimum width=7.0cm] (NO) at (-4.35, -3.15) {No individual tuple $s_0 \in \calS(U_0)$ must carry its own\\$\Z$-affine solution $\implies$ \textbf{quotient pinning fails}.};
+
+\draw[arr] (B1.south) -- (AVG.north -| B1.south);
+\draw[arr] (B2.south) -- (AVG.north -| B2.south);
+\draw[arr] (AVG.south) -- (NO.north);
+
+\draw[panel, draw=okgreen, fill=okgreenfill!30!white] (0.30, 2.10) rectangle (8.40, -4.15);
+\node[font=\scriptsize\bfseries, text=okgreen!85!black] at (4.35, 1.70) {(B) Pinned Cohomological $k$-Consistency ($\Coh{k}$)};
+
+\node[box, fill=white, draw=okgreen!75!black, minimum width=7.0cm] (PIN) at (4.35, 0.55) {\textbf{Every surviving tuple} $s_0 \in \calS(U_0)$ ($|U_0| \le k$) must admit\\its \textbf{own} pinned $\Z$-affine solution $w$ with $w_{U_0} = \mathbf{e}_{s_0}$};
+\node[box, fill=okgreenfill, draw=okgreen, minimum width=3.2cm] (MC) at (2.45, -1.20) {\textbf{Maltsev $\Z$-convolution}\\$w^{(1)} \star_m w^{(2)} \star_m w^{(3)}$\\{\scriptsize keeps every $\calS(U)$ a coset}};
+\node[box, fill=okgreenfill, draw=okgreen, minimum width=3.2cm] (SL) at (6.25, -1.20) {\textbf{Slice on $\calJ|_{U_0 = s_0}$}\\$w'_W(t) := w_{W\cup U_0}(t, s_0)$\\{\scriptsize gives $\Coh{k'}$-stable slice}};
+\node[box, fill=white, draw=okgreen!80!black, thick, minimum width=7.0cm] (EPL) at (4.35, -3.15) {\textbf{Exact Pinning-Lifting (Theorem~\ref{thm:maltsev}(3)):}\\$\calS(U_0) = \pi_{U_0}(\Sol(\calJ))$ on $|U_0| \le m$ $\implies$ exact quotient $\overline{H}$.};
+
+\draw[arr] (PIN.south -| MC.north) -- (MC.north);
+\draw[arr] (PIN.south -| SL.north) -- (SL.north);
+\draw[arr] (MC.south) -- (EPL.north -| MC.south);
+\draw[arr] (SL.south) -- (EPL.north -| SL.south);
+
+\end{tikzpicture}%
+}
+\caption{\textbf{Why pinning breaks the affine barrier.} (A) Schematic: an unpinned affine relaxation requires only a single global integer combination, which can average mutually incompatible local branches; non-singleton saturated affine consistency and raw $\Z$-width fail on every non-nilpotent finite group~\cite[Theorems~3.9 and~P.3]{Gka26}, and unpinned $\Z$-affine $k$-consistency does as well~\cite[Theorem~B]{Duv26} (and Remark~\ref{rem:nilpotent}; cf.~\cite{LP25}). (B) Cohomological $k$-consistency ($\Coh{k}$, Definition~\ref{def:cohk}) tests every surviving local tuple $s_0 \in \calS(U_0)$ individually with a pinned $\Z$-affine solution ($w_{U_0} = \mathbf{e}_{s_0}$). Maltsev $\Z$-convolution preserves coset structure, and slicing yields Exact Pinning-Lifting (Theorem~\ref{thm:maltsev}), turning every layer lift into an exact $1$-cocycle membership problem (Proposition~\ref{prop:cocycle}).}
+\label{fig:pinning}
+\end{figure}

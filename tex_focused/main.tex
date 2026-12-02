@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{needspace}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+\usepackage{hyperref}
+
+\definecolor{linkblue}{RGB}{0,70,170}
+\definecolor{okgreen}{RGB}{27,120,55}
+\definecolor{okgreenfill}{RGB}{217,240,211}
+\definecolor{failred}{RGB}{190,30,45}
+\definecolor{failredfill}{RGB}{252,216,216}
+\definecolor{opengrey}{RGB}{120,120,125}
+\definecolor{opengreyfill}{RGB}{232,232,235}
+\definecolor{accentblue}{RGB}{30,90,160}
+\definecolor{accentbluefill}{RGB}{220,235,250}
+\definecolor{accentamber}{RGB}{180,105,15}
+\definecolor{accentamberfill}{RGB}{254,240,210}
+\definecolor{accentpurple}{RGB}{110,55,155}
+\definecolor{accentpurplefill}{RGB}{236,225,250}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=linkblue,
+  pdftitle={Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Coh}[1]{\mathsf{Coh}_{#1}}
+\newcommand{\toZ}[1]{\to^{\mathbb{Z}}_{#1}}
+\newcommand{\CSP}{\mathrm{CSP}}
+\newcommand{\Coset}{\mathrm{Coset}}
+\newcommand{\Sol}{\mathrm{Sol}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Rad}{\mathrm{Rad}}
+\newcommand{\Syl}{\mathrm{Syl}}
+\newcommand{\Hall}{\mathrm{Hall}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Vcok}{V_{\mathrm{cok}}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calJ}{\mathcal{J}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\Pclass}{\mathsf{P}}
+\newcommand{\NPclass}{\mathsf{NP}}
+
+\title{\Large\bfseries Cohomological $k$-Consistency Decides Coset CSPs\\over All Finite Solvable Groups}
+\author{Dave Goel}
+\date{\small First version: November 30, 2026. This version (1.01): December 1, 2026.}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A central open problem after the Bulatov--Zhuk proof of the Feder--Vardi Constraint Satisfaction Problem (CSP) dichotomy is whether a single uniform polynomial-time algorithm decides all tractable CSPs, or even all finite-group coset CSPs (systems of coset equations over finite groups). Recent lower bounds rule out the major competing linear and affine hierarchies on finite groups; in particular, non-singleton saturated affine consistency fails on every non-nilpotent finite group. This leaves \'O~Conghaile's (2022) cohomological $k$-consistency algorithm ($\Coh{k}$) as a leading surviving candidate, previously established for ring-representable structures (including finite abelian groups), all finite nilpotent groups, and a restricted solvable subclass with abelian Sylow subgroups (such as $S_3$ and $A_4$).
+
+We prove that for every finite family $\calF$ of finite solvable groups---of arbitrary order, Sylow structure, and Fitting height---and every constraint arity $r \ge 1$, there exists a constant $k = k(\calF, r)$, independent of instance size, such that $\Coh{k}$ decides every $r$-ary coset CSP over $\calF$. The proof is self-contained and independent of the Classification of Finite Simple Groups: it lifts solutions one chief layer at a time via Maltsev coset preservation, bounded-width $\F_p$-Nullstellensatz ideal membership for $p$-groups, Hall alignment, and coprime $1$-cocycle vanishing on semisimple cokernel modules. This establishes a strict qualitative separation between cohomological $k$-consistency and non-singleton saturated affine consistency on every non-nilpotent finite solvable group. An expanded version\footnotemark\ extends this to all sporadic simple groups, all ten exceptional families of Lie type, and classical and alternating groups of low dimension and degree.
+\end{abstract}
+\footnotetext{Expanded version, with further results~\cite{Goe26Exp}: \url{https://hexagonmath.org/2611.01494}}
+
+\input{sections/sec1_intro}
+\input{sections/sec2_prelims}
+\input{sections/sec3_solvable}
+\input{sections/sec4_discussion}
+
+\end{document}
