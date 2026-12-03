@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Wreath
-import CosetCSP.Proofs.MixedFamilies
-import CosetCSP.Proofs.WreathTower
+module
+
+public import CosetCSP.Defs.Wreath
+public import CosetCSP.Proofs.MixedFamilies
+public import CosetCSP.Proofs.WreathTower
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Wreath products with the automorphism group of a small simple group below a solvable group

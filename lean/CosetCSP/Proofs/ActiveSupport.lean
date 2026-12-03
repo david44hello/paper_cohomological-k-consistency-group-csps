@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.FactorTransfer
-import CosetCSP.Proofs.EngineGroups
+module
+
+public import CosetCSP.Proofs.FactorTransfer
+public import CosetCSP.Proofs.EngineGroups
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The active factors of an irreducible module

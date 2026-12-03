@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.LiftStatements
-import CosetCSP.Proofs.PerfectIntersection
-import CosetCSP.Proofs.Radical
+module
+
+public import CosetCSP.Proofs.LiftStatements
+public import CosetCSP.Proofs.PerfectIntersection
+public import CosetCSP.Proofs.Radical
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Perfect lifts and proper supplements

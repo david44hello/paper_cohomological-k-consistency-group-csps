@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.Radical
-import CosetCSP.Defs.Groups
+module
+
+public import CosetCSP.Proofs.Radical
+public import CosetCSP.Defs.Groups
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-! # Perfect lifts under central extensions and coordinate projections -/
 

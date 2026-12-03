@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.LinearFC
-import CosetCSP.Proofs.UniqueModules
-import CosetCSP.Defs.Examples
+module
+
+public import CosetCSP.Proofs.LinearFC
+public import CosetCSP.Proofs.UniqueModules
+public import CosetCSP.Defs.Examples
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The commutator of the two factors in dimensions `16` to `19`

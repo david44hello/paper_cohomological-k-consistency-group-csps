@@ -1,0 +1,36 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "CosetCSP.thm_2_3_1",
+    "CosetCSP.thm_2_3_2",
+    "CosetCSP.thm_2_3_2_small",
+    "CosetCSP.thm_2_3_3",
+    "CosetCSP.thm_2_4_1_coordinates",
+    "CosetCSP.thm_2_4_1_nullstellensatz",
+    "CosetCSP.thm_2_4_1_nullstellensatz_one",
+    "CosetCSP.thm_2_4_1_expectation_poly",
+    "CosetCSP.thm_2_4_2",
+    "CosetCSP.prop_2_5_1",
+    "CosetCSP.prop_2_5_2",
+    "CosetCSP.prop_2_5_2_cokModel_exists",
+    "CosetCSP.prop_2_5_2_normalization",
+    "CosetCSP.prop_2_5_3",
+    "CosetCSP.lem_3_1",
+    "CosetCSP.prop_3_2",
+    "CosetCSP.lem_3_3_fixpoint",
+    "CosetCSP.lem_3_4_1",
+    "CosetCSP.lem_3_4_2",
+    "CosetCSP.lem_3_4_3",
+    "CosetCSP.lem_3_5_1",
+    "CosetCSP.lem_3_5_2",
+    "CosetCSP.thm_3_6"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

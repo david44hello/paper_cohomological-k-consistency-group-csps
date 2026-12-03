@@ -1,12 +1,17 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.RadicalInstance
-import CosetCSP.Proofs.Normalize
-import CosetCSP.Proofs.ExactLift
-import CosetCSP.Proofs.CentralizerInduction
-import CosetCSP.Proofs.CentralizerLift
-import CosetCSP.Proofs.LiftGroups
+module
+
+public import CosetCSP.Proofs.RadicalInstance
+public import CosetCSP.Proofs.Normalize
+public import CosetCSP.Proofs.ExactLift
+public import CosetCSP.Proofs.CentralizerInduction
+public import CosetCSP.Proofs.CentralizerLift
+public import CosetCSP.Proofs.LiftGroups
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The set-up of a step which adjoins a group through a minimal normal subgroup

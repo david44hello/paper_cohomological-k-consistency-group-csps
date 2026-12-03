@@ -1,12 +1,17 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.ChiefFactors
-import CosetCSP.Proofs.CentralCover
-import CosetCSP.Proofs.NonCentral
-import CosetCSP.Proofs.SemisimpleLift
-import CosetCSP.Proofs.OrthogonalCore
-import CosetCSP.Proofs.Unique
+module
+
+public import CosetCSP.Proofs.ChiefFactors
+public import CosetCSP.Proofs.CentralCover
+public import CosetCSP.Proofs.NonCentral
+public import CosetCSP.Proofs.SemisimpleLift
+public import CosetCSP.Proofs.OrthogonalCore
+public import CosetCSP.Proofs.Unique
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Theorem 8.2(2): `p`-group extensions of semilinear groups of small dimension

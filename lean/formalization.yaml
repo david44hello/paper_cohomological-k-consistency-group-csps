@@ -1,0 +1,229 @@
+version: v0.4
+project:
+  name: Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups
+  description: >-
+    This formalization proves unconditionally in Lean 4 from Lean's three standard axioms alone
+    (propext, Classical.choice, Quot.sound), with zero custom axioms, zero published-theorem
+    hypotheses, and zero sorry anywhere in the proof library, the main theorem (Theorem 1.1 /
+    Theorem 3.6) and every numbered theorem, proposition, and lemma of the Focused v2.00 paper
+    (Theorems 1.1, 2.3, 2.4, and 3.6; Remark 2.7(i) for Z-affine k-consistency and Coh_k;
+    Proposition 2.8; Lemmas 3.1, 3.3, 3.4, and 3.5; Proposition 3.2; plus Section 2 conventions
+    and Definition 2.1-2.2 properties): for every finite family of finite solvable groups and
+    every arity r >= 1, there is a constant width k >= r such that cohomological k-consistency
+    decides every r-ary multi-sorted coset CSP over the family (J.Accepts k <-> J.Sol.Nonempty),
+    completely independent of the classification of finite simple groups.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - cs.CC
+  - math.GR
+  - cs.LO
+  msc2020:
+  - 20D10
+  - 68Q17
+  - 20J06
+sources:
+- title: Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24761289
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24761289
+  relationship: formalizes
+- title: 'Expanded Version of "Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups"'
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24761279
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24761279
+  relationship: background
+status:
+  scope: >-
+    Formalizes the Focused v2.00 paper (10.5281/zenodo.24761289, 23 pp., PDF MD5
+    350869dcd587942fbb2e6d4cea0fd00d, concept DOI 10.5281/zenodo.24738345, Hexagon 2612.00186)
+    in Lean 4.35.0: all 59 declarations in CosetCSP.Paper.Statements (covering Theorems 1.1,
+    2.3(1)-(3), 2.4, and 3.6; Remark 2.7(i) for Z-affine k-consistency and Coh_k; Proposition
+    2.8(1)-(3); Lemmas 3.1, 3.3, 3.4, and 3.5; Proposition 3.2; Section 2 commutator/normal-form
+    conventions; and Definition 2.1-2.2 Maltsev preservation, greatest-family existence,
+    coordinatewise-union closure, soundness, and correctness of terminating pruning runs) are
+    proved unconditionally from Lean's three standard axioms alone (propext, Classical.choice,
+    Quot.sound) with zero sorry anywhere in the proof library, zero custom axioms, and zero
+    published-theorem hypotheses. The self-contained Mathlib-only Palomar challenge
+    (lean/RegistryChallenge.lean) compares all 23 headline declarations covering every numbered
+    theorem, proposition, and lemma of the Focused paper; all 36 remaining conventions,
+    definition lemmas, and auxiliary variants in CosetCSP.Paper.Statements plus 91 additional
+    partial-formalization declarations for the background Expanded companion
+    (CosetCSP.Paper.Engines, 10.5281/zenodo.24761279, 62 pp., PDF MD5
+    ac262accb4555dde0f7c52fa919b9218, concept DOI 10.5281/zenodo.24690356, Hexagon 2611.01494)
+    are also proved in CosetCSP and checked by scripts/audit.py (152 declarations) and the
+    150-target repository comparator/. Explicitly NOT formalized in the Focused paper (as
+    recorded in lean/CLAIM_MAP.tsv, lean/WHAT_TO_READ.md, and lean/AUDIT_NOTES.md): the bypassed
+    RREF proof ingredients Claim 2.5 and Lemma 2.6 (Theorem 2.4 is proved via a function-first
+    route), the BA^k sentence of Remark 2.7(i) and all of Remark 2.7(ii), existence of a
+    terminating pruning sequence in Definition 2.2, polynomial running-time complexity, and
+    expository meta/separation remarks; the Expanded companion is only partially formalized and
+    some Expanded declarations in CosetCSP.Paper.Engines take explicit Prop hypotheses
+    FeitThompson and/or SchreierConjecture (never axioms).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: AI agents wrote Lean and carried out machine checks under the author's direction.
+fidelity:
+  divergences: >-
+    Minor numbering and statement-form details documented in lean/WHAT_TO_READ.md and
+    lean/AUDIT_NOTES.md: (1) Lean declaration names in CosetCSP.Paper.Statements retain the
+    Expanded edition's Section 2-3 numbering: Focused Theorem 1.1 and Theorem 3.6 are both
+    CosetCSP.thm_3_6, Focused Remark 2.7(i) is thm_2_4_2, Focused Proposition 2.8(1)-(3) are
+    prop_2_5_1 / prop_2_5_2* / prop_2_5_3, Focused Lemma 3.3(1)-(3) are lem_3_4_1..3, Focused
+    Lemma 3.4(1)-(2) are lem_3_5_1..2, and Focused Lemma 3.5 is lem_3_3_fixpoint; (2) Focused
+    Proposition 2.8(2) (prop_2_5_2_normalization) proves existence of a normalizing shift g
+    turning the instance into standard shifted form; (3) Focused Lemma 3.3(3) (lem_3_4_3) states
+    well-definedness and faithfulness directly on (H, V) modulo U* (equivalent to the printed
+    quotient 1-cocycle formulation); and (4) internal proof routes differ from the print sketches
+    in Theorem 2.4 (function-first route bypassing Claim 2.5 and Lemma 2.6), Proposition 3.2 and
+    Lemma 3.5 (unified p-part descent), and Theorem 3.6 (direct induction via any minimal normal
+    subgroup without monolithic reduction).
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  notes: >-
+    The independent verifier matched all 23 compared headline declarations against the posted
+    Focused v2.00 Zenodo PDF (10.5281/zenodo.24761289, MD5 350869dcd587942fbb2e6d4cea0fd00d),
+    verified that the only edits to the v2.00 Lean library are Lean 4.35 module-mode headers and
+    the module-mode audit probe update in lean/scripts/audit.py (zero mathematical changes to
+    any definition, theorem statement, or proof), cold-built the Lean 4.35.0 module-mode project,
+    verified the 152/152 axiom and literature-input audit, and ran the 23-target Palomar
+    registry comparator (standard, nanoda 0.4.32, 6-kernel paranoid, and negative
+    changed-definition control). The 150-target full paper comparator (6-kernel paranoid:
+    Lean paranoid, lean4lean, nanoda, con-leche --verified, con-ron --verified, Lean default;
+    plus external nanoda 0.4.32) and whole-library leanchecker (CosetCSP) ran during packaging
+    on the byte-identical Lean tree; the verifier checked their input hashes and log records.
+alignment:
+  namespace: CosetCSP
+  statements:
+  - source: Theorem 2.3(1) fixpoint sets of a coset instance are left cosets (p. 8)
+    lean: CosetCSP.thm_2_3_1
+    module: RegistryChallenge
+    status: proved
+    note: Every set of the non-empty Coh_k fixpoint on |U| <= k is a left coset of a subgroup of J.Local U.
+  - source: Theorem 2.3(2) quotient pushforward of non-empty fixpoint is a non-empty Coh_k-family (p. 8)
+    lean: CosetCSP.thm_2_3_2
+    module: RegistryChallenge
+    status: proved
+    note: Image of the non-empty fixpoint under surjective domain homomorphisms yields a coset refined quotient instance with non-empty Coh_k-family.
+  - source: Theorem 2.3(2) image agrees with fixpoint on sets of at most r variables (p. 8)
+    lean: CosetCSP.thm_2_3_2_small
+    module: RegistryChallenge
+    status: proved
+    note: On every U with |U| <= r, the fixpoint of the refined quotient instance equals the image of J's fixpoint.
+  - source: Theorem 2.3(3) Exact Pinning-Lifting for the Coh_{k'+m} fixpoint (p. 9)
+    lean: CosetCSP.thm_2_3_3
+    module: RegistryChallenge
+    status: proved
+    note: On every U_0 with |U_0| <= m, the Coh_{k'+m} fixpoint equals the projections of global solutions.
+  - source: Theorem 2.4 central-series F_p-coordinates for every finite p-group (pp. 10-11)
+    lean: CosetCSP.thm_2_4_1_coordinates
+    module: RegistryChallenge
+    status: proved
+    note: Every group of order p^L admits central-series coordinates in Fin L -> ZMod p with lower-triangular multiplication correction.
+  - source: Theorem 2.4 bounded scope-width Nullstellensatz membership for vanishing polynomials (p. 11)
+    lean: CosetCSP.thm_2_4_1_nullstellensatz
+    module: RegistryChallenge
+    status: proved
+    note: For any finite family of finite p-groups and arity r >= 1, every polynomial of group-variable degree <= r vanishing on J.Sol has a scope-width-k Nullstellensatz representation.
+  - source: Theorem 2.4 Nullstellensatz refutation of 1 for unsatisfiable p-group coset instances (p. 11)
+    lean: CosetCSP.thm_2_4_1_nullstellensatz_one
+    module: RegistryChallenge
+    status: proved
+    note: When J.Sol is empty, the constant polynomial 1 has a scope-width-k Nullstellensatz representation.
+  - source: Theorem 2.4 vanishing mod-p expectation under Z-affine k-solutions (p. 11)
+    lean: CosetCSP.thm_2_4_1_expectation_poly
+    module: RegistryChallenge
+    status: proved
+    note: Every polynomial of group-variable degree <= r vanishing on J.Sol has expectation 0 mod p under every Z-affine k-solution on a k-consistent family.
+  - source: Remark 2.7(i) completeness of Z-affine k-consistency and Coh_k for finite nilpotent groups (p. 13)
+    lean: CosetCSP.thm_2_4_2
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name thm_2_4_2; both AffineSolves and CohSolves hold at constant width k for every finite family of finite nilpotent groups.
+  - source: Proposition 2.8(1) subdirect reduction (p. 14)
+    lean: CosetCSP.prop_2_5_1
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name prop_2_5_1; if N_1 cap N_2 = 1 and Coh_k solves arity 2r over K union {Gamma/N_1, Gamma/N_2}, then Coh_k solves arity r over K union {Gamma}.
+  - source: Proposition 2.8(2) universal 1-cocycle exactness in standard shifted form (p. 14)
+    lean: CosetCSP.prop_2_5_2
+    module: RegistryChallenge
+    status: proved
+    note: "Retained Expanded name prop_2_5_2; produces the well-defined 1-cocycle Phi : Hbar -> V_cok with J.Sol.Nonempty <-> exists h, Phi h = c*."
+  - source: Proposition 2.8(2) existence of a cokernel module model V_cok (p. 14)
+    lean: CosetCSP.prop_2_5_2_cokModel_exists
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name prop_2_5_2_cokModel_exists; every ShiftedForm p admits an F_p[Hbar]-module model of V_cok.
+  - source: Proposition 2.8(2) normalization to standard shifted form (p. 14)
+    lean: CosetCSP.prop_2_5_2_normalization
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name prop_2_5_2_normalization; proves existence of a normalizing shift g yielding an equivalent ShiftedForm p with unchanged Coh_k-fixpoint.
+  - source: Proposition 2.8(3) composition-factor locality of V_cok (p. 14)
+    lean: CosetCSP.prop_2_5_3
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name prop_2_5_3; every simple Hbar-section W_1/W_2 of V_cok is supported at some variable x, centralized by ker(Hbar -> Q_x), with O_p(Hbar/K_L) = 1.
+  - source: Lemma 3.1 Hall simultaneous alignment in products of finite solvable groups (p. 15)
+    lean: CosetCSP.lem_3_1
+    module: RegistryChallenge
+    status: proved
+    note: Every subgroup H of prod_x L_x has a conjugate g H g^{-1} = P R' with Sylow p-subgroup P = (g H g^{-1}) cap prod_x Q_x and Hall p'-subgroup R' <= prod_x R_x.
+  - source: Proposition 3.2 solvable central lifting (p. 16)
+    lean: CosetCSP.prop_3_2
+    module: RegistryChallenge
+    status: proved
+    note: Adjoining a finite solvable central extension Gamma of a subgroup-closed solved solvable family by an exponent-p central subgroup Z preserves solvability at every arity.
+  - source: Lemma 3.5 dual-socle vanishing (printed fixpoint form) (p. 19)
+    lean: CosetCSP.lem_3_3_fixpoint
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name lem_3_3_fixpoint; for k - 1 >= max(k_0 + r, k_NS), maximal Hbar-submodule W of V_cok, and x_1 in support(V_cok/W), if Phi(ker_x1) <= W then c* in W.
+  - source: Lemma 3.3(1) iterated-kernel image identity Phi(K_r) = U*_r (p. 18)
+    lean: CosetCSP.lem_3_4_1
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name lem_3_4_1; image of actionKernelMod H (kernelChain Phi r) under 1-cocycle Phi equals kernelChain Phi (r + 1).
+  - source: Lemma 3.3(2) U*_r is an ascending H-invariant submodule of V (p. 18)
+    lean: CosetCSP.lem_3_4_2
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name lem_3_4_2; kernelChain Phi (r + 1) is an H-invariant F_p-submodule containing kernelChain Phi r.
+  - source: Lemma 3.3(3) stabilization of the iterated kernel-image chain (p. 18)
+    lean: CosetCSP.lem_3_4_3
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name lem_3_4_3; chain stabilizes at some r_0 with normal K* = actionKernelMod H U*, Phi(K*) = U* <= range(Phi), Phi(g n) - Phi(g) in U*, and faithfulness on V/U*.
+  - source: Lemma 3.4(1) subdirect O_{p'}(Q) non-vanishing on every factor (p. 18)
+    lean: CosetCSP.lem_3_5_1
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name lem_3_5_1; for non-trivial finite solvable A with O_p(A) = 1 and subdirect Q <= prod_j B_j (B_j iso A), O_{p'}(Q) projects non-trivially to every factor.
+  - source: Lemma 3.4(2) coprime 1-cocycle coboundary vanishing on subdirect product (p. 18)
+    lean: CosetCSP.lem_3_5_2
+    module: RegistryChallenge
+    status: proved
+    note: Retained Expanded name lem_3_5_2; every 1-cocycle of Q in the direct sum of finite faithful irreducible F_p[B_j]-modules L_j is a 1-coboundary.
+  - source: Theorem 1.1 & Theorem 3.6 completeness of constant-width Coh_k for all finite solvable groups (pp. 4, 20)
+    lean: CosetCSP.thm_3_6
+    module: RegistryChallenge
+    status: proved
+    note: Main theorem of the Focused paper; for every finite family of finite solvable groups and arity r >= 1, there exists k >= r such that J.Accepts k <-> J.Sol.Nonempty for all r-ary coset instances over the family.

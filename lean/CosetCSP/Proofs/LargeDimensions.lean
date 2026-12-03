@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.NilpotentSections
-import CosetCSP.Proofs.SolvableOver
+module
+
+public import CosetCSP.Proofs.NilpotentSections
+public import CosetCSP.Proofs.SolvableOver
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Semilinear groups of dimension sixteen and orthogonal groups of dimension seventeen

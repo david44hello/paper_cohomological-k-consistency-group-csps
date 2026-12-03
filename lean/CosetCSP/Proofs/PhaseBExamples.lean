@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Wreath
-import CosetCSP.Defs.Examples
-import CosetCSP.Proofs.Radical
+module
+
+public import CosetCSP.Defs.Wreath
+public import CosetCSP.Defs.Examples
+public import CosetCSP.Proofs.Radical
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Two examples of Phase-B groups

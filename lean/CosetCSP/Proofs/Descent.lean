@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.CocycleExact
-import CosetCSP.Proofs.Theorem24
+module
+
+public import CosetCSP.Proofs.CocycleExact
+public import CosetCSP.Proofs.Theorem24
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Descent to the `p`-parts

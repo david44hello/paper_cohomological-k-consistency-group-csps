@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.NilpotentSections
+module
+
+public import CosetCSP.Proofs.NilpotentSections
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Extensions by `p`-groups of semilinear groups of dimension at most `24` in characteristic `2`

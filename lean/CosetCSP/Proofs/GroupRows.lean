@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Groups
-import CosetCSP.Proofs.HallAlign
-import CosetCSP.Proofs.Cocycle
-import CosetCSP.Proofs.NilpotentLength
+module
+
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Proofs.HallAlign
+public import CosetCSP.Proofs.Cocycle
+public import CosetCSP.Proofs.NilpotentLength
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The group-theoretic statements: alignment, kernel stabilization, subdirect products

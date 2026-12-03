@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.CentralCover
-import CosetCSP.Proofs.RadicalSetup
-import CosetCSP.Proofs.PGroupOverPhaseB
+module
+
+public import CosetCSP.Proofs.CentralCover
+public import CosetCSP.Proofs.RadicalSetup
+public import CosetCSP.Proofs.PGroupOverPhaseB
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The non-central step: a kernel which a monolith lift does not centralize

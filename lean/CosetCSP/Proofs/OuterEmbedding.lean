@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Wreath
-import CosetCSP.Proofs.SocleStructure
+module
+
+public import CosetCSP.Defs.Wreath
+public import CosetCSP.Proofs.SocleStructure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The embedding of the quotient by the socle into wreath products

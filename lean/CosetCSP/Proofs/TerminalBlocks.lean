@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.EngineGroups
-import CosetCSP.Proofs.PhaseAClosure
+module
+
+public import CosetCSP.Proofs.EngineGroups
+public import CosetCSP.Proofs.PhaseAClosure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Splitting a set of irreducible modules into terminal blocks

@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.Unique
-import CosetCSP.Proofs.Immunity
-import CosetCSP.Proofs.PhaseBResidual
+module
+
+public import CosetCSP.Proofs.Unique
+public import CosetCSP.Proofs.Immunity
+public import CosetCSP.Proofs.PhaseBResidual
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Many independent perfect subgroups need a large dimension

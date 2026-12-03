@@ -1,5 +1,7 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Challenge.Engines
-import Challenge.Statements
+module
+
+public import Challenge.Engines
+public import Challenge.Statements

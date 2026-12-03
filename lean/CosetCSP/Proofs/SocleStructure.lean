@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.PhaseAClosure
+module
+
+public import CosetCSP.Proofs.PhaseAClosure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The socle of a finite group with trivial solvable radical

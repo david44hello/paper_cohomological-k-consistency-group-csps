@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.SmallAutomorphisms
-import CosetCSP.Proofs.PermutationLarge
-import CosetCSP.Proofs.WreathTower
+module
+
+public import CosetCSP.Proofs.SmallAutomorphisms
+public import CosetCSP.Proofs.PermutationLarge
+public import CosetCSP.Proofs.WreathTower
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Wreath products with a group on top which need not be solvable

@@ -1,13 +1,18 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.Immunity
-import CosetCSP.Proofs.PhaseBResidual
-import CosetCSP.Proofs.PhaseARadical
-import CosetCSP.Proofs.CentralizerInduction
-import CosetCSP.Defs.Wreath
-import CosetCSP.Proofs.HallAlign
-import CosetCSP.Proofs.WreathTower
+module
+
+public import CosetCSP.Proofs.Immunity
+public import CosetCSP.Proofs.PhaseBResidual
+public import CosetCSP.Proofs.PhaseARadical
+public import CosetCSP.Proofs.CentralizerInduction
+public import CosetCSP.Defs.Wreath
+public import CosetCSP.Proofs.HallAlign
+public import CosetCSP.Proofs.WreathTower
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Groups all of whose sections are Phase A, and extensions of small permutation groups

@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Groups
-import CosetCSP.Defs.Orthogonal
+module
+
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Defs.Orthogonal
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The members of a mixed family

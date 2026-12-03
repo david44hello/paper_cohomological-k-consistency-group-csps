@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.LinearFC
-import CosetCSP.Proofs.OrthogonalGroups
+module
+
+public import CosetCSP.Proofs.LinearFC
+public import CosetCSP.Proofs.OrthogonalGroups
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Theorem 5.1(3) from the bounds on pairs of perfect groups

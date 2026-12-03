@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Examples
-import CosetCSP.Defs.Wreath
-import CosetCSP.Proofs.PGroupOverPhaseB
+module
+
+public import CosetCSP.Defs.Examples
+public import CosetCSP.Defs.Wreath
+public import CosetCSP.Proofs.PGroupOverPhaseB
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Theorem 5.3(2): factor-commutativity fails in dimension 25

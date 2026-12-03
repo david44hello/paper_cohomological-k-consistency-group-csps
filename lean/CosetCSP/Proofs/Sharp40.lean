@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Examples
-import CosetCSP.Defs.Groups
-import CosetCSP.Proofs.SharpDim25
+module
+
+public import CosetCSP.Defs.Examples
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Proofs.SharpDim25
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Lemma 5.4(2): sharpness at degree `40`

@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.HallSolvable
+module
+
+public import CosetCSP.Proofs.HallSolvable
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Simultaneous alignment of Sylow and Hall subgroups in a product of solvable groups

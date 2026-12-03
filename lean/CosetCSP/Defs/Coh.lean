@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Basic
+module
+
+public import CosetCSP.Defs.Basic
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Cohomological `k`-consistency (Definition 2.2)

@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Wreath
-import CosetCSP.Proofs.PhaseARadical
-import CosetCSP.Proofs.SemisimpleLift
-import CosetCSP.Proofs.ClassInduction
+module
+
+public import CosetCSP.Defs.Wreath
+public import CosetCSP.Proofs.PhaseARadical
+public import CosetCSP.Proofs.SemisimpleLift
+public import CosetCSP.Proofs.ClassInduction
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Solvable-top wreath towers

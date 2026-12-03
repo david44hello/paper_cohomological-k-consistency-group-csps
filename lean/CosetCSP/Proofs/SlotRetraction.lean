@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.CoherentLifts
-import CosetCSP.Proofs.Radical
-import CosetCSP.Proofs.Pinning
-import CosetCSP.Proofs.MaltsevClosure
-import CosetCSP.Defs.Slots
+module
+
+public import CosetCSP.Proofs.CoherentLifts
+public import CosetCSP.Proofs.Radical
+public import CosetCSP.Proofs.Pinning
+public import CosetCSP.Proofs.MaltsevClosure
+public import CosetCSP.Defs.Slots
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Retraction of a consistent family onto a Phase-A instance through monolith slots

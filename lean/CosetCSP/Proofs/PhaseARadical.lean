@@ -1,12 +1,17 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.RadicalSetup
-import CosetCSP.Proofs.Normalize
-import CosetCSP.Proofs.ExactLift
-import CosetCSP.Proofs.CentralizerInduction
-import CosetCSP.Proofs.CentralizerLift
-import CosetCSP.Proofs.LiftGroups
+module
+
+public import CosetCSP.Proofs.RadicalSetup
+public import CosetCSP.Proofs.Normalize
+public import CosetCSP.Proofs.ExactLift
+public import CosetCSP.Proofs.CentralizerInduction
+public import CosetCSP.Proofs.CentralizerLift
+public import CosetCSP.Proofs.LiftGroups
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Lifting through a solvable radical under factor commutativity

@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Examples
-import CosetCSP.Proofs.OrthogonalGroups
-import CosetCSP.Proofs.PGroupOverPhaseB
-import CosetCSP.Proofs.TerminalBlocks
+module
+
+public import CosetCSP.Defs.Examples
+public import CosetCSP.Proofs.OrthogonalGroups
+public import CosetCSP.Proofs.PGroupOverPhaseB
+public import CosetCSP.Proofs.TerminalBlocks
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Theorem 5.2(3): no obstruction in `ΓSp(16, q)` and `ΓO⁻(16, q)`

@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.GroupRows
+module
+
+public import CosetCSP.Proofs.GroupRows
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-! # Group-theoretic ingredients of the central and radical lifting arguments -/
 

@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.NilpotentSections
+module
+
+public import CosetCSP.Proofs.NilpotentSections
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Extensions of permutation groups of degree at most `39` by nilpotent groups

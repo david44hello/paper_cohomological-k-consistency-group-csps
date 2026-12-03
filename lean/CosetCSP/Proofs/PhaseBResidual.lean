@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Orthogonal
-import CosetCSP.Proofs.OrthogonalCore
-import CosetCSP.Proofs.Immunity
+module
+
+public import CosetCSP.Defs.Orthogonal
+public import CosetCSP.Proofs.OrthogonalCore
+public import CosetCSP.Proofs.Immunity
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Residual commutativity in linear and semilinear groups
