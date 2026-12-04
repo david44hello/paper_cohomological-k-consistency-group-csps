@@ -10,9 +10,13 @@ Until this paper, the known completeness frontier of \'O~Conghaile's cohomologic
   \item Structurally, Theorem~\ref{thm:sharpness_intro} pinpoints the sharp algebraic boundary of our factor-commutativity lifting theorem: dimension $15 \to 16$ in odd characteristic (with the unique obstruction $(2^{1+8}_+\cdot(A_5\times A_5))^{(\infty)} \le \SO^+(16,\F_p)$ across $d \le 19$, which never embeds in $\Gamma\Sp_{16}$ or $\Gamma\mathrm{O}^-_{16}$) and dimension $24 \to 25$ in characteristic $2$ (via $3^{16}:(A_5\times A_5)$).
 \end{itemize}
 
-\subsection{Open Directions}
+\subsection{Subsequent Developments and Open Directions}
 
-The sharp obstructions of Theorem~\ref{thm:sharpness_intro} pinpoint the next frontier. In odd characteristic, $L_{16} = (2^{1+8}_+\cdot(A_5\times A_5))^{(\infty)}$ enters the $P_1$-parabolic of $\PSL_{17}(q)$, $\POmega^+(18,q)$, and $\Omega(19,q)$ and blocks our factor-commutativity theorem for $P\cdot\Gamma\mathrm{O}^+_{16}(q)$ and $P\cdot\Gamma\mathrm{L}_{16}(q)$; deciding whether $\Coh{k}$ solves a non-factor-commutative $p$-radical extension of $L_{16}$ is the smallest test case beyond our theorems. Extending from there to unbounded-dimension classical groups (plus $\PSU_{17}(q)$, $\PSp_{18}(q)$, $\POmega^-(20,q)$, char-$2$ $\PSL_n(2^f), \PSU_n(2^f)$ for $n \ge 19$, and char-$2$ $\Sp/\Omega^\pm$ in dim $d \ge 26$, where $L_{25}$ is non-self-dual and does not embed below dim $50$) and to $A_n$ for $n \ge 75 = 3 \times 25$ would complete the finite-group coset-$\CSP$ case of \'O~Conghaile's Question~13~\cite{OC22} and the questions raised by Lichter--Pago~\cite{LP25} and Gkantzounis~\cite{Gka26}. Indeed, by Cayley's theorem every finite group $G$ embeds in an alternating group $A_n$ via $G \hookrightarrow S_{|G|} \hookrightarrow A_{|G|+2}$, and any coset $\CSP$ over a subgroup is a coset $\CSP$ over the ambient group, so solving all $A_n$ resolves every finite group. Finally, whether our inductive width bounds $k(G, r)$ can be made polynomial (or independent of $|G|$ for fixed $r$) remains open.
+The sharp obstructions of Theorem~\ref{thm:sharpness_intro} pinpoint the exact boundary of the factor-commutativity lifting framework: in odd characteristic, $L_{16} = (2^{1+8}_+\cdot(A_5\times A_5))^{(\infty)}$ enters the $P_1$-parabolic of $\PSL_{17}(q)$, $\POmega^+(18,q)$, and $\Omega(19,q)$ and blocks our factor-commutativity theorem for $P\cdot\Gamma\mathrm{O}^+_{16}(q)$ and $P\cdot\Gamma\mathrm{L}_{16}(q)$, while in characteristic~$2$ the obstruction $L_{25}$ appears at dimension~$25$. Subsequent to our November~30 and December~2, 2026 preprints, four December~3--4, 2026 preprints by Wu and Peng~\cite{PW26,WP26a,WP26b,WP26c} (unrefereed) built directly on our lifting theorems, Theorem~\ref{thm:nilpotent_pc}(1), and our Lean~4 library: \cite{WP26a} bypasses factor-commutativity via equal-index kernel intersections to prove constant-width $\Coh{k}$ completeness for coset $\CSP$s over arbitrary finite groups (independently of CFSG, in Lean~4) while showing that width uniform across all primitive arities simultaneously exists only for the trivial group; \cite{WP26b,WP26c} develop absorption/rectangularity reductions and local-moment central lifting (applying Theorem~\ref{thm:nilpotent_pc}(1)); and \cite{PW26} extends our upstream Lean~4 library and reports a resolution of \'O~Conghaile's Question~13~\cite{OC22} for all finite relational templates admitting a weak near-unanimity polymorphism.
+
+\textbf{Open Problem 9.1 (Quantitative width bounds).} Whether the inductive width bounds $k(G, r)$ from our theorems (or from the subsequent arbitrary-group and general-template proofs~\cite{PW26,WP26a}) can be made polynomial in $r$ and group invariants such as composition length or Fitting height---or even independent of $|G|$ at fixed arity $r$ (given that uniformity across all arities simultaneously is ruled out in~\cite{WP26a})---remains open.
+
+\textbf{Conjecture 9.2 (Structural width bound at fixed arity).} \emph{For every fixed constraint arity $r \ge 1$, there exists a function $f_r$, growing at most polynomially in the Fitting height $h(G)$ and the maximum nilpotency class $c(G)$ of the Fitting quotients of $G$, such that cohomological $k$-consistency at width $k = f_r(h(G), c(G))$ decides $\CSP(\Coset(G, r))$ for every nontrivial finite solvable group $G$, independently of $|G|$ and the dimensions of its chief factors.}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
@@ -24,7 +28,7 @@ This work was done overwhelmingly by AI models, steered by the author in a conti
 \bibitem{Goe26Foc}
 D.~Goel,
 \emph{Cohomological $k$-Consistency Decides Coset CSPs over All Finite Solvable Groups},
-preprint (first version November 30, 2026), \mbox{\url{https://doi.org/10.5281/zenodo.24738345}} and \mbox{\url{https://hexagonmath.org/2612.00186}}
+preprint (first version November 30, 2026), \mbox{\url{https://hexagonmath.org/2612.00186}} and \mbox{\url{https://doi.org/10.5281/zenodo.24738345}} (Palomar formalization: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000068&version=1})
 
 \bibitem{Asc00}
 M.~Aschbacher,
@@ -241,6 +245,11 @@ A.~\'O~Conghaile,
 \emph{Cohomology in constraint satisfaction and structure isomorphism},
 in \emph{Proc.\ 47th International Symposium on Mathematical Foundations of Computer Science (MFCS 2022)}, LIPIcs, vol.~241, 2022, pp.~75:1--75:16, \mbox{\url{https://arxiv.org/abs/2206.15253}}
 
+\bibitem{PW26}
+Q.~Peng and P.~Wu,
+\emph{Permutation transporters and bounded cohomological width},
+Zenodo preprint (December 4, 2026; unrefereed), \mbox{\url{https://doi.org/10.5281/zenodo.24837202}}
+
 \bibitem{SZ93}
 G.~M. Seitz and A.~E. Zalesskii,
 \emph{On the minimal degrees of projective representations of the finite Chevalley groups, II},
@@ -250,6 +259,21 @@ J. Algebra \textbf{158} (1993), no.~1, 233--243.
 R.~A. Wilson,
 \emph{The Finite Simple Groups},
 Graduate Texts in Mathematics, vol.~251, Springer-Verlag, London, 2009.
+
+\bibitem{WP26a}
+P.~Wu and Q.~Peng,
+\emph{Cohomological consistency on cosets of arbitrary finite groups},
+preprint (December 3, 2026; unrefereed), \mbox{\url{https://hexagonmath.org/2612.00299}} and \mbox{\url{https://doi.org/10.5281/zenodo.24773877}}
+
+\bibitem{WP26b}
+P.~Wu and Q.~Peng,
+\emph{Cohomological consistency via absorption and rectangularity},
+preprint (December 3, 2026; unrefereed), \mbox{\url{https://hexagonmath.org/2612.00300}} and \mbox{\url{https://doi.org/10.5281/zenodo.24780079}}
+
+\bibitem{WP26c}
+P.~Wu and Q.~Peng,
+\emph{Local moments and central lifting in cohomological consistency},
+Zenodo preprint (December 3, 2026; unrefereed), \mbox{\url{https://doi.org/10.5281/zenodo.24788160}}
 
 \bibitem{Zhu20}
 D.~Zhuk,

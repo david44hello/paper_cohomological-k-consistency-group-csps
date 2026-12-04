@@ -7,11 +7,13 @@ Prior work established constant-width $\Coh{k}$ on finite abelian groups~\cite[T
 
 Theorem~\ref{thm:main} settles coset $\CSP$s over all finite solvable groups: constant-width $\Coh{k}$ decides every multi-sorted coset $\CSP$ over any finite family of finite solvable groups, regardless of group order, Sylow structure, Fitting height, or constraint arity. The proof is self-contained and independent of the Classification of Finite Simple Groups, establishing a strict qualitative separation between pinned cohomological $k$-consistency and non-singleton saturated affine consistency (as well as $\Z$-affine $k$-consistency and $\mathrm{BA}^k$) on every non-nilpotent finite solvable group.
 
-\subsection{Open Directions}
+\subsection{Subsequent Developments and Open Directions}
 
-The natural frontier beyond solvable groups lies in non-solvable finite groups, general Maltsev algebras, and quantitative width bounds. On the non-solvable side, the companion expanded version~\cite[Theorems~1.1, 6.2--6.3, 7.2, and~8.2--8.4]{Goe26Exp} builds directly on Sections~\ref{sec:prelims}--\ref{sec:solvable} to prove constant-width $\Coh{k}$ completeness for all $26$ sporadic simple groups, all $10$ exceptional Lie families, low-dimensional classical groups, and alternating and symmetric groups through degree~$74$. Unbounded-dimension classical groups and alternating groups $A_n$ for $n \ge 75$ remain open; by Cayley's theorem, every finite group $G$ embeds in $A_{|G|+2}$ and any coset $\CSP$ over a subgroup is a coset $\CSP$ over the ambient group, so settling all alternating groups would resolve all finite-group coset $\CSP$s completely.
+On the non-solvable side, the companion expanded version~\cite[Theorems~1.1, 6.2--6.3, 7.2, and~8.2--8.4]{Goe26Exp} (first posted November~30, 2026) builds directly on Sections~\ref{sec:prelims}--\ref{sec:solvable} to prove constant-width $\Coh{k}$ completeness for all $26$ sporadic simple groups, all $10$ exceptional Lie families, low-dimensional classical groups, and alternating and symmetric groups through degree~$74$. Subsequent to our November~30 and December~2, 2026 preprints, four December~3--4, 2026 preprints by Wu and Peng~\cite{PW26,WP26a,WP26b,WP26c} (unrefereed) built directly on our lifting theorems, Theorem~\ref{thm:nilpotent_pc}, and our Lean~4 library: \cite{WP26a} extends constant-width $\Coh{k}$ completeness to coset $\CSP$s over arbitrary finite groups (independently of CFSG, in Lean~4) while showing that a width uniform over all primitive arities simultaneously exists only for the trivial group; \cite{WP26b,WP26c} develop absorption/rectangularity reductions and local-moment central lifting (applying Theorem~\ref{thm:nilpotent_pc}); and \cite{PW26} extends our upstream Lean~4 library and reports a resolution of \'O~Conghaile's Question~13~\cite{OC22} for all finite relational templates admitting a weak near-unanimity polymorphism.
 
-In the broader setting of universal algebra, Gkantzounis~\cite{Gka26} proves completeness of saturated affine consistency for all finite \emph{nilpotent} Maltsev templates (and of $\Coh{k}$ for all finite nilpotent groups~\cite[Corollary~AO.3]{Gka26}), while Theorem~\ref{thm:main} covers all finite \emph{solvable} groups. Within \'O~Conghaile's Question~13~\cite{OC22} (which asks whether constant-width $\Coh{k}$ decides every template admitting a weak near-unanimity polymorphism), deciding whether constant-width $\Coh{k}$ solves $\CSP(\mathbb{A})$ for every finite Maltsev algebra $\mathbb{A}$ generating a solvable variety in commutator theory is a natural joint generalization of both results. Finally, our induction yields a constant width $k(\calF, r)$ depending on the family and arity, whereas the GitHub draft~\cite[Theorem~A]{Duv26} obtains explicit width $k \ge \max(3, r)$ on its restricted solvable subclass $\calC$; determining whether $k(G, r)$ can be bounded polynomially in $r$ and group invariants such as chief length or Fitting height---or even independently of $|G|$ for fixed $r$---remains open.
+\textbf{Open Problem 4.1 (Quantitative width bounds).} Our induction yields a finite constant width $k(\calF, r)$ depending on the group family and constraint arity (as do the subsequent arbitrary-group and general-template proofs~\cite{PW26,WP26a}), whereas the GitHub draft~\cite[Theorem~A]{Duv26} obtains explicit width $k \ge \max(3, r)$ on the restricted solvable subclass $\calC$ and~\cite{WP26a} rules out uniformity across all arities simultaneously. Determining the true dependence of the optimal cohomological width $k(G, r)$ on $r$ and group invariants such as Fitting height, chief length, or $|G|$ remains open.
+
+\textbf{Conjecture 4.2 (Structural width bound at fixed arity).} \emph{For every fixed constraint arity $r \ge 1$, there exists a function $f_r$, growing at most polynomially in the Fitting height $h(G)$ and the maximum nilpotency class $c(G)$ of the Fitting quotients of $G$, such that cohomological $k$-consistency at width $k = f_r(h(G), c(G))$ decides $\CSP(\Coset(G, r))$ for every nontrivial finite solvable group $G$, independently of $|G|$ and the dimensions of its chief factors.}
 
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author takes full responsibility for the paper.
@@ -88,7 +90,7 @@ preprint (November 19, 2026), \mbox{\url{https://arxiv.org/abs/2611.26672}}
 \bibitem{Goe26Exp}
 D.~Goel,
 \emph{Expanded Version of ``Cohomological $k$-Consistency Decides Coset CSPs over All Finite Solvable Groups''},
-preprint (first version November 30, 2026), \mbox{\url{https://doi.org/10.5281/zenodo.24690356}} and \mbox{\url{https://hexagonmath.org/2611.01494}}
+preprint (first version November 30, 2026), \mbox{\url{https://hexagonmath.org/2611.01494}} and \mbox{\url{https://doi.org/10.5281/zenodo.24690356}}
 
 \bibitem{Gor68}
 D.~Gorenstein,
@@ -114,6 +116,26 @@ Zenodo preprint (November 6, 2026), \mbox{\url{https://doi.org/10.5281/zenodo.23
 A.~\'O~Conghaile,
 \emph{Cohomology in constraint satisfaction and structure isomorphism},
 in \emph{Proc.\ 47th International Symposium on Mathematical Foundations of Computer Science (MFCS 2022)}, LIPIcs, vol.~241, 2022, pp.~75:1--75:16, \mbox{\url{https://arxiv.org/abs/2206.15253}}
+
+\bibitem{PW26}
+Q.~Peng and P.~Wu,
+\emph{Permutation transporters and bounded cohomological width},
+Zenodo preprint (December 4, 2026; unrefereed), \mbox{\url{https://doi.org/10.5281/zenodo.24837202}}
+
+\bibitem{WP26a}
+P.~Wu and Q.~Peng,
+\emph{Cohomological consistency on cosets of arbitrary finite groups},
+preprint (December 3, 2026; unrefereed), \mbox{\url{https://hexagonmath.org/2612.00299}} and \mbox{\url{https://doi.org/10.5281/zenodo.24773877}}
+
+\bibitem{WP26b}
+P.~Wu and Q.~Peng,
+\emph{Cohomological consistency via absorption and rectangularity},
+preprint (December 3, 2026; unrefereed), \mbox{\url{https://hexagonmath.org/2612.00300}} and \mbox{\url{https://doi.org/10.5281/zenodo.24780079}}
+
+\bibitem{WP26c}
+P.~Wu and Q.~Peng,
+\emph{Local moments and central lifting in cohomological consistency},
+Zenodo preprint (December 3, 2026; unrefereed), \mbox{\url{https://doi.org/10.5281/zenodo.24788160}}
 
 \bibitem{Zhu20}
 D.~Zhuk,
