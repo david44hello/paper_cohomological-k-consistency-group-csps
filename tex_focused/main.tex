@@ -41,7 +41,7 @@
   colorlinks=true,
   linkcolor=black,
   citecolor=black,
-  urlcolor=linkblue,
+  urlcolor=blue,
   pdftitle={Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups},
   pdfauthor={Dave Goel}
 }
@@ -87,18 +87,32 @@
 
 \title{\Large\bfseries Cohomological $k$-Consistency Decides Coset CSPs\\over All Finite Solvable Groups}
 \author{Dave Goel}
-\date{\small First version: November 30, 2026. This version: December 20, 2026.}
+\date{\small \href{https://doi.org/10.5281/zenodo.24738346}{November 30, 2026}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/FPAKI.GLFVW}{mathpreprints.org/FPAKI.GLFVW}}
 
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 \maketitle
+\thispagestyle{empty}
 
 \begin{abstract}
 Bulatov and Zhuk proved that every finite-domain constraint satisfaction problem (CSP) is either solvable in polynomial time or $\NPclass$-complete. A central open question since then is whether a single, simple, uniform polynomial-time algorithm solves all tractable CSPs. Coset CSPs over finite groups are a key test case: recent results rule out the major competing linear and affine hierarchies there. \'O~Conghaile's cohomological $k$-consistency ($\Coh{k}$) is a leading remaining candidate, previously established only for abelian groups, nilpotent groups, and a restricted solvable subclass.
 
-We prove that $\Coh{k}$ decides every coset CSP over any finite family of finite solvable groups, with a constant $k$ depending only on the groups and the constraint arity, not on the instance. The proof does not use the Classification of Finite Simple Groups. Together with prior lower bounds, it separates $\Coh{k}$ from non-singleton saturated affine consistency on every non-nilpotent solvable group. An expanded version\footnotemark[1]\ extends this result to sporadic simple groups, exceptional groups of Lie type, and classical and alternating groups of low dimension and degree. The main results are verified in Lean.\footnotemark[2]
+We prove that $\Coh{k}$ decides every coset CSP over any finite family of finite solvable groups, with a constant $k$ depending only on the groups and the constraint arity, not on the instance. The proof does not use the Classification of Finite Simple Groups. Together with prior lower bounds, it separates $\Coh{k}$ from non-singleton saturated affine consistency on every non-nilpotent solvable group. An expanded version extends this result to sporadic simple groups, exceptional groups of Lie type, and classical and alternating groups of low dimension and degree.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Expanded version, with further results~\cite{Goe26Exp}: \url{https://hexagonmath.org/2611.01494}}%
-\footnotetext[2]{\raggedright The main results are verified in Lean~4 using only Lean's three standard axioms, checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32, and registered on Palomar at \mbox{\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000068&version=1}} --- Lean source: \mbox{\url{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.01/lean}} --- Details: Theorems~1.1, 2.3, 2.4, and~3.6, Proposition~2.8 (with existence of a normalizing shift in part~(2)), Proposition~3.2, Lemmas~3.1 and~3.3--3.5, and Remark~2.7(i) for $\Z$-affine $k$-consistency and $\Coh{k}$ are proved unconditionally from Lean's three standard axioms alone. Outside the formalization: the secondary abstract consequence separating $\Coh{k}$ from non-singleton saturated affine consistency on non-nilpotent solvable groups (which invokes prior lower bounds), secondary runtime remarks, and the expanded-version extensions to non-solvable groups.}
+{\renewcommand{\footnotesize}{\fontsize{7.5}{8.8}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-02, 05:00 UTC} --- v1.01: \href{https://doi.org/10.5281/zenodo.24738346}{doi:10.5281/zenodo.24738346} (latest \href{https://doi.org/10.5281/zenodo.24738345}{24738345}) $\cdot$ \href{https://hexagonmath.org/2612.00186}{Hexagon 2612.00186}
+\item \textbf{2026-12-02, 20:52 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24761289}{doi:10.5281/zenodo.24761289} $\cdot$ \href{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.00}{GitHub v2.00}
+\item \textbf{2026-12-04, 17:24 UTC} --- v2.11: \href{https://doi.org/10.5281/zenodo.24839961}{doi:10.5281/zenodo.24839961}
+\item \textbf{2026-12-20, 15:48 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25455360}{doi:10.5281/zenodo.25455360} $\cdot$ \href{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v3}{GitHub v3}
+\item \textbf{2026-12-23, 22:15 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25582444}{doi:10.5281/zenodo.25582444} $\cdot$ \href{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v4}{GitHub v4}
+\end{itemize}
+Expanded version, with further results~\cite{Goe26Exp}: \url{https://hexagonmath.org/2611.01494}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; registered on Palomar at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000068&version=1} ). All 23 checked statements (Theorems~1.1, 2.3, 2.4, and~3.6, Proposition~2.8 with existence of a normalizing shift in part~(2), Proposition~3.2, Lemmas~3.1 and~3.3--3.5, and~Remark~2.7(i) for $\Z$-affine $k$-consistency and~$\Coh{k}$, among 59 unconditional focused-paper declarations in \texttt{Statements.lean}) are proved unconditionally using only Lean's three standard axioms. The secondary abstract consequence giving separation from non-singleton saturated affine consistency on non-nilpotent solvable groups (which invokes prior lower bounds), the bypassed proof ingredients Claim~2.5 and Lemma~2.6, the $\mathrm{BA}^k$ and non-nilpotent parts of Remark~2.7, polynomial runtime and termination existence in Definition~2.2, and the full expanded-version extensions to non-solvable groups (only partially covered separately in the repository) are not formalized in Lean.}
+}
 \setcounter{footnote}{2}
 
 \input{sections/sec1_intro}
