@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Structure
+module
+
+public import CosetCSP.Defs.Structure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Two statements of finite group theory behind the lifting theorem of Section 4

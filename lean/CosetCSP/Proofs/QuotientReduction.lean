@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.QuotientPush
+module
+
+public import CosetCSP.Proofs.QuotientPush
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Solving the instances over a class solves the instances over its quotients

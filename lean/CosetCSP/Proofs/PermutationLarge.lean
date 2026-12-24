@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.PermutationExtensions
-import CosetCSP.Proofs.SolvableOverLarge
+module
+
+public import CosetCSP.Proofs.PermutationExtensions
+public import CosetCSP.Proofs.SolvableOverLarge
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Extensions of permutation groups of degree at most `74` by `2`-groups

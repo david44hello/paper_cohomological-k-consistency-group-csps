@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.PerfectIntersection
-import CosetCSP.Proofs.Tagging
-import CosetCSP.Proofs.ExactLift
-import CosetCSP.Proofs.AffineFunctional
+module
+
+public import CosetCSP.Proofs.PerfectIntersection
+public import CosetCSP.Proofs.Tagging
+public import CosetCSP.Proofs.ExactLift
+public import CosetCSP.Proofs.AffineFunctional
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-! # Lifting solutions over a nonabelian monolith -/
 

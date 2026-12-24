@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.SectionInduction
-import CosetCSP.Proofs.LiftGroups
+module
+
+public import CosetCSP.Proofs.SectionInduction
+public import CosetCSP.Proofs.LiftGroups
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Induction steps with a solvable normal subgroup centralized by the derived limit

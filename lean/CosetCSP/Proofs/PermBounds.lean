@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.FactorTransfer
-import CosetCSP.Proofs.TerminalBlocks
-import CosetCSP.Proofs.PhaseAClosure
+module
+
+public import CosetCSP.Proofs.FactorTransfer
+public import CosetCSP.Proofs.TerminalBlocks
+public import CosetCSP.Proofs.PhaseAClosure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Lemma 5.4(2): the symmetric-group bounds

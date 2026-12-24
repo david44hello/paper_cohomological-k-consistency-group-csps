@@ -39,10 +39,13 @@ def hypotheses_of_status(status):
 
 def check_axioms(names, allow_sorry=False):
     probe = [
-        "import CosetCSP",
-        "import Lean",
+        "module",
+        "public import CosetCSP",
+        "meta import Lean",
         "set_option pp.universes false",
+        "meta section",
         (ROOT / "scripts/audit_inputs.lean.inc").read_text(),
+        "end",
     ]
     for name in names:
         probe.extend([f"#check {name}", f"#print axioms {name}", f"run_cmd CosetCSPAudit.report ``{name}"])

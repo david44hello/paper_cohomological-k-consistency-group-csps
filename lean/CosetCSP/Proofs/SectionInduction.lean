@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Structure
-import CosetCSP.Proofs.ClassInduction
-import CosetCSP.Proofs.SmallClaims
+module
+
+public import CosetCSP.Defs.Structure
+public import CosetCSP.Proofs.ClassInduction
+public import CosetCSP.Proofs.SmallClaims
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Induction steps beyond solvable groups

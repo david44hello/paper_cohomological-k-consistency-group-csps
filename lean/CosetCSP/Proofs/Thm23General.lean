@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Constructions
-import CosetCSP.Proofs.QuotientPush
+module
+
+public import CosetCSP.Defs.Constructions
+public import CosetCSP.Proofs.QuotientPush
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # General form of Theorem 2.3(2) for any non-empty `Coh_k`-stable family

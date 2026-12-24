@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.LargeDimensions
-import CosetCSP.Proofs.PermutationExtensions
+module
+
+public import CosetCSP.Proofs.LargeDimensions
+public import CosetCSP.Proofs.PermutationExtensions
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Solvable extensions of quotients of semilinear groups up to dimension twenty-four

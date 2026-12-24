@@ -1,12 +1,17 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Coh
-import CosetCSP.Defs.Constructions
-import CosetCSP.Proofs.QuotientPush
-import CosetCSP.Proofs.MaltsevClosure
-import CosetCSP.Proofs.Pinning
-import CosetCSP.Proofs.Fixpoint
+module
+
+public import CosetCSP.Defs.Coh
+public import CosetCSP.Defs.Constructions
+public import CosetCSP.Proofs.QuotientPush
+public import CosetCSP.Proofs.MaltsevClosure
+public import CosetCSP.Proofs.Pinning
+public import CosetCSP.Proofs.Fixpoint
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Exact Pinning-Lifting for the refined quotient instance

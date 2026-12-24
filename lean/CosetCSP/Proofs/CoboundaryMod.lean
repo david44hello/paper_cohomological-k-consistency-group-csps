@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Groups
-import CosetCSP.Proofs.SolvableBase
-import CosetCSP.Proofs.GroupRows
+module
+
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Proofs.SolvableBase
+public import CosetCSP.Proofs.GroupRows
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # A cocycle is a coboundary modulo an invariant submodule

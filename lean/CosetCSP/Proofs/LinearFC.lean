@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.LinearFCGroups
-import CosetCSP.Proofs.LinearFCReps
-import CosetCSP.Proofs.PermBounds
-import CosetCSP.Proofs.FactorCommutativity
+module
+
+public import CosetCSP.Proofs.LinearFCGroups
+public import CosetCSP.Proofs.LinearFCReps
+public import CosetCSP.Proofs.PermBounds
+public import CosetCSP.Proofs.FactorCommutativity
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Theorems 5.1(2) and 5.3(1): factor-commutativity for linear groups of small dimension

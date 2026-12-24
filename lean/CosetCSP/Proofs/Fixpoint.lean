@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Basic
-import CosetCSP.Defs.Coh
+module
+
+public import CosetCSP.Defs.Basic
+public import CosetCSP.Defs.Coh
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The claims made inside Definition 2.1 and Definition 2.2

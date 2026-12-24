@@ -1,13 +1,18 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Structure
-import CosetCSP.Defs.Coh
-import CosetCSP.Proofs.SubgroupReduction
-import CosetCSP.Proofs.ClassInduction
-import CosetCSP.Proofs.Radical
-import CosetCSP.Proofs.SocleStructure
-import CosetCSP.Proofs.PhaseAClosure
+module
+
+public import CosetCSP.Defs.Structure
+public import CosetCSP.Defs.Coh
+public import CosetCSP.Proofs.SubgroupReduction
+public import CosetCSP.Proofs.ClassInduction
+public import CosetCSP.Proofs.Radical
+public import CosetCSP.Proofs.SocleStructure
+public import CosetCSP.Proofs.PhaseAClosure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Solvable extensions over groups with at most one simple factor

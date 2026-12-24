@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.PermBounds
+module
+
+public import CosetCSP.Proofs.PermBounds
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Two commuting perfect groups on a space of dimension `8` over the field with two elements

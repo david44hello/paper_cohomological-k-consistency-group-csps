@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.SharpDim25
+module
+
+public import CosetCSP.Proofs.SharpDim25
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The perfect group `L_16` in `GL(16, F_p)`, `p` odd

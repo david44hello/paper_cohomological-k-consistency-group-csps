@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.Spread
-import CosetCSP.Proofs.PhaseASections
+module
+
+public import CosetCSP.Proofs.Spread
+public import CosetCSP.Proofs.PhaseASections
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Non-abelian chief factors inside the Phase-A residual

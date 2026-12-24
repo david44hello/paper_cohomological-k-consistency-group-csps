@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Coh
-import CosetCSP.Proofs.PGroupRetraction
+module
+
+public import CosetCSP.Defs.Coh
+public import CosetCSP.Proofs.PGroupRetraction
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # An integer solution as a linear functional on functions of the assignments

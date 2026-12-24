@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Mathlib
-import CosetCSP.Proofs.SolvableBase
+module
+
+public import Mathlib
+public import CosetCSP.Proofs.SolvableBase
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Semisimple quotients of finite modules with a group action

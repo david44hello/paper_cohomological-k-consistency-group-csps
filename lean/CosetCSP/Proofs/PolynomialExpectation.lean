@@ -1,8 +1,13 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Polynomials
-import CosetCSP.Proofs.Theorem24
+module
+
+public import CosetCSP.Defs.Polynomials
+public import CosetCSP.Proofs.Theorem24
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-! # Polynomial expectations from local functions -/
 

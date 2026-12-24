@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.SlotRetraction
-import CosetCSP.Proofs.ExactLift
-import CosetCSP.Proofs.Normalize
-import CosetCSP.Proofs.ClassInduction
+module
+
+public import CosetCSP.Proofs.SlotRetraction
+public import CosetCSP.Proofs.ExactLift
+public import CosetCSP.Proofs.Normalize
+public import CosetCSP.Proofs.ClassInduction
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Central-cover lifting over Phase-B groups

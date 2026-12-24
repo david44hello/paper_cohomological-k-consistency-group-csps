@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Shifted
-import CosetCSP.Defs.Constructions
-import CosetCSP.Proofs.Fixpoint
-import CosetCSP.Proofs.MaltsevClosure
+module
+
+public import CosetCSP.Defs.Shifted
+public import CosetCSP.Defs.Constructions
+public import CosetCSP.Proofs.Fixpoint
+public import CosetCSP.Proofs.MaltsevClosure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The normalizations of Proposition 2.5(2)

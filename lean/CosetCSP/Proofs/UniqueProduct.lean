@@ -1,7 +1,12 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.Unique
+module
+
+public import CosetCSP.Proofs.Unique
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Uniqueness of the obstruction, product form (Theorem 1.2(2))

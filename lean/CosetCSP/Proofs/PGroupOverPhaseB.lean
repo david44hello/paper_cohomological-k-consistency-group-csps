@@ -1,10 +1,15 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Slots
-import CosetCSP.Proofs.PhaseARadical
-import CosetCSP.Proofs.QuotientReduction
-import CosetCSP.Proofs.SolvableOverHSS
+module
+
+public import CosetCSP.Defs.Slots
+public import CosetCSP.Proofs.PhaseARadical
+public import CosetCSP.Proofs.QuotientReduction
+public import CosetCSP.Proofs.SolvableOverHSS
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Theorem 4.11, the reduction to the non-central step

@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Constructions
-import CosetCSP.Proofs.Fixpoint
-import CosetCSP.Proofs.GroupRows
+module
+
+public import CosetCSP.Defs.Constructions
+public import CosetCSP.Proofs.Fixpoint
+public import CosetCSP.Proofs.GroupRows
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-! # Consequences of soundness, subdirect reduction, alignment and kernel stabilization -/
 

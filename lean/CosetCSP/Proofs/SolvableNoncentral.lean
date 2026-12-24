@@ -1,17 +1,22 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.Lifting
-import CosetCSP.Proofs.SolvableBase
-import CosetCSP.Proofs.SemisimpleModules
-import CosetCSP.Proofs.CoboundaryMod
-import CosetCSP.Proofs.MinimalNormal
-import CosetCSP.Proofs.Tagging
-import CosetCSP.Proofs.ExactLift
-import CosetCSP.Proofs.Normalize
-import CosetCSP.Proofs.CocycleExact
-import CosetCSP.Proofs.GroupRows
-import CosetCSP.Proofs.Fixpoint
+module
+
+public import CosetCSP.Proofs.Lifting
+public import CosetCSP.Proofs.SolvableBase
+public import CosetCSP.Proofs.SemisimpleModules
+public import CosetCSP.Proofs.CoboundaryMod
+public import CosetCSP.Proofs.MinimalNormal
+public import CosetCSP.Proofs.Tagging
+public import CosetCSP.Proofs.ExactLift
+public import CosetCSP.Proofs.Normalize
+public import CosetCSP.Proofs.CocycleExact
+public import CosetCSP.Proofs.GroupRows
+public import CosetCSP.Proofs.Fixpoint
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Solvable groups: adjoining a group with a non-central minimal normal subgroup

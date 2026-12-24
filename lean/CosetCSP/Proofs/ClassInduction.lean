@@ -1,13 +1,18 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Basic
-import CosetCSP.Defs.Coh
-import CosetCSP.Proofs.Lifting
-import CosetCSP.Proofs.MinimalNormal
-import CosetCSP.Proofs.SolvableNoncentral
-import CosetCSP.Proofs.Fixpoint
-import CosetCSP.Proofs.Subdirect
+module
+
+public import CosetCSP.Defs.Basic
+public import CosetCSP.Defs.Coh
+public import CosetCSP.Proofs.Lifting
+public import CosetCSP.Proofs.MinimalNormal
+public import CosetCSP.Proofs.SolvableNoncentral
+public import CosetCSP.Proofs.Fixpoint
+public import CosetCSP.Proofs.Subdirect
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The induction on the group orders

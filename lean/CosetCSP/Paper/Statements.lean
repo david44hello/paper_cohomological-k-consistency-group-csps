@@ -1,29 +1,34 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Basic
-import CosetCSP.Defs.Coh
-import CosetCSP.Defs.Constructions
-import CosetCSP.Defs.Groups
-import CosetCSP.Defs.Shifted
-import CosetCSP.Defs.Polynomials
-import CosetCSP.Proofs.GroupRows
-import CosetCSP.Proofs.Fixpoint
-import CosetCSP.Proofs.MaltsevClosure
-import CosetCSP.Proofs.QuotientPush
-import CosetCSP.Proofs.Thm23General
-import CosetCSP.Proofs.Pinning
-import CosetCSP.Proofs.Subdirect
-import CosetCSP.Proofs.Theorem24
-import CosetCSP.Proofs.CocycleExact
-import CosetCSP.Proofs.Normalize
-import CosetCSP.Proofs.Lifting
-import CosetCSP.Proofs.ClassInduction
-import CosetCSP.Proofs.CentralCoordinates
-import CosetCSP.Proofs.PolynomialExpectation
-import CosetCSP.Proofs.PolynomialRepresentation
-import CosetCSP.Proofs.Conventions
-import CosetCSP.Proofs.SmallClaims
+module
+
+public import CosetCSP.Defs.Basic
+public import CosetCSP.Defs.Coh
+public import CosetCSP.Defs.Constructions
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Defs.Shifted
+public import CosetCSP.Defs.Polynomials
+public import CosetCSP.Proofs.GroupRows
+public import CosetCSP.Proofs.Fixpoint
+public import CosetCSP.Proofs.MaltsevClosure
+public import CosetCSP.Proofs.QuotientPush
+public import CosetCSP.Proofs.Thm23General
+public import CosetCSP.Proofs.Pinning
+public import CosetCSP.Proofs.Subdirect
+public import CosetCSP.Proofs.Theorem24
+public import CosetCSP.Proofs.CocycleExact
+public import CosetCSP.Proofs.Normalize
+public import CosetCSP.Proofs.Lifting
+public import CosetCSP.Proofs.ClassInduction
+public import CosetCSP.Proofs.CentralCoordinates
+public import CosetCSP.Proofs.PolynomialExpectation
+public import CosetCSP.Proofs.PolynomialRepresentation
+public import CosetCSP.Proofs.Conventions
+public import CosetCSP.Proofs.SmallClaims
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The statements of Sections 2 and 3

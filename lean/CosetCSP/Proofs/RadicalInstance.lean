@@ -1,11 +1,16 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.RadicalStep
-import CosetCSP.Proofs.Descent
-import CosetCSP.Proofs.Pinning
-import CosetCSP.Proofs.CocycleExact
-import CosetCSP.Proofs.MaltsevClosure
+module
+
+public import CosetCSP.Proofs.RadicalStep
+public import CosetCSP.Proofs.Descent
+public import CosetCSP.Proofs.Pinning
+public import CosetCSP.Proofs.CocycleExact
+public import CosetCSP.Proofs.MaltsevClosure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The instance step: lifting through a minimal normal subgroup with commuting factors

@@ -1,14 +1,19 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Families
-import CosetCSP.Proofs.LargeDimensions
-import CosetCSP.Proofs.PermutationExtensions
-import CosetCSP.Proofs.SemilinearSlots
-import CosetCSP.Proofs.SolvableOverLarge
-import CosetCSP.Proofs.OrthogonalEighteen
-import CosetCSP.Proofs.SixteenExtensions
-import CosetCSP.Proofs.PermutationLarge
+module
+
+public import CosetCSP.Defs.Families
+public import CosetCSP.Proofs.LargeDimensions
+public import CosetCSP.Proofs.PermutationExtensions
+public import CosetCSP.Proofs.SemilinearSlots
+public import CosetCSP.Proofs.SolvableOverLarge
+public import CosetCSP.Proofs.OrthogonalEighteen
+public import CosetCSP.Proofs.SixteenExtensions
+public import CosetCSP.Proofs.PermutationLarge
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Finite families with members of different kinds

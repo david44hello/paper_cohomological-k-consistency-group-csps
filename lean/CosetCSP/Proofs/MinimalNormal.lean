@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import Mathlib
-import CosetCSP.Defs.Groups
-import CosetCSP.Proofs.HallSolvable
+module
+
+public import Mathlib
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Proofs.HallSolvable
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Minimal normal subgroups of finite groups

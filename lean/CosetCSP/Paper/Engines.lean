@@ -1,59 +1,64 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Basic
-import CosetCSP.Defs.Coh
-import CosetCSP.Defs.Groups
-import CosetCSP.Defs.Structure
-import CosetCSP.Defs.Slots
-import CosetCSP.Defs.Wreath
-import CosetCSP.Defs.Examples
-import CosetCSP.Defs.Orthogonal
-import CosetCSP.Cited.PublishedTheorems
-import CosetCSP.Proofs.Radical
-import CosetCSP.Proofs.OuterLift
-import CosetCSP.Proofs.EngineGroups
-import CosetCSP.Proofs.SemisimpleLift
-import CosetCSP.Proofs.SectionInduction
-import CosetCSP.Proofs.WreathStep
-import CosetCSP.Proofs.PhaseAClosure
-import CosetCSP.Proofs.FactorCommutativity
-import CosetCSP.Proofs.SocleStructure
-import CosetCSP.Proofs.CommutatorHypothesis
-import CosetCSP.Proofs.CentralizerLift
-import CosetCSP.Proofs.CentralizerInduction
-import CosetCSP.Proofs.OuterEmbedding
-import CosetCSP.Proofs.SolvableOverHSS
-import CosetCSP.Proofs.PhaseARadical
-import CosetCSP.Proofs.WreathTower
-import CosetCSP.Proofs.SharpDim25
-import CosetCSP.Proofs.CentralCover
-import CosetCSP.Proofs.PhaseBExamples
-import CosetCSP.Proofs.NonCentral
-import CosetCSP.Proofs.SharpDim16Group
-import CosetCSP.Proofs.Sharp40
-import CosetCSP.Proofs.PermBounds
-import CosetCSP.Proofs.LinearFC
-import CosetCSP.Proofs.OrthogonalCore
-import CosetCSP.Proofs.OrthogonalSharp
-import CosetCSP.Proofs.PhaseBResidual
-import CosetCSP.Proofs.Unique
-import CosetCSP.Proofs.PhaseASections
-import CosetCSP.Proofs.UniqueProduct
-import CosetCSP.Proofs.PhaseBLie
-import CosetCSP.Proofs.PhaseBParabolic
-import CosetCSP.Proofs.ClassicalExtensions
-import CosetCSP.Proofs.SolvableOver
-import CosetCSP.Proofs.PermutationExtensions
-import CosetCSP.Proofs.SemilinearSlots
-import CosetCSP.Proofs.LargeDimensions
-import CosetCSP.Proofs.MixedFamilies
-import CosetCSP.Proofs.SolvableOverLarge
-import CosetCSP.Proofs.OrthogonalEighteen
-import CosetCSP.Proofs.PermutationLarge
-import CosetCSP.Proofs.SmallAutomorphisms
-import CosetCSP.Proofs.SolvableTopWreaths
-import CosetCSP.Proofs.NonSolvableTopWreaths
+module
+
+public import CosetCSP.Defs.Basic
+public import CosetCSP.Defs.Coh
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Defs.Structure
+public import CosetCSP.Defs.Slots
+public import CosetCSP.Defs.Wreath
+public import CosetCSP.Defs.Examples
+public import CosetCSP.Defs.Orthogonal
+public import CosetCSP.Cited.PublishedTheorems
+public import CosetCSP.Proofs.Radical
+public import CosetCSP.Proofs.OuterLift
+public import CosetCSP.Proofs.EngineGroups
+public import CosetCSP.Proofs.SemisimpleLift
+public import CosetCSP.Proofs.SectionInduction
+public import CosetCSP.Proofs.WreathStep
+public import CosetCSP.Proofs.PhaseAClosure
+public import CosetCSP.Proofs.FactorCommutativity
+public import CosetCSP.Proofs.SocleStructure
+public import CosetCSP.Proofs.CommutatorHypothesis
+public import CosetCSP.Proofs.CentralizerLift
+public import CosetCSP.Proofs.CentralizerInduction
+public import CosetCSP.Proofs.OuterEmbedding
+public import CosetCSP.Proofs.SolvableOverHSS
+public import CosetCSP.Proofs.PhaseARadical
+public import CosetCSP.Proofs.WreathTower
+public import CosetCSP.Proofs.SharpDim25
+public import CosetCSP.Proofs.CentralCover
+public import CosetCSP.Proofs.PhaseBExamples
+public import CosetCSP.Proofs.NonCentral
+public import CosetCSP.Proofs.SharpDim16Group
+public import CosetCSP.Proofs.Sharp40
+public import CosetCSP.Proofs.PermBounds
+public import CosetCSP.Proofs.LinearFC
+public import CosetCSP.Proofs.OrthogonalCore
+public import CosetCSP.Proofs.OrthogonalSharp
+public import CosetCSP.Proofs.PhaseBResidual
+public import CosetCSP.Proofs.Unique
+public import CosetCSP.Proofs.PhaseASections
+public import CosetCSP.Proofs.UniqueProduct
+public import CosetCSP.Proofs.PhaseBLie
+public import CosetCSP.Proofs.PhaseBParabolic
+public import CosetCSP.Proofs.ClassicalExtensions
+public import CosetCSP.Proofs.SolvableOver
+public import CosetCSP.Proofs.PermutationExtensions
+public import CosetCSP.Proofs.SemilinearSlots
+public import CosetCSP.Proofs.LargeDimensions
+public import CosetCSP.Proofs.MixedFamilies
+public import CosetCSP.Proofs.SolvableOverLarge
+public import CosetCSP.Proofs.OrthogonalEighteen
+public import CosetCSP.Proofs.PermutationLarge
+public import CosetCSP.Proofs.SmallAutomorphisms
+public import CosetCSP.Proofs.SolvableTopWreaths
+public import CosetCSP.Proofs.NonSolvableTopWreaths
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The statements of Sections 4, 5 and 8

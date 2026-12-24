@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Basic
-import CosetCSP.Defs.Groups
-import CosetCSP.Defs.Structure
+module
+
+public import CosetCSP.Defs.Basic
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Defs.Structure
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Monolith slots, used by the Phase-B lifting theorems

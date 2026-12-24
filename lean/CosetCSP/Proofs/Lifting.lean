@@ -1,9 +1,14 @@
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Proofs.Descent
-import CosetCSP.Proofs.Normalize
-import CosetCSP.Proofs.ExactLift
+module
+
+public import CosetCSP.Proofs.Descent
+public import CosetCSP.Proofs.Normalize
+public import CosetCSP.Proofs.ExactLift
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # Central lifting (Proposition 3.2) and dual-socle vanishing (Lemma 3.3)
