@@ -3,12 +3,17 @@ binders and type; every proof is left open. -/
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Basic
-import CosetCSP.Defs.Coh
-import CosetCSP.Defs.Constructions
-import CosetCSP.Defs.Groups
-import CosetCSP.Defs.Shifted
-import CosetCSP.Defs.Polynomials
+module
+
+public import CosetCSP.Defs.Basic
+public import CosetCSP.Defs.Coh
+public import CosetCSP.Defs.Constructions
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Defs.Shifted
+public import CosetCSP.Defs.Polynomials
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The statements of Sections 2 and 3

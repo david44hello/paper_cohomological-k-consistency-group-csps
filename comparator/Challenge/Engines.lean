@@ -3,18 +3,23 @@ binders and type; every proof is left open. -/
 /-
 Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 -/
-import CosetCSP.Defs.Basic
-import CosetCSP.Defs.Coh
-import CosetCSP.Defs.Groups
-import CosetCSP.Defs.Structure
-import CosetCSP.Defs.Slots
-import CosetCSP.Defs.Wreath
-import CosetCSP.Defs.Examples
-import CosetCSP.Defs.Orthogonal
-import CosetCSP.Cited.PublishedTheorems
-import CosetCSP.Defs.Constructions
-import CosetCSP.Defs.Families
-import CosetCSP.Defs.Shifted
+module
+
+public import CosetCSP.Defs.Basic
+public import CosetCSP.Defs.Coh
+public import CosetCSP.Defs.Groups
+public import CosetCSP.Defs.Structure
+public import CosetCSP.Defs.Slots
+public import CosetCSP.Defs.Wreath
+public import CosetCSP.Defs.Examples
+public import CosetCSP.Defs.Orthogonal
+public import CosetCSP.Cited.PublishedTheorems
+public import CosetCSP.Defs.Constructions
+public import CosetCSP.Defs.Families
+public import CosetCSP.Defs.Shifted
+
+set_option backward.proofsInPublic true
+@[expose] public section
 
 /-!
 # The statements of Sections 4, 5 and 8
