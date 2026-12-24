@@ -45,7 +45,7 @@
   colorlinks=true,
   linkcolor=black,
   citecolor=black,
-  urlcolor=linkblue,
+  urlcolor=blue,
   pdftitle={Expanded Version of "Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups"},
   pdfauthor={Dave Goel}
 }
@@ -126,22 +126,41 @@
 
 \title{\Large\bfseries Expanded Version of ``Cohomological $k$-Consistency Decides\\Coset CSPs over All Finite Solvable Groups''}
 \author{Dave Goel}
-\date{\small First version: November 30, 2026. This version (2.11): December 4, 2026.}
-
+\date{}
+\usepackage{xurl}
+\urlstyle{same}
+\dimen\footins=9.2in
 \begin{document}
 \maketitle
-
+\thispagestyle{empty}
+\vspace{-26pt}
+\begin{center}
+\footnotesize \href{https://doi.org/10.5281/zenodo.24690357}{November 30, 2026}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/MZHBT.JWKZG}{mathpreprints.org/MZHBT.JWKZG}
+\end{center}
+\vspace{-8pt}
 \begin{center}
 \small\textbf{NOTE:} This is an expanded version of the more focused article~\cite{Goe26Foc}:\\
 \url{https://hexagonmath.org/2612.00186}
 \end{center}
+\vspace{-6pt}
 
 \begin{abstract}
 After the Bulatov--Zhuk Constraint Satisfaction Problem (CSP) dichotomy, a central open question is whether a single, simple, uniform polynomial-time algorithm solves all tractable CSPs. Coset CSPs over finite groups are a key test case: recent results rule out the major competing linear and affine hierarchies there. \'O~Conghaile's cohomological $k$-consistency ($\Coh{k}$) is a leading remaining candidate, previously established only for abelian groups, nilpotent groups, and a restricted solvable subclass.
 
-We prove that $\Coh{k}$, with a constant $k$ depending only on the groups and the constraint arity (not on the instance), decides all coset CSPs over any finite family of groups drawn from four broad classes: (1) all finite solvable groups, without the Classification of Finite Simple Groups; (2) all $26$ sporadic simple groups and the Tits group, with their automorphism groups, universal Schur covers, and wreath products with solvable permutation groups; (3) all ten exceptional families of Lie type over every finite field; and (4) all six classical simple families and their automorphism groups through dimension~$16$ over every finite field (several further, up to dimension~$24$ in characteristic~$2$), plus alternating and symmetric groups and their Schur double covers through degree~$74$. Our method for the non-solvable classes rests on a commutator condition on perfect linear groups whose sharp threshold we determine: it first fails in dimension~$16$ in odd characteristic (for one explicit group, which does not block the $16$-dimensional classical groups) and in dimension~$25$ in characteristic~$2$. Larger classical and alternating groups remain open. The solvable-group theorem, the non-solvable lifting engines, the sharp factor-commutativity thresholds, and the simple members of the low-dimensional classical and bounded-degree alternating families are verified in Lean.\footnotemark
+We prove that $\Coh{k}$, with a constant $k$ depending only on the groups and the constraint arity (not on the instance), decides all coset CSPs over any finite family of groups drawn from four broad classes: (1) all finite solvable groups, without the Classification of Finite Simple Groups; (2) all $26$ sporadic simple groups and the Tits group, with their automorphism groups, universal Schur covers, and wreath products with solvable permutation groups; (3) all ten exceptional families of Lie type over every finite field; and (4) all six classical simple families and their automorphism groups through dimension~$16$ over every finite field (several further, up to dimension~$24$ in characteristic~$2$), plus alternating and symmetric groups and their Schur double covers through degree~$74$. Our method for the non-solvable classes rests on a commutator condition on perfect linear groups whose sharp threshold we determine: it first fails in dimension~$16$ in odd characteristic (for one explicit group, which does not block the $16$-dimensional classical groups) and in dimension~$25$ in characteristic~$2$. Larger classical and alternating groups remain open.\footnotemark[2]
 \end{abstract}
-\footnotetext{\raggedright Theorems 1.1(1), 1.2, 2.3, 2.4, 3.6, 4.2, 4.4, 4.7, 4.10, 4.11, 5.1(1)--(2), 5.2, and 5.3 are proved in Lean 4 from Lean's three standard axioms, and Theorems 1.1(4), 8.2, and 8.3 (for simple members) and Theorem 8.4 are proved from Lean's three standard axioms and Schreier's conjecture, checked with lake comparator using nanoda 0.4.32, with the solvable-group formalization registered on Palomar (\mbox{\url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000068&version=1}}); Lean source: \mbox{\url{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.01/lean}}}
+{\renewcommand{\footnotesize}{\fontsize{5.8}{6.6}\selectfont}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-30, 16:34 UTC} --- v1.12: \href{https://doi.org/10.5281/zenodo.24690357}{doi:10.5281/zenodo.24690357} (latest \href{https://doi.org/10.5281/zenodo.24690356}{24690356}) $\cdot$ \href{https://hexagonmath.org/2611.01494}{Hexagon 2611.01494}
+\item \textbf{2026-12-02, 05:15 UTC} --- v1.24: \href{https://doi.org/10.5281/zenodo.24738470}{doi:10.5281/zenodo.24738470}
+\item \textbf{2026-12-02, 20:52 UTC} --- v2.00: \href{https://doi.org/10.5281/zenodo.24761279}{doi:10.5281/zenodo.24761279}
+\item \textbf{2026-12-04, 17:24 UTC} --- v2.11: \href{https://doi.org/10.5281/zenodo.24839958}{doi:10.5281/zenodo.24839958}
+\item \textbf{2026-12-24, 01:28 UTC} --- v5: \href{https://doi.org/10.5281/zenodo.25585439}{doi:10.5281/zenodo.25585439} $\cdot$ \href{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/expanded-v5}{GitHub v5}
+\end{itemize}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.01/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-03-000068} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000068&version=1} registers 23 selected statements, covering the focused solvable-group theorems, on tag \url{https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.01/lean} ). 119 of 150 checked statements are proved unconditionally (Theorems~1.1(1), 1.2, 2.3, 2.4, 3.6, 4.2, 4.4, 4.7, 4.10, 4.11, 5.1(1)--(2), 5.2, and~5.3, supporting lemmas and propositions in~Sections~2--5, four structural helpers for~Lemma~5.4 part~4a and~Theorem~8.3, and one retired notation lemma), and 31 (Theorems~1.1(4), 8.2, and~8.3 for simple members, Theorem~8.4, Lemma~8.1(1)--(2), Phase-A conclusions of~Theorem~5.1(3), Lemma~4.1(3), and partial results in~Sections~6--8, with named-group applications additionally requiring the cited published facts listed in the claim map) are proved from Schreier's conjecture and, for~Lemma~4.1(3), the odd order theorem, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorem~1.1 as a whole (including parts~(2) and~(3) as a whole), Lemma~5.4(3), the rest of~Lemma~8.1(3), the remaining parts of~Sections~6--8, Claim~2.5, Lemma~2.6, polynomial runtime, termination existence, and cited-lower-bound separation consequences are not formalized as stated.}
+}
+\setcounter{footnote}{2}
 
 \input{sections/sec1_intro}
 \input{sections/sec2_prelims}
