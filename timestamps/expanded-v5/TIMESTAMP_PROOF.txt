@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-24 01:28:21 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 451601595a1c0b4f0b4a747fda614481a899e004f6887b58b9f8df027b311b92
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-24 01:28:15 UTC (signed by DigiCert, serial 0x788750AC7C87C8F3DEA76D3E040FF820; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-24 01:28 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981373 at 2026-12-24 01:36:02 UTC (block hash 00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -23,8 +23,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 451601595a1c0b4f0b4a747fda614481a899e004f6887b58b9f8df027b311b92) at 2026-12-24 01:28:15 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): Goel_expanded_version_cohomological_k_consistency_decides_coset_csps_over_all_finite_solvable_groups_v5_frozen.pdf.tsr certifies Goel_expanded_version_cohomological_k_consistency_decides_coset_csps_over_all_finite_solvable_groups_v5_frozen.pdf (SHA-256 ea8ec30dafb0ea12d94c8010e6c19f26e832e61b38ff788b518076ce7e48677c) at 2026-12-24 01:28:15 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 451601595a1c0b4f0b4a747fda614481a899e004f6887b58b9f8df027b311b92) — Pending Bitcoin confirmation — submitted 2026-12-24 01:28 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): Goel_expanded_version_cohomological_k_consistency_decides_coset_csps_over_all_finite_solvable_groups_v5_frozen.pdf.ots certifies Goel_expanded_version_cohomological_k_consistency_decides_coset_csps_over_all_finite_solvable_groups_v5_frozen.pdf (SHA-256 ea8ec30dafb0ea12d94c8010e6c19f26e832e61b38ff788b518076ce7e48677c) — Pending Bitcoin confirmation — submitted 2026-12-24 01:28 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 451601595a1c0b4f0b4a747fda614481a899e004f6887b58b9f8df027b311b92) — Confirmed in Bitcoin block #981373 at 2026-12-24 01:36:02 UTC (block 00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe).
+- OpenTimestamps (.ots): Goel_expanded_version_cohomological_k_consistency_decides_coset_csps_over_all_finite_solvable_groups_v5_frozen.pdf.ots certifies Goel_expanded_version_cohomological_k_consistency_decides_coset_csps_over_all_finite_solvable_groups_v5_frozen.pdf (SHA-256 ea8ec30dafb0ea12d94c8010e6c19f26e832e61b38ff788b518076ce7e48677c) — Confirmed in Bitcoin block #981373 at 2026-12-24 01:36:02 UTC (block 00000000000000000000186bf5c95f45c143f2f4f7a69bdf034d0b14e4c04abe).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
