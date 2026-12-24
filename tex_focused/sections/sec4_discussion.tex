@@ -9,7 +9,9 @@ Theorem~\ref{thm:main} settles coset $\CSP$s over all finite solvable groups: co
 
 \subsection{Related Work and Open Directions}
 
-On the non-solvable side, the companion expanded version~\cite[Theorems~1.1, 6.2--6.3, 7.2, and~8.2--8.4]{Goe26Exp} (first posted November~30, 2026) builds directly on Sections~\ref{sec:prelims}--\ref{sec:solvable} to prove constant-width $\Coh{k}$ completeness for all $26$ sporadic simple groups, all $10$ exceptional Lie families, low-dimensional classical groups, and alternating and symmetric groups through degree~$74$. Subsequent to our preprints (see Footnote~1 for the dates), Wu and Peng~\cite{PW26,WP26a,WP26b,WP26c} build on the lifting theorems and Theorem~\ref{thm:nilpotent_pc} developed here: \cite{WP26a} extends constant-width $\Coh{k}$ completeness to coset $\CSP$s over arbitrary finite groups (independently of CFSG) while showing that a width uniform over all primitive arities simultaneously exists only for the trivial group; \cite{WP26b,WP26c} develop absorption/rectangularity reductions and local-moment central lifting (applying Theorem~\ref{thm:nilpotent_pc}); and \cite{PW26} presents a resolution of \'O~Conghaile's Question~13~\cite{OC22} for all finite relational templates admitting a weak near-unanimity polymorphism.
+On the non-solvable side, the companion expanded version~\cite[Theorems~1.1, 6.2--6.3, 7.2, and~8.2--8.4]{Goe26Exp} (first posted November~30, 2026) builds directly on Sections~\ref{sec:prelims}--\ref{sec:solvable} to prove constant-width $\Coh{k}$ completeness for all $26$ sporadic simple groups, all $10$ exceptional Lie families, low-dimensional classical groups, and alternating and symmetric groups through degree~$74$.
+
+Since its first version, this paper has proved that constant-width cohomological $k$-consistency decides coset $\CSP$s over all finite solvable groups without using CFSG (see Footnote~1 for the public chronology). After our preprints appeared, Wu and Peng~\cite{PW26,WP26a,WP26b,WP26c} built on Theorem~\ref{thm:nilpotent_pc}, our lifting theorems, and the Lean~4 library developed here. In~\cite{WP26a}, they extended constant-width $\Coh{k}$ completeness to coset $\CSP$s over arbitrary finite groups, again without invoking CFSG, while showing that only the trivial group admits a single width uniform across all primitive arities. In~\cite{WP26b}, they developed absorption and rectangularity reductions, and in~\cite{WP26c} they developed local-moment central lifting, applying Theorem~\ref{thm:nilpotent_pc}. Finally, in~\cite{PW26}, they extended our Lean~4 library and presented a resolution of \'O~Conghaile's Question~13~\cite{OC22} for every finite relational template admitting a weak near-unanimity polymorphism. Independently, Zhuk~\cite{Zhu26b} proved a stronger theorem, for all tractable templates.
 
 \textbf{Open Problem 4.1 (Quantitative width bounds).} Our induction yields a finite constant width $k(\calF, r)$ depending on the group family and constraint arity (as do the arbitrary-group and general-template proofs~\cite{PW26,WP26a}), whereas the GitHub draft~\cite[Theorem~A]{Duv26} obtains explicit width $k \ge \max(3, r)$ on the restricted solvable subclass $\calC$ and~\cite{WP26a} rules out uniformity across all arities simultaneously. Determining the true dependence of the optimal cohomological width $k(G, r)$ on $r$ and group invariants such as Fitting height, chief length, or $|G|$ remains open.
 
@@ -146,6 +148,11 @@ J. ACM \textbf{67} (2020), no.~5, Art.~30, 1--78.
 D.~Zhuk,
 \emph{Singleton algorithms for the Constraint Satisfaction Problem},
 in \emph{Proc.\ 67th Annual IEEE Symposium on Foundations of Computer Science (FOCS 2026)}, 2026, \url{https://arxiv.org/abs/2509.18434}
+
+\bibitem{Zhu26b}
+D.~Zhuk,
+\emph{Universal algorithms for the Constraint Satisfaction Problem},
+preprint (December 2026), \url{https://arxiv.org/abs/2612.39321}
 
 \end{thebibliography}
 }

@@ -1,9 +1,9 @@
 # Cohomological k-Consistency Decides Coset CSPs over All Finite Solvable Groups
 
 **Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** v4  
+**Version:** v5  
 **Permanent record:** https://mathpreprints.org/FPAKI.GLFVW  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25582444  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25614737  
 **Hexagon Math:** https://hexagonmath.org/2612.00186  
 **Focused Paper (Zenodo, all versions):** https://doi.org/10.5281/zenodo.24738345  
 **Expanded Edition (`v5`, 63 pages):** https://mathpreprints.org/MZHBT.JWKZG · https://hexagonmath.org/2611.01494 · Zenodo (all versions): https://doi.org/10.5281/zenodo.24690356 · Zenodo (v5): https://doi.org/10.5281/zenodo.25585439  
@@ -15,9 +15,9 @@ Lean 4 source: https://github.com/david44hello/paper_cohomological-k-consistency
 
 ## Contents
 
-- `paper/coset_csp_solvable_focused_v4.pdf` — frozen PDF of the focused paper (`v4`, 23 pages).
+- `paper/coset_csp_solvable_focused_v5.pdf` — frozen PDF of the focused paper (`v5`, 23 pages).
 - `paper/Goel_expanded_version_cohomological_k_consistency_decides_coset_csps_over_all_finite_solvable_groups_v5.pdf` — frozen PDF of the expanded edition (`v5`, 63 pages).
-- `tex_focused/` — public LaTeX source of the focused paper (`v4`).
+- `tex_focused/` — public LaTeX source of the focused paper (`v5`).
 - `tex_expanded/` — public LaTeX source of the expanded edition (`v5`).
 - [lean/](lean/) (public annotated tag [`v2.01`](https://github.com/david44hello/paper_cohomological-k-consistency-group-csps/tree/v2.01/lean), registered on Palomar as [`PALOMAR-2026-12-03-000068`](https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000068&version=1)) — Lean 4 formalization (library `CosetCSP`, built on Mathlib): proves Theorems 1.1, 2.3, 2.4, and 3.6, Proposition 2.8 (with existence of a normalizing shift in part (2)), Proposition 3.2, Lemmas 3.1, 3.3, 3.4, and 3.5, Remark 2.7(i) for `ℤ`-affine `k`-consistency and `Coh_k`, and the Definition 2.1–2.2 claims on Maltsev preservation, greatest-family existence, coordinatewise-union closure, soundness, and correctness of every terminating pruning run of the focused paper from Lean's three standard axioms alone, together with a partial formalization of the expanded edition (Theorem 1.2, Section 4, parts of Sections 5 and 8, and partial coverage of Sections 6 and 7). Start with [lean/README.md](lean/README.md).
 - [comparator/](comparator/) — the 150 Lean statement specifications with proofs left open (`Challenge/`), plus `comparator.json` and instructions to compare them against `lean/` using `lake comparator`.
