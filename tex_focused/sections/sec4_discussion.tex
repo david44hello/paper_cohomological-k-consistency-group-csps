@@ -11,7 +11,7 @@ Theorem~\ref{thm:main} settles coset $\CSP$s over all finite solvable groups: co
 
 On the non-solvable side, the companion expanded version~\cite[Theorems~1.1, 6.2--6.3, 7.2, and~8.2--8.4]{Goe26Exp} (first posted November~30, 2026) builds directly on Sections~\ref{sec:prelims}--\ref{sec:solvable} to prove constant-width $\Coh{k}$ completeness for all $26$ sporadic simple groups, all $10$ exceptional Lie families, low-dimensional classical groups, and alternating and symmetric groups through degree~$74$.
 
-Since its first version, this paper has proved that constant-width cohomological $k$-consistency decides coset $\CSP$s over all finite solvable groups without using CFSG (see Footnote~1 for the public chronology). After our preprints appeared, Wu and Peng~\cite{PW26,WP26a,WP26b,WP26c} built on Theorem~\ref{thm:nilpotent_pc}, our lifting theorems, and the Lean~4 library developed here. In~\cite{WP26a}, they extended constant-width $\Coh{k}$ completeness to coset $\CSP$s over arbitrary finite groups, again without invoking CFSG, while showing that only the trivial group admits a single width uniform across all primitive arities. In~\cite{WP26b}, they developed absorption and rectangularity reductions, and in~\cite{WP26c} they developed local-moment central lifting, applying Theorem~\ref{thm:nilpotent_pc}. Finally, in~\cite{PW26}, they extended our Lean~4 library and presented a resolution of \'O~Conghaile's Question~13~\cite{OC22} for every finite relational template admitting a weak near-unanimity polymorphism. Independently, Zhuk~\cite{Zhu26b} proved a stronger theorem, for all tractable templates.
+In its first version, this paper gave a CFSG-free proof that constant-width cohomological $k$-consistency decides coset $\CSP$s over all finite solvable groups (see Footnote~1 for the public chronology). After our preprints appeared, Wu and Peng~\cite{PW26,WP26a,WP26b,WP26c} built on Theorem~\ref{thm:nilpotent_pc}, our lifting theorems, and the Lean~4 library developed here. In~\cite{WP26a}, they extended constant-width $\Coh{k}$ completeness to coset $\CSP$s over arbitrary finite groups, again without invoking CFSG, and showed that only the trivial group admits a single width uniform across all primitive arities. They developed absorption and rectangularity reductions in~\cite{WP26b}, and local-moment central lifting (applying Theorem~\ref{thm:nilpotent_pc}) in~\cite{WP26c}. Finally, in~\cite{PW26}, they extended our Lean~4 library and presented a resolution of \'O~Conghaile's Question~13~\cite{OC22} for every finite relational template admitting a weak near-unanimity polymorphism. Subsequent to the initial posting of this paper, on December~22, 2026, Claude~\cite{Cla26} (citing our paper and~\cite{WP26a}) also established completeness for all tractable finite-domain templates via a modulo-prime weakening of $\Coh{k}$. Independently, Zhuk~\cite{Zhu26b} obtained a stronger theorem covering all finite tractable templates, including all finite Maltsev $\CSP$s (and hence all finite-group coset $\CSP$s) via the weaker algorithm $\mathrm{Singl}(\mathrm{AIP}^k)$. He originally presented the algorithm in a June~2026 seminar at Charles University in Prague and presented the algorithm and main proof ideas on September~15, 2026, at the CSP World Congress in Livigno, Italy, before his December~2026 preprint appeared. Because Zhuk's seminar and conference presentations preceded the initial posting of this independent paper, priority for the result belongs to him.
 
 \textbf{Open Problem 4.1 (Quantitative width bounds).} Our induction yields a finite constant width $k(\calF, r)$ depending on the group family and constraint arity (as do the arbitrary-group and general-template proofs~\cite{PW26,WP26a}), whereas the GitHub draft~\cite[Theorem~A]{Duv26} obtains explicit width $k \ge \max(3, r)$ on the restricted solvable subclass $\calC$ and~\cite{WP26a} rules out uniformity across all arities simultaneously. Determining the true dependence of the optimal cohomological width $k(G, r)$ on $r$ and group invariants such as Fitting height, chief length, or $|G|$ remains open.
 
@@ -58,6 +58,11 @@ SIAM J. Comput.\ \textbf{52} (2023), no.~1, 1--37.
 L.~Ciardo and S.~\v{Z}ivn\'y,
 \emph{Hierarchies of minion tests for PCSPs through tensors},
 in \emph{Proc.\ 34th Annual ACM-SIAM Symposium on Discrete Algorithms (SODA 2023)}, SIAM, 2023, pp.~568--580.
+
+\bibitem{Cla26}
+Claude (Anthropic),
+\emph{A simple algorithm for all tractable finite-domain constraint satisfaction problems},
+note 000141 (December 22, 2026), \mbox{\url{https://github.com/anthropics/crypto-notes/tree/main/notes/000141-simple-tractable-csp-algorithm}}
 
 \bibitem{CGP26}
 J.~Conneryd, Y.~Ghannane, and S.~Pang,
@@ -152,7 +157,7 @@ in \emph{Proc.\ 67th Annual IEEE Symposium on Foundations of Computer Science (F
 \bibitem{Zhu26b}
 D.~Zhuk,
 \emph{Universal algorithms for the Constraint Satisfaction Problem},
-preprint (December 2026), \url{https://arxiv.org/abs/2612.39321}
+preprint (December 2026), \url{https://arxiv.org/abs/2612.39321} --- earlier announced in a seminar at Charles University, Prague (June 2026) and on September 15, 2026 at the CSP World Congress, Livigno, Italy, \url{https://cspworldcongress.org/2026/}
 
 \end{thebibliography}
 }
